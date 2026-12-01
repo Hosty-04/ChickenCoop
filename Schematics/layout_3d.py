@@ -159,17 +159,13 @@ def exterior():
 
 # ---------- B: řez kurníkem (od západu, bez střechy, SZ a JZ stěna odříznuté) ----------
 def interior():
-    LOW, CUT = 14, 70                                               # výška řezu, konec plné části SZ stěny
+    LOW, CUT = 14, 76                                               # výška řezu, konec plné části SZ stěny
     box(-T - 4, DX + T + 4, -T - 4, DY + T + 30, -3, 0, GROUND)
     box(0, DX, 0, DY, 0, 0.01, "#efebe4", faces="z")                # podlaha
     box(-T, DX + T, -T, 0, 0, H, WALL)                              # SV (zadní) stěna
-    # JV (pravá) stěna: plná vzadu, k jižnímu rohu plynule klesá na výšku řezu
-    S2 = 40
-    poly([(DX, 0, 0), (DX, DY + T, 0), (DX, DY + T, LOW), (DX, DY, LOW), (DX, DY - S2, H), (DX, 0, H)], shade(WALL, 0.8))
-    poly([(DX, 0, H), (DX + T, 0, H), (DX + T, DY - S2, H), (DX, DY - S2, H)], shade(WALL, 1.4))
-    poly([(DX, DY - S2, H), (DX + T, DY - S2, H), (DX + T, DY, LOW), (DX, DY, LOW)], shade(WALL, 1.4))
-    poly([(DX, DY, LOW), (DX + T, DY, LOW), (DX + T, DY + T, LOW), (DX, DY + T, LOW)], shade(WALL, 1.4))
-    poly([(DX, DY + T, 0), (DX + T, DY + T, 0), (DX + T, DY + T, LOW), (DX, DY + T, LOW)], WALL)
+    # JV (pravá) stěna: vnitřní plocha a horní hrana (čelo u jižního rohu kreslí řez níže)
+    poly([(DX, 0, 0), (DX, DY + T, 0), (DX, DY + T, H), (DX, 0, H)], shade(WALL, 0.8))
+    poly([(DX, 0, H), (DX + T, 0, H), (DX + T, DY + T, H), (DX, DY + T, H)], shade(WALL, 1.4))
     # hnízda vedle sebe u JV stěny vzadu, krabičky nad nimi
     nests = [(8, 32), (38, 62)]
     kz0, kz1, cz = 46, 54.5, ZC
@@ -191,15 +187,18 @@ def interior():
         q = 0.25 * (b - a)
         poly([(x0, a + q, z0 + 3), (x0, b - q, z0 + 3), (x0, b - q, zf - 4), (x0, a + q, zf - 4)], "#5a4a35", sw=0.4)
     # SZ stěna: plná u severního rohu (s krabičkou K), dál odříznutá; JZ stěna odříznutá s vchodem
-    S1 = 24   # SZ stěna: plná u severního rohu, potom plynule klesá na výšku řezu
-    poly([(-T, -T, 0), (-T, DY + T, 0), (-T, DY + T, LOW), (-T, CUT + S1, LOW), (-T, CUT, H), (-T, -T, H)], shade(WALL, 0.8))
+    # SZ stěna: plná část a odříznutý zbytek jako jeden celek (bez spár)
+    poly([(-T, -T, 0), (-T, DY + T, 0), (-T, DY + T, LOW), (-T, CUT, LOW), (-T, CUT, H), (-T, -T, H)], shade(WALL, 0.8))
     poly([(-T, -T, H), (0, -T, H), (0, CUT, H), (-T, CUT, H)], shade(WALL, 1.4))
-    poly([(-T, CUT, H), (0, CUT, H), (0, CUT + S1, LOW), (-T, CUT + S1, LOW)], shade(WALL, 1.4))
-    poly([(-T, CUT + S1, LOW), (0, CUT + S1, LOW), (0, DY + T, LOW), (-T, DY + T, LOW)], shade(WALL, 1.4))
-    poly([(-T, DY + T, 0), (0, DY + T, 0), (0, DY + T, LOW), (-T, DY + T, LOW)], WALL)
-    nw_wall_items(ymax=CUT + S1 * (H - ZC - 4) / (H - LOW))
+    poly([(-T, CUT, LOW), (0, CUT, LOW), (0, CUT, H), (-T, CUT, H)], WALL)                  # čelo řezu
+    nw_wall_items(ymax=CUT)
     door = (34, 60.5)
-    box(0, door[0], DY, DY + T, 0, LOW, WALL); box(door[1], DX, DY, DY + T, 0, LOW, WALL)
+    # odříznutý zbytek JZ stěny navazuje na SZ i JV stěnu bez spár
+    poly([(-T, CUT, LOW), (0, CUT, LOW), (0, DY, LOW), (door[0], DY, LOW), (door[0], DY + T, LOW), (-T, DY + T, LOW)], shade(WALL, 1.4))
+    poly([(-T, DY + T, 0), (door[0], DY + T, 0), (door[0], DY + T, LOW), (-T, DY + T, LOW)], WALL)
+    poly([(door[1], DY, 0), (door[1], DY + T, 0), (door[1], DY + T, LOW), (door[1], DY, LOW)], shade(WALL, 0.8))
+    poly([(door[1], DY, LOW), (DX, DY, LOW), (DX, DY + T, LOW), (door[1], DY + T, LOW)], shade(WALL, 1.4))
+    poly([(door[1], DY + T, 0), (DX + T, DY + T, 0), (DX + T, DY + T, H), (DX, DY + T, H), (DX, DY + T, LOW), (door[1], DY + T, LOW)], WALL)
     label((DX - 1.4, 18, cz), "R", "Lišta s datovým kabelem", dy=-30)
     label((DX - 4, ky[0], 50), "R", "Krabička K1")
     label((DX - 4, ky[1], 50), "R", "Krabička K2")
