@@ -129,8 +129,8 @@ def nw_wall_items(ymax=DY, dz=0.0):
     """Vnější strana SZ stěny: lišty, akumulátor, drážky, dvířka, krabička K."""
     duct([(17.8, 101.9), (17.8, ZC), (KY - 5.55, ZC)], "x", 0, -1)
     duct([(KY + 5.55, ZC), (ymax, ZC)], "x", 0, -1)
-    box(-2.6, 0, KY - 9.7, KY - 7.35, 0, 39 + dz, "#bfc3c7"); box(-2.6, 0, KY + 7.35, KY + 9.7, 0, 39 + dz, "#bfc3c7")   # drážky (U-profily)
-    box(-1.8, -0.6, KY - 7.35, KY + 7.35, 3 + dz, 32.3 + dz, "#f2f2f2")                                                   # dvířka
+    box(-1.8, -0.6, KY - 8.6, KY + 8.6, 3 + dz, 32.3 + dz, "#f2f2f2")                                                   # dvířka (okraje v drážkách)
+    box(-2.6, 0, KY - 9.7, KY - 7.35, 1.5 + dz, 39 + dz, "#bfc3c7"); box(-2.6, 0, KY + 7.35, KY + 9.7, 1.5 + dz, 39 + dz, "#bfc3c7")   # drážky (U-profily) s mezerou nad zemí
     line([(-1.2, KY, 32.3 + dz), (-1.2, KY, ZC - 5.3)], sw=0.45)                                                      # lanko
     box(-5, 0, 12.1, 23.4, 101.9, 112.5, BOX)                                                                    # akumulátor
     box(-4, 0, KY - 5.55, KY + 5.55, ZC - 5.3, ZC + 5.3, BOX)                                                    # krabička K
