@@ -129,8 +129,14 @@ def nw_wall_items(ymax=DY, dz=0.0):
     """Vnější strana SZ stěny: lišty, akumulátor, drážky, dvířka, krabička K."""
     duct([(17.8, 101.9), (17.8, ZC), (KY - 5.55, ZC)], "x", 0, -1)
     duct([(KY + 5.55, ZC), (ymax, ZC)], "x", 0, -1)
-    box(-1.8, -0.6, KY - 8.6, KY + 8.6, 3 + dz, 32.3 + dz, "#f2f2f2")                                                   # dvířka (okraje v drážkách)
-    box(-2.6, 0, KY - 9.7, KY - 7.35, 1.5 + dz, 39 + dz, "#bfc3c7"); box(-2.6, 0, KY + 7.35, KY + 9.7, 1.5 + dz, 39 + dz, "#bfc3c7")   # drážky (U-profily) s mezerou nad zemí
+    # drážky (U-profily otevřené k dvířkům) s mezerou nad zemí; dvířka zasahují mezi jejich ramena
+    rz0, rz1, RC = 1.5 + dz, 39 + dz, "#bfc3c7"
+    L0, L1, R0, R1 = KY - 9.7, KY - 7.35, KY + 7.35, KY + 9.7
+    box(-0.5, 0, L0, L1, rz0, rz1, RC, sw=0.4); box(-0.5, 0, R0, R1, rz0, rz1, RC, sw=0.4)   # zadní ramena
+    box(-2.6, 0, L0, L0 + 0.5, rz0, rz1, RC, sw=0.4)                                          # stojina levé drážky
+    box(-1.8, -0.7, KY - 8.6, KY + 8.6, 3 + dz, 32.3 + dz, "#f2f2f2")                          # dvířka
+    box(-2.6, -2.1, L0, L1, rz0, rz1, RC, sw=0.4); box(-2.6, -2.1, R0, R1, rz0, rz1, RC, sw=0.4)   # přední ramena
+    box(-2.6, 0, R1 - 0.5, R1, rz0, rz1, RC, sw=0.4)                                          # stojina pravé drážky
     line([(-1.2, KY, 32.3 + dz), (-1.2, KY, ZC - 5.3)], sw=0.45)                                                      # lanko
     box(-5, 0, 12.1, 23.4, 101.9, 112.5, BOX)                                                                    # akumulátor
     box(-4, 0, KY - 5.55, KY + 5.55, ZC - 5.3, ZC + 5.3, BOX)                                                    # krabička K
@@ -163,7 +169,7 @@ def exterior():
 
 # ---------- B: řez kurníkem (od západu, bez střechy, SZ a JZ stěna odříznuté) ----------
 def interior():
-    LOW, CUT = 14, 73                                               # výška řezu, konec plné části SZ stěny
+    LOW, CUT = 14, 78                                               # výška řezu, konec plné části SZ stěny
     box(-T - 4, DX + T + 4, -T - 4, DY + T + 30, -3, 0, GROUND)
     box(0, DX, 0, DY, 0, 0.01, "#efebe4", faces="z")                # podlaha
     box(-T, DX + T, -T, 0, 0, H, WALL)                              # SV (zadní) stěna
