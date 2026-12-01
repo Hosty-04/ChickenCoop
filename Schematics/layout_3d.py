@@ -123,15 +123,17 @@ def compass(x, y, r=13):
         lx, ly = P(x + dx * 1.45, y + dy * 1.45, 0)
         out.append(f'<text x="{lx:.2f}" y="{ly + FS*0.35:.2f}" font-family="{FONT}" font-size="{FS*0.85:.2f}" text-anchor="middle"{" font-weight=\"bold\"" if name == "S" else ""}>{name}</text>')
 
+KY = 55.0   # střed dvířek a krabičky K podél SZ stěny (od SV rohu)
+
 def nw_wall_items(ymax=DY):
     """Vnější strana SZ stěny: lišty, akumulátor, drážky, dvířka, krabička K."""
-    duct([(17.8, 101.9), (17.8, ZC), (54.6, ZC)], "x", 0, -1)
-    duct([(65.7, ZC), (ymax, ZC)], "x", 0, -1)
-    box(-2.6, 0, 50.3, 52.65, 0, 39, "#bfc3c7"); box(-2.6, 0, 67.35, 69.7, 0, 39, "#bfc3c7")   # drážky (U-profily)
-    box(-1.8, -0.6, 52.65, 67.35, 3, 32.3, "#f2f2f2")                                           # dvířka
-    line([(-1.2, 60, 32.3), (-1.2, 60, ZC - 5.3)], sw=0.45)                                      # lanko
-    box(-5, 0, 12.1, 23.4, 101.9, 112.5, BOX)                                                    # akumulátor
-    box(-4, 0, 54.6, 65.7, ZC - 5.3, ZC + 5.3, BOX)                                              # krabička K
+    duct([(17.8, 101.9), (17.8, ZC), (KY - 5.55, ZC)], "x", 0, -1)
+    duct([(KY + 5.55, ZC), (ymax, ZC)], "x", 0, -1)
+    box(-2.6, 0, KY - 9.7, KY - 7.35, 0, 39, "#bfc3c7"); box(-2.6, 0, KY + 7.35, KY + 9.7, 0, 39, "#bfc3c7")   # drážky (U-profily)
+    box(-1.8, -0.6, KY - 7.35, KY + 7.35, 3, 32.3, "#f2f2f2")                                                   # dvířka
+    line([(-1.2, KY, 32.3), (-1.2, KY, ZC - 5.3)], sw=0.45)                                                      # lanko
+    box(-5, 0, 12.1, 23.4, 101.9, 112.5, BOX)                                                                    # akumulátor
+    box(-4, 0, KY - 5.55, KY + 5.55, ZC - 5.3, ZC + 5.3, BOX)                                                    # krabička K
 
 # ---------- A: pohled zvenku (od západu) ----------
 def exterior():
@@ -149,9 +151,9 @@ def exterior():
     box(-9, DX + 3, -3, DY + 9, H, H + 4.5, ROOF)                   # plochá střecha s přesahem
     fence("x", DY, -80, 0)                                          # plot výběhu navazuje na JZ stěnu
     label((-5, 17.8, 107), "L", "Akumulátor")
-    label((-4, 60, ZC), "L", "Krabička K")
-    label((-1.2, 60, 55), "L", "Lanko")
-    label((-1.8, 60, 18), "L", "Dvířka")
+    label((-4, KY, ZC), "L", "Krabička K")
+    label((-1.2, KY, 55), "L", "Lanko")
+    label((-1.8, KY, 18), "L", "Dvířka")
     label((-50, 40, 0), "L", "Výběh")
     label((-56, DY, 30), "L", "Plot výběhu")
     label((50, DY + 9, H + 4.5), "R", "Plochá střecha|s přesahem", dy=-40)
@@ -208,8 +210,8 @@ def interior():
     label([(DX - 18, ky[0] + 4, 27), (DX - 18, ky[1] + 4, 27)], "R", "Snášková hnízda", dy=30)
     label(((door[0] + door[1]) / 2, DY + T / 2, 0), "R", "Vchod")
     label((82, 1.4, cz), "L", "Dál za stěnou po její vnitřní|straně a skrz zeď|ke krabičce K", dy=-30)
-    label((-4, 60, ZC), "L", "Krabička K (zvenku)")
-    label((-1.8, 60, 18), "L", "Dvířka")
+    label((-4, KY, ZC), "L", "Krabička K (zvenku)")
+    label((-1.8, KY, 18), "L", "Dvířka")
 
 def render(fn):
     out.clear(); LBL.clear(); fn()
