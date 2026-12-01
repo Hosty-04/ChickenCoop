@@ -162,8 +162,8 @@ def exterior():
     label((-1.8, KY, 18), "L", "Dvířka")
     label((-50, 40, 0), "L", "Výběh")
     label((-56, DY, 30), "L", "Plot výběhu")
-    label((50, DY + 9, H + 4.5), "R", "Plochá střecha|s přesahem", dy=-40)
-    label((16.8, DY + 2, 110), "R", "Fotovoltaický panel|pod přesahem střechy", dy=-62)
+    label((50, DY + 9, H + 4.5), "R", "Plochá střecha", dy=-40)
+    label((16.8, DY + 2, 110), "R", "Fotovoltaický panel", dy=-62)
     label((16.8, DY + 1.4, 88), "R", "Lišta s kabely", dy=-30)
     label((47, DY + 1.6, 40), "R", "Vchod")
 
@@ -187,10 +187,9 @@ def interior():
     for k in ky: box(DX - 4, DX, k - 5, k + 5, kz0, kz1, BOX)
     for a, b in nests:
         Dp = 34; x1 = DX; x0 = x1 - Dp
-        box(x0 - 1, x1, a - 1, b + 1, 0, 2.2, WOOD, sw=0.45)
-        box(x0, x1 - 0.5, a + 0.5, b - 0.5, 2.2, 3.6, "#8a8a8a", sw=0.35)
-        box(x0 - 0.5, x1, a - 0.5, b + 0.5, 3.6, 5.0, WOOD, sw=0.45)
-        z0, zb, zf = 5.0, 30, 22
+        box(x0 - 1, x1, a - 1, b + 1, 0, 2.0, WOOD, sw=0.45)          # základová deska
+        box(x0 - 1, x1, a - 1, b + 1, 3.0, 5.0, WOOD, sw=0.45)        # vážicí deska (stejná)
+        z0, zb, zf = 5.0, 5.0 + 25 * 4 / 3, 5.0 + 17 * 4 / 3
         # plochy bez obrysu, obrys bez spodní hrany (hnízdo leží na vážicí desce)
         poly([(x0, a, z0), (x0, b, z0), (x0, b, zf), (x0, a, zf)], NEST, stroke="none")         # čelo s otvorem
         poly([(x0, b, z0), (x1, b, z0), (x1, b, zb), (x0, b, zf)], shade(NEST, 0.8), stroke="none")  # bok
@@ -216,11 +215,11 @@ def interior():
     label((DX - 1.4, 18, cz), "R", "Lišta s datovým kabelem", dy=-30)
     label((DX - 4, ky[0], 50), "R", "Krabička K1")
     label((DX - 4, ky[1], 50), "R", "Krabička K2")
-    label((DX - 1, ky[1], 37), "R", "Kabel tenzometru")
+    label((DX - 1, ky[1], 42), "R", "Kabel tenzometru")
     label([(DX - 18, ky[0] + 4, 27), (DX - 18, ky[1] + 4, 27)], "R", "Snášková hnízda", dy=30)
     label(((door[0] + door[1]) / 2, DY + T / 2, 0), "R", "Vchod")
-    label((82, 1.4, cz), "L", "Dál za stěnou po její vnitřní|straně a skrz zeď|ke krabičce K", dy=-30)
-    label((-4, KY, ZC), "L", "Krabička K (zvenku)")
+    label((82, 1.4, cz), "L", "Dál za stěnou po její vnitřní straně|a skrz zeď ke krabičce K", dy=-30)
+    label((-4, KY, ZC), "L", "Krabička K")
     label((-1.8, KY, 18), "L", "Dvířka")
 
 def render(fn):
