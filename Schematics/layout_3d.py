@@ -1,7 +1,7 @@
 # Generuje izometrický náhled rozmístění komponent kurníku (layout_3d.svg).
-# Nahoře: pohled zvenku od západu na stěnu se dvířky (SZ) a stěnu s panelem a vchodem (JZ).
-# Dole: řez kurníkem bez střechy, pohled od jihu na zadní stěnu (SV) s hnízdy a stěnu se dvířky (SZ) zevnitř.
-# Spuštění: python3 layout_3d.py   (PNG: cairosvg layout_3d.svg -o layout_3d.png)
+# Vnější pohled (layout_3d_vnejsi.svg): kurník zvenku od západu, stěna se dvířky (SZ) a stěna s panelem a vchodem (JZ).
+# Vnitřní pohled (layout_3d_vnitrni.svg): řez kurníkem bez střechy, hnízda u JV stěny vzadu, kabel po zadní stěně.
+# Spuštění: python3 layout_3d.py   (PNG: cairosvg layout_3d_vnejsi.svg -o layout_3d_vnejsi.png)
 # Rozměry vycházejí z layout.svg, obrázek není v měřítku.
 import math, re, sys
 
@@ -83,96 +83,104 @@ WALL, GROUND, BOX, ROOF = "#e9e4dc", "#f4f4f2", "#d9d9d9", "#a58f73"
 DOOR, NEST, WOOD = "#c8bba8", "#d8c39e", "#c9b48f"
 DX, DY, H, T = 110.0, 132.0, 131.8, 6.0   # SZ stěna = DY, JZ stěna = DX (souřadnice pohledu A)
 
+# Souřadnice: x od SZ stěny (x=0) k JV stěně (x=DX), y od SV stěny (y=0) k JZ stěně (y=DY).
+# Pohled je od západu: viditelné jsou plochy směřující na SZ (-x), JZ (+y) a nahoru.
+ZC = 49.6                         # výška lišty u krabičky K (střed krabičky)
+
+def compass(x, y):
+    # sever leží ve směru (-1, -1): SZ = -x, SV = -y
+    cx, cy = P(x, y, 0)
+    out.append(f'<line x1="{cx+9:.2f}" y1="{cy:.2f}" x2="{cx-9:.2f}" y2="{cy:.2f}" stroke="#000" stroke-width="0.7"/>')
+    out.append(f'<polygon points="{cx-12:.2f},{cy:.2f} {cx-7:.2f},{cy-2.4:.2f} {cx-7:.2f},{cy+2.4:.2f}" fill="#000"/>')
+    text(cx - 14, cy + FS * 0.35, "S", "end")
+
+def nw_wall_items(ymax=DY):
+    """Vnější strana SZ stěny: lišty, akumulátor, drážky, dvířka, krabička K."""
+    duct([(17.8, 96.6), (17.8, ZC), (49, ZC)], "x", 0, -1)
+    duct([(71.3, ZC), (ymax, ZC)], "x", 0, -1)
+    box(-2.6, 0, 50.3, 52.65, 0, 39, "#bfc3c7"); box(-2.6, 0, 67.35, 69.7, 0, 39, "#bfc3c7")   # drážky (U-profily)
+    box(-1.8, -0.6, 52.65, 67.35, 3, 32.3, "#f2f2f2")                                           # dvířka
+    line([(-1.2, 60, 32.3), (-1.2, 60, 39)], sw=0.8)
+    box(-10, 0, 6.5, 29, 96.6, 117.8, BOX)                                                       # akumulátor
+    box(-8, 0, 49, 71.3, 39, 60.2, BOX)                                                          # krabička K
+
 # ---------- A: pohled zvenku (od západu) ----------
-# x: od SZ stěny k JV, y: od SV stěny k JZ. Stěna SZ je plocha -x (x=0), stěna JZ plocha +y (y=DY).
 def exterior():
     box(-88, DX + 8, -8, DY + 48, -3, 0, GROUND)
     box(0, DX, 0, DY, 0, H, WALL)                                    # budova
-    # SZ stěna: lišty, akumulátor, krabička K, dvířka
-    duct([(17.8, 96.6), (17.8, 68.4), (49, 68.4)], "x", 0, -1)
-    duct([(71.3, 68.4), (DY, 68.4)], "x", 0, -1)
-    duct([(0, 68.4), (16.8, 68.4), (16.8, 96.6)], "y", DY, +1)      # za rohem na JZ stěně k panelu
-    box(-2.6, 0, 45.5, 49, 0, 58.5, "#bfc3c7"); box(-2.6, 0, 71, 74.5, 0, 58.5, "#bfc3c7")
-    box(-1.8, -0.6, 49, 71, 3, 47, "#f2f2f2")
-    line([(-1.2, 60, 47), (-1.2, 60, 58.5)], sw=0.8)
-    box(-10, 0, 6.5, 29, 96.6, 117.8, BOX)                         # akumulátor
-    box(-8, 0, 49, 71.3, 58.5, 79.7, BOX)                          # krabička K
-    # JZ stěna: panel v rámečku, vchod
+    nw_wall_items()
+    duct([(0, ZC), (16.8, ZC), (16.8, 96.6)], "y", DY, +1)          # za rohem na JZ stěně k panelu
+    # JZ stěna: panel v rámečku, vchod (do poloviny výšky panelu)
     box(5.6, 28, DY, DY + 2, 96.6, 117.8, "#9aa0a6")
     poly([(7, DY+2, 98), (26.6, DY+2, 98), (26.6, DY+2, 116.4), (7, DY+2, 116.4)], "#2f4a6b", sw=0.4)
     for i in range(1, 4): xx = 7 + i * 19.6 / 4; line([(xx, DY+2, 98), (xx, DY+2, 116.4)], stroke="#8fa6c2", sw=0.3)
     for i in range(1, 3): zz = 98 + i * 18.4 / 3; line([(7, DY+2, zz), (26.6, DY+2, zz)], stroke="#8fa6c2", sw=0.3)
-    box(34, 60.5, DY, DY + 1.6, 0, 122, DOOR)
-    line([(55.5, DY + 1.6, 58), (55.5, DY + 1.6, 64)], sw=1.4)
-    # plochá střecha s přesahem
-    box(-9, DX + 3, -3, DY + 9, H, H + 4.5, ROOF)
-    # plot výběhu navazuje na JZ stěnu (pokračuje v její linii)
-    fence("x", DY, -80, 0)
-    # popisky
+    box(34, 60.5, DY, DY + 1.6, 0, 107.2, DOOR)
+    line([(55.5, DY + 1.6, 50), (55.5, DY + 1.6, 56)], sw=1.4)
+    box(-9, DX + 3, -3, DY + 9, H, H + 4.5, ROOF)                   # plochá střecha s přesahem
+    fence("x", DY, -80, 0)                                          # plot výběhu navazuje na JZ stěnu
     label((-10, 17.8, 107), -38, -4, "Akumulátor", "end")
-    label((-8, 60, 69), -66, 6, "Krabička K", "end")
-    label((-1.8, 60, 25), -60, 12, "Dvířka", "end")
+    label((-8, 60, 52), -66, -6, "Krabička K", "end")
+    label((-1.8, 60, 18), -60, 14, "Dvířka", "end")
     label((16.8, DY + 1.4, 84), 62, 18, "Lišta s kabely")
-    label((16.8, DY + 2, 103), 64, -26, "Fotovoltaický panel|pod přesahem střechy")
+    label((16.8, DY + 2, 110), 64, -30, "Fotovoltaický panel|pod přesahem střechy")
     label((47, DY + 1.6, 30), 58, 14, "Vchod")
     label((70, DY + 9, H + 4.5), 30, -44, "Plochá střecha|s přesahem")
     label((-40, DY, 40), 70, 66, "Plot výběhu")
     ground_text(-44, 52, "výběh", axis="y")
     ground_text(60, DY + 30, "mimo výběh", axis="x")
-    # směrovka: sever leží ve směru (-1, -1) (SZ = -x, SV = -y)
-    cx, cy = P(-60, DY + 30, 0); out.append(f'<line x1="{cx+9:.2f}" y1="{cy:.2f}" x2="{cx-9:.2f}" y2="{cy:.2f}" stroke="#000" stroke-width="0.7"/>')
-    out.append(f'<polygon points="{cx-12:.2f},{cy:.2f} {cx-7:.2f},{cy-2.4:.2f} {cx-7:.2f},{cy+2.4:.2f}" fill="#000"/>')
-    text(cx - 14, cy + FS * 0.35, "S", "end")
-    text(-0, 0, "", "start")
+    compass(-60, DY + 30)
 
-# ---------- B: řez kurníkem (od jihu, bez střechy a bez JZ a JV stěny) ----------
-# X: podél SZ stěny od JZ rohu (0) k S rohu (DY); Y: podél SV stěny od S rohu (0) k JV.
-# SZ stěna zevnitř = plocha +Y v Y=0, SV stěna zevnitř = plocha -X v X=DY.
+# ---------- B: řez kurníkem (od západu, bez střechy, SZ a JZ stěna odříznuté) ----------
 def interior():
-    LOW = 14
-    box(-T - 4, DY + T + 4, -T - 4, DX + T + 4, -3, 0, GROUND)
-    box(0, DY, 0, DX, 0, 0.01, "#efebe4", faces="z")                # podlaha
-    box(-T, DY + T, -T, 0, 0, H, WALL)                              # SZ stěna
-    box(DY, DY + T, 0, DX + T, 0, H, WALL)                          # SV (zadní) stěna
-    # vnitřní strana dvířek v SZ stěně (otvor) – X = DY - y
-    poly([(DY-71, 0, 3), (DY-49, 0, 3), (DY-49, 0, 47), (DY-71, 0, 47)], "#6b6257", sw=0.5)
-    # hnízda vzadu vpravo vedle sebe, krabičky nad nimi
-    nests = [(DX - 62, DX - 38), (DX - 32, DX - 8)]
+    LOW, CUT = 14, 76                                               # výška řezu, konec plné části SZ stěny
+    box(-T - 4, DX + T + 4, -T - 4, DY + T + 30, -3, 0, GROUND)
+    box(0, DX, 0, DY, 0, 0.01, "#efebe4", faces="z")                # podlaha
+    box(-T, DX + T, -T, 0, 0, H, WALL)                              # SV (zadní) stěna
+    box(DX, DX + T, 0, DY + T, 0, H, WALL)                          # JV (pravá) stěna
+    # hnízda vedle sebe u JV stěny vzadu, krabičky nad nimi
+    nests = [(8, 32), (38, 62)]
     kz0, kz1, cz = 44, 61, 76
-    kx = [((a + b) / 2) for a, b in nests]
-    # datový kabel: od krabiček po zadní stěně k S rohu, po SZ stěně ke krabičce K a skrz zeď
-    duct([(kx[1], kz1), (kx[1], cz), (0, cz)], "x", DY, -1)
-    duct([(kx[0], kz1), (kx[0], cz)], "x", DY, -1)
-    duct([(DY, cz), (DY - 60, cz)], "y", 0, +1)
-    px, py = P(DY - 60, 1.4, cz); out.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="1.6" fill="#333" stroke="#000" stroke-width="0.4"/>')
-    for k in kx: duct([(k, kz0), (k, 6)], "x", DY, -1, w=1.6, d=1.0)   # kabel tenzometru
-    for k in kx: box(DY - 8, DY, k - 10, k + 10, kz0, kz1, BOX)
+    ky = [(a + b) / 2 for a, b in nests]
+    duct([(ky[1], kz1), (ky[1], cz), (0, cz)], "x", DX, -1)          # po JV stěně do rohu
+    duct([(ky[0], kz1), (ky[0], cz)], "x", DX, -1)
+    duct([(DX, cz), (0, cz)], "y", 0, +1)                            # po zadní stěně na protější stranu
+    for k in ky: duct([(k, kz0), (k, 6)], "x", DX, -1, w=1.6, d=1.0) # kabel tenzometru
+    for k in ky: box(DX - 8, DX, k - 10, k + 10, kz0, kz1, BOX)
     for a, b in nests:
-        Dp, x1 = 34, DY
-        box(x1 - Dp - 1, x1, a - 1, b + 1, 0, 2.2, WOOD, sw=0.45)
-        box(x1 - Dp, x1 - 0.5, a + 0.5, b - 0.5, 2.2, 3.6, "#8a8a8a", sw=0.35)
-        box(x1 - Dp - 0.5, x1, a - 0.5, b + 0.5, 3.6, 5.0, WOOD, sw=0.45)
-        z0, zb, zf, x0 = 5.0, 30, 22, x1 - Dp
-        poly([(x0, a, z0), (x0, b, z0), (x0, b, zf), (x0, a, zf)], NEST)                       # čelo (otvor)
+        Dp = 34; x1 = DX; x0 = x1 - Dp
+        box(x0 - 1, x1, a - 1, b + 1, 0, 2.2, WOOD, sw=0.45)
+        box(x0, x1 - 0.5, a + 0.5, b - 0.5, 2.2, 3.6, "#8a8a8a", sw=0.35)
+        box(x0 - 0.5, x1, a - 0.5, b + 0.5, 3.6, 5.0, WOOD, sw=0.45)
+        z0, zb, zf = 5.0, 30, 22
+        poly([(x0, a, z0), (x0, b, z0), (x0, b, zf), (x0, a, zf)], NEST)                       # čelo s otvorem
         poly([(x0, b, z0), (x1, b, z0), (x1, b, zb), (x0, b, zf)], shade(NEST, 0.8))            # bok
         poly([(x0, a, zf), (x0, b, zf), (x1, b, zb), (x1, a, zb)], shade(NEST, 1.35))           # spádovaná střecha
         q = 0.25 * (b - a)
         poly([(x0, a + q, z0 + 3), (x0, b - q, z0 + 3), (x0, b - q, zf - 4), (x0, a + q, zf - 4)], "#5a4a35", sw=0.4)
-    # řez JZ a JV stěnou (nízké zbytky), vchod v JZ stěně
+    # SZ stěna: plná u severního rohu (s krabičkou K), dál odříznutá; JZ stěna odříznutá s vchodem
+    box(-T, 0, -T, CUT, 0, H, WALL)
+    nw_wall_items(ymax=CUT)
+    box(-T, 0, CUT, DY + T, 0, LOW, WALL)
     door = (34, 60.5)
-    box(-T, 0, 0, door[0], 0, LOW, WALL); box(-T, 0, door[1], DX + T, 0, LOW, WALL)
-    box(0, DY + T, DX, DX + T, 0, LOW, WALL)
-    # popisky
-    label((DY - 8, kx[0], 61), 66, -46, "Krabička K1")
-    label((DY - 8, kx[1] + 6, 52), 36, -22, "Krabička K2")
-    label((DY - 34, (nests[0][0] + nests[0][1]) / 2, 14), -40, 42, "Snáškové hnízdo", "end")
-    label((DY - 34, (nests[1][0] + nests[1][1]) / 2, 14), 26, 30, "Snáškové hnízdo")
-    label((DY - 1, kx[1] + 6, 30), 44, -2, "Kabel|tenzometru")
-    label((DY - 1.4, 30, cz), 70, -66, "Lišta s datovým kabelem|po zadní stěně")
-    label((DY - 60, 1.4, cz), -40, -34, "Průchod zdí|ke krabičce K", "end")
-    label((DY - 60, 0, 25), -60, 10, "Dvířka (zevnitř)", "end")
-    label((-T, (door[0] + door[1]) / 2, 0), -40, 24, "Vchod", "end")
-    ground_text(-T - 2, DX * 0.55, "", axis="y")
+    box(0, door[0], DY, DY + T, 0, LOW, WALL); box(door[1], DX + T, DY, DY + T, 0, LOW, WALL)
+    # skrytý úsek kabelu po vnitřní straně SZ stěny ke krabičce K
+    line([(0, 0, cz), (0, 60, cz), (0, 60, 60.2)], stroke="#000", sw=0.7, dash="2,1.5")
+    label((DX - 1.4, 18, cz), 40, -40, "Lišta s datovým kabelem")
+    label((DX - 8, ky[0], kz1 - 4), 46, -10, "Krabička K1")
+    label((DX - 8, ky[1], kz1 - 4), 46, 6, "Krabička K2")
+    label((DX - 1, ky[1], 37), 52, 18, "Kabel|tenzometru")
+    a1, a2 = P(DX - 34, ky[0], 14), P(DX - 34, ky[1], 14)
+    tx, ty = a2[0] + 40, a2[1] + 40
+    for ax, ay in (a1, a2):
+        out.append(f'<circle cx="{ax:.2f}" cy="{ay:.2f}" r="0.9" fill="#000"/>')
+        out.append(f'<line x1="{ax:.2f}" y1="{ay:.2f}" x2="{tx:.2f}" y2="{ty:.2f}" stroke="#000" stroke-width="0.4"/>')
+    out.append(f'<line x1="{tx:.2f}" y1="{ty:.2f}" x2="{tx+3:.2f}" y2="{ty:.2f}" stroke="#000" stroke-width="0.4"/>')
+    text(tx + 4, ty + FS * 0.35, "Snášková hnízda")
+    label((0, 30, cz), -60, -34, "Skrytý úsek kabelu po vnitřní|straně stěny ke krabičce K", "end")
+    label((-8, 60, 52), -60, -6, "Krabička K (zvenku)", "end")
+    label(((door[0] + door[1]) / 2, DY + T / 2, 0), 40, 30, "Vchod")
+    compass(-20, DY + 40)
 
 def render(fn):
     out.clear(); fn()
@@ -180,19 +188,19 @@ def render(fn):
     for m in re.finditer(r'(-?\d+\.\d+),(-?\d+\.\d+)', s): xs.append(float(m.group(1))); ys.append(float(m.group(2)))
     for m in re.finditer(r'<text x="(-?[\d.]+)" y="(-?[\d.]+)"[^>]*text-anchor="(\w+)"[^>]*>([^<]*)<', s):
         x, y, anc, t = float(m.group(1)), float(m.group(2)), m.group(3), m.group(4)
-        if not t: continue
         w = len(t) * FS * 0.58
         l = x - (w if anc == "end" else w / 2 if anc == "middle" else 0)
         xs += [l, l + w]; ys += [y - FS, y + 2]
     return out[:], (min(xs), min(ys), max(xs), max(ys))
 
-A, ba = render(exterior); B, bb = render(interior)
-pad, gap = 4, 12
-wA, wB = ba[2] - ba[0], bb[2] - bb[0]; Wt = max(wA, wB) + 2 * pad
-hA, hB = ba[3] - ba[1], bb[3] - bb[1]; Ht = hA + hB + gap + 2 * pad
-svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{Wt:.1f}mm" height="{Ht:.1f}mm" viewBox="0 0 {Wt:.1f} {Ht:.1f}">',
-       '<rect width="100%" height="100%" fill="#ffffff"/>',
-       f'<g transform="translate({pad - ba[0] + (Wt - 2*pad - wA)/2:.2f},{pad - ba[1]:.2f})">'] + A + ['</g>',
-       f'<g transform="translate({pad - bb[0] + (Wt - 2*pad - wB)/2:.2f},{pad + hA + gap - bb[1]:.2f})">'] + B + ['</g></svg>']
-open(sys.argv[1] if len(sys.argv) > 1 else "layout_3d.svg", "w").write("\n".join(svg))
-print(f"{Wt:.0f} x {Ht:.0f}")
+def write(fn, path, pad=4):
+    body, (x0, y0, x1, y1) = render(fn)
+    W, Hh = x1 - x0 + 2 * pad, y1 - y0 + 2 * pad
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.1f}mm" height="{Hh:.1f}mm" viewBox="0 0 {W:.1f} {Hh:.1f}">',
+           '<rect width="100%" height="100%" fill="#ffffff"/>',
+           f'<g transform="translate({pad - x0:.2f},{pad - y0:.2f})">'] + body + ['</g></svg>']
+    open(path, "w").write("\n".join(svg))
+    print(path, f"{W:.0f} x {Hh:.0f}")
+
+write(exterior, "layout_3d_vnejsi.svg")
+write(interior, "layout_3d_vnitrni.svg")
