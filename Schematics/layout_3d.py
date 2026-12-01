@@ -193,8 +193,7 @@ def interior():
     poly([(-T, -T, 0), (-T, DY + T, 0), (-T, DY + T, LOW), (-T, CUT, LOW), (-T, CUT, H), (-T, -T, H)], shade(WALL, 0.8))
     poly([(-T, -T, H), (0, -T, H), (0, CUT, H), (-T, CUT, H)], shade(WALL, 1.4))
     poly([(-T, CUT, LOW), (0, CUT, LOW), (0, CUT, H), (-T, CUT, H)], WALL)                  # čelo řezu
-    global XO
-    XO = -T; nw_wall_items(ymax=CUT - 1.3); XO = 0.0
+    nw_wall_items(ymax=CUT - T - 1.3)   # lišta končí před hranou řezu
     door = (34, 60.5)
     # odříznutý zbytek JZ stěny navazuje na SZ i JV stěnu bez spár
     poly([(-T, CUT, LOW), (0, CUT, LOW), (0, DY, LOW), (door[0], DY, LOW), (door[0], DY + T, LOW), (-T, DY + T, LOW)], shade(WALL, 1.4))
