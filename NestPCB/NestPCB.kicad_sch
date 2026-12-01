@@ -7425,15 +7425,15 @@
 		(fields_autoplaced yes)
 		(uuid "521a83de-1f27-4988-b979-1cf5a4f9fa2f")
 		(property "Reference" "R7"
-			(at 325.12 61.595 90)
+			(at 325.12 62.23 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "120"
-			(at 325.12 64.135 90)
+		(property "Value" "100"
+			(at 325.12 64.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
