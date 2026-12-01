@@ -159,7 +159,7 @@ def exterior():
 
 # ---------- B: řez kurníkem (od západu, bez střechy, SZ a JZ stěna odříznuté) ----------
 def interior():
-    LOW, CUT = 14, 76                                               # výška řezu, konec plné části SZ stěny
+    LOW, CUT = 14, 86                                               # výška řezu, konec plné části SZ stěny
     box(-T - 4, DX + T + 4, -T - 4, DY + T + 30, -3, 0, GROUND)
     box(0, DX, 0, DY, 0, 0.01, "#efebe4", faces="z")                # podlaha
     box(-T, DX + T, -T, 0, 0, H, WALL)                              # SV (zadní) stěna
@@ -191,7 +191,7 @@ def interior():
     poly([(-T, -T, 0), (-T, DY + T, 0), (-T, DY + T, LOW), (-T, CUT, LOW), (-T, CUT, H), (-T, -T, H)], shade(WALL, 0.8))
     poly([(-T, -T, H), (0, -T, H), (0, CUT, H), (-T, CUT, H)], shade(WALL, 1.4))
     poly([(-T, CUT, LOW), (0, CUT, LOW), (0, CUT, H), (-T, CUT, H)], WALL)                  # čelo řezu
-    nw_wall_items(ymax=CUT)
+    nw_wall_items(ymax=CUT - 1.3)
     door = (34, 60.5)
     # odříznutý zbytek JZ stěny navazuje na SZ i JV stěnu bez spár
     poly([(-T, CUT, LOW), (0, CUT, LOW), (0, DY, LOW), (door[0], DY, LOW), (door[0], DY + T, LOW), (-T, DY + T, LOW)], shade(WALL, 1.4))
