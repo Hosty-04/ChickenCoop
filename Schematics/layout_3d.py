@@ -6,7 +6,7 @@
 import math, re, sys
 
 C, S = math.cos(math.radians(30)), math.sin(math.radians(30))
-FS = 7.5
+FS = 8.5
 FONT = "DejaVu Sans, sans-serif"
 
 def P(x, y, z):  # x -> vpravo nahoru, y -> vpravo dolů, z -> nahoru; viditelné stěny -x, +y, +z
@@ -46,13 +46,32 @@ def text(x, y, t, anchor="start", italic=False, rot=0, size=None):
     tr = f' transform="rotate({rot} {x:.2f} {y:.2f})"' if rot else ""
     out.append(f'<text x="{x:.2f}" y="{y:.2f}" font-family="{FONT}" font-size="{size or FS}"{st} text-anchor="{anchor}"{tr}>{t}</text>')
 
-def label(anchor, dx, dy, t, side="start"):
-    ax, ay = P(*anchor); tx, ty = ax + dx, ay + dy
-    stub = 3 if side == "start" else -3
-    out.append(f'<circle cx="{ax:.2f}" cy="{ay:.2f}" r="0.9" fill="#000"/>')
-    out.append(f'<polyline points="{ax:.2f},{ay:.2f} {tx:.2f},{ty:.2f} {tx + stub:.2f},{ty:.2f}" fill="none" stroke="#000" stroke-width="0.4"/>')
-    for i, s in enumerate(t.split("|")):
-        text(tx + (4 if side == "start" else -4), ty + FS * 0.35 + i * FS * 1.15, s, side)
+LBL = []
+def label(anchors, side, t, dy=0.0):
+    """Popisek ve sloupci vlevo/vpravo od kresby. anchors: bod nebo seznam bodů (x, y, z),
+    dy: posun preferované výšky textu proti první kotvě (v jednotkách obrazovky)."""
+    if isinstance(anchors[0], (int, float)): anchors = [anchors]
+    pts = [P(*a) for a in anchors]
+    LBL.append(dict(pts=pts, side=side, lines=t.split("|"), y=pts[0][1] + dy))
+
+def place_labels(x0, x1, gap=10, step=None):
+    step = step or FS * 1.15
+    for side, colx in (("L", x0 - gap), ("R", x1 + gap)):
+        items = sorted([l for l in LBL if l["side"] == side], key=lambda l: l["y"])
+        prev = -1e9
+        for l in items:  # posun dolů, aby se nepřekrývaly
+            h = len(l["lines"]) * step
+            l["top"] = max(l["y"] - h / 2, prev + 3)
+            prev = l["top"] + h
+        for l in items:
+            h = len(l["lines"]) * step
+            cy = l["top"] + h / 2
+            tx = colx - 2 if side == "L" else colx + 2
+            for ax, ay in l["pts"]:
+                out.append(f'<circle cx="{ax:.2f}" cy="{ay:.2f}" r="0.9" fill="#000"/>')
+                out.append(f'<line x1="{ax:.2f}" y1="{ay:.2f}" x2="{colx:.2f}" y2="{cy:.2f}" stroke="#000" stroke-width="0.4"/>')
+            for k, line_t in enumerate(l["lines"]):
+                text(tx, l["top"] + step * (k + 0.75), line_t, "end" if side == "L" else "start")
 
 def ground_text(x, y, t, axis="x"):
     gx, gy = P(x, y, 0)
@@ -127,17 +146,16 @@ def exterior():
     line([(55.5, DY + 1.6, 50), (55.5, DY + 1.6, 56)], sw=1.4)
     box(-9, DX + 3, -3, DY + 9, H, H + 4.5, ROOF)                   # plochá střecha s přesahem
     fence("x", DY, -80, 0)                                          # plot výběhu navazuje na JZ stěnu
-    label((-5, 17.8, 107), -44, -4, "Akumulátor", "end")
-    label((-4, 60, ZC), -72, -2, "Krabička K", "end")
-    label((-1.2, 60, 55), -72, 4, "Lanko", "end")
-    label((-1.8, 60, 18), -66, 10, "Dvířka", "end")
-    label((16.8, DY + 1.4, 88), 62, 14, "Lišta s kabely")
-    label((16.8, DY + 2, 110), 64, -30, "Fotovoltaický panel|pod přesahem střechy")
-    label((47, DY + 1.6, 30), 58, 14, "Vchod")
-    label((70, DY + 9, H + 4.5), 30, -44, "Plochá střecha|s přesahem")
-    label((-40, DY, 40), 44, 70, "Plot výběhu")
-    label((-50, 40, 0), -40, 14, "Výběh", "end")
-    compass(DX + 40, DY + 46)
+    label((-5, 17.8, 107), "L", "Akumulátor")
+    label((-4, 60, ZC), "L", "Krabička K")
+    label((-1.2, 60, 55), "L", "Lanko")
+    label((-1.8, 60, 18), "L", "Dvířka")
+    label((-50, 40, 0), "L", "Výběh")
+    label((-56, DY, 30), "L", "Plot výběhu")
+    label((50, DY + 9, H + 4.5), "R", "Plochá střecha|s přesahem", dy=-40)
+    label((16.8, DY + 2, 110), "R", "Fotovoltaický panel|pod přesahem střechy", dy=-62)
+    label((16.8, DY + 1.4, 88), "R", "Lišta s kabely", dy=-30)
+    label((47, DY + 1.6, 40), "R", "Vchod")
 
 # ---------- B: řez kurníkem (od západu, bez střechy, SZ a JZ stěna odříznuté) ----------
 def interior():
@@ -172,23 +190,21 @@ def interior():
     box(-T, 0, CUT, DY + T, 0, LOW, WALL)
     door = (34, 60.5)
     box(0, door[0], DY, DY + T, 0, LOW, WALL); box(door[1], DX + T, DY, DY + T, 0, LOW, WALL)
-    label((DX - 1.4, 18, cz), 40, -40, "Lišta s datovým kabelem")
-    label((DX - 4, ky[0], 50), 50, -10, "Krabička K1")
-    label((DX - 4, ky[1], 50), 46, 6, "Krabička K2")
-    label((DX - 1, ky[1], 37), 52, 18, "Kabel|tenzometru")
-    a1, a2 = P(DX - 34, ky[0], 14), P(DX - 34, ky[1], 14)
-    tx, ty = a2[0] + 40, a2[1] + 40
-    for ax, ay in (a1, a2):
-        out.append(f'<circle cx="{ax:.2f}" cy="{ay:.2f}" r="0.9" fill="#000"/>')
-        out.append(f'<line x1="{ax:.2f}" y1="{ay:.2f}" x2="{tx:.2f}" y2="{ty:.2f}" stroke="#000" stroke-width="0.4"/>')
-    out.append(f'<line x1="{tx:.2f}" y1="{ty:.2f}" x2="{tx+3:.2f}" y2="{ty:.2f}" stroke="#000" stroke-width="0.4"/>')
-    text(tx + 4, ty + FS * 0.35, "Snášková hnízda")
-    label((82, 1.4, cz), -60, -40, "Dál za stěnou po její vnitřní|straně a skrz zeď ke krabičce K", "end")
-    label((-4, 60, ZC), -60, 10, "Krabička K (zvenku)", "end")
-    label(((door[0] + door[1]) / 2, DY + T / 2, 0), 40, 30, "Vchod")
+    label((DX - 1.4, 18, cz), "R", "Lišta s datovým kabelem", dy=-30)
+    label((DX - 4, ky[0], 50), "R", "Krabička K1")
+    label((DX - 4, ky[1], 50), "R", "Krabička K2")
+    label((DX - 1, ky[1], 37), "R", "Kabel tenzometru")
+    label([(DX - 18, ky[0] + 4, 27), (DX - 18, ky[1] + 4, 27)], "R", "Snášková hnízda", dy=30)
+    label(((door[0] + door[1]) / 2, DY + T / 2, 0), "R", "Vchod")
+    label((82, 1.4, cz), "L", "Dál za stěnou po její vnitřní|straně a skrz zeď|ke krabičce K", dy=-30)
+    label((-4, 60, ZC), "L", "Krabička K (zvenku)")
+    label((-1.8, 60, 18), "L", "Dvířka")
 
 def render(fn):
-    out.clear(); fn()
+    out.clear(); LBL.clear(); fn()
+    g = "".join(out)
+    gx = [float(m.group(1)) for m in re.finditer(r'(-?\d+\.\d+),(-?\d+\.\d+)', g)]
+    place_labels(min(gx), max(gx))
     s = "".join(out); xs, ys = [], []
     for m in re.finditer(r'(-?\d+\.\d+),(-?\d+\.\d+)', s): xs.append(float(m.group(1))); ys.append(float(m.group(2)))
     for m in re.finditer(r'<text x="(-?[\d.]+)" y="(-?[\d.]+)"[^>]*text-anchor="(\w+)"[^>]*>([^<]*)<', s):
