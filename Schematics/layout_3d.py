@@ -178,10 +178,10 @@ def interior():
     poly([(DX, 0, H), (DX + T, 0, H), (DX + T, DY + T, H), (DX, DY + T, H)], shade(WALL, 1.4))
     # hnízda vedle sebe u JV stěny vzadu, krabičky nad nimi
     nests = [(8, 32), (38, 62)]
-    cz = ZC; kz0, kz1 = cz - 4.25, cz + 4.25        # krabičky K1, K2 ve výšce lišty
+    kz0, kz1, cz = 46, 54.5, ZC
     ky = [(a + b) / 2 for a, b in nests]
-    duct([(ky[0] - 5 - 1.3, cz), (1.4 + 1.3, cz)], "x", DX, -1)      # z K1 po JV stěně do rohu
-    duct([(ky[1] - 5 - 1.3, cz), (ky[0] + 5 + 1.3, cz)], "x", DX, -1) # mezi K1 a K2
+    duct([(ky[1], kz1), (ky[1], cz), (1.4 + 1.3, cz)], "x", DX, -1)  # po JV stěně do rohu
+    duct([(ky[0], kz1), (ky[0], cz)], "x", DX, -1)
     duct([(DX - 1.3, cz), (0, cz)], "y", 0, +1)                      # po zadní stěně na protější stranu
     for k in ky: duct([(k, kz0), (k, 6)], "x", DX, -1, w=1.6, d=1.0) # kabel tenzometru
     for k in ky: box(DX - 4, DX, k - 5, k + 5, kz0, kz1, BOX)
@@ -212,10 +212,10 @@ def interior():
     poly([(door[1], DY, 0), (door[1], DY + T, 0), (door[1], DY + T, LOW), (door[1], DY, LOW)], shade(WALL, 0.8))
     poly([(door[1], DY, LOW), (DX, DY, LOW), (DX, DY + T, LOW), (door[1], DY + T, LOW)], shade(WALL, 1.4))
     poly([(door[1], DY + T, 0), (DX + T, DY + T, 0), (DX + T, DY + T, H), (DX, DY + T, H), (DX, DY + T, LOW), (door[1], DY + T, LOW)], WALL)
-    label((DX - 1.4, (ky[0] + ky[1]) / 2, cz), "R", "Lišta s datovým kabelem")
-    label((DX - 4, ky[0], cz), "R", "Krabička K1")
-    label((DX - 4, ky[1], cz), "R", "Krabička K2")
-    label((DX - 1, ky[1], 50), "R", "Kabel tenzometru")
+    label((DX - 1.4, (ky[0] + ky[1]) / 2, cz), "R", "Lišta s datovým kabelem", dy=-30)
+    label((DX - 4, ky[0], 50), "R", "Krabička K1")
+    label((DX - 4, ky[1], 50), "R", "Krabička K2")
+    label((DX - 1, ky[1], 42), "R", "Kabel tenzometru")
     label([(DX - 18, ky[0] + 4, 27), (DX - 18, ky[1] + 4, 27)], "R", "Snášková hnízda", dy=30)
     label(((door[0] + door[1]) / 2, DY + T / 2, 0), "R", "Vchod")
     label((82, 1.4, cz), "L", "Dál za stěnou po její vnitřní straně|a skrz zeď ke krabičce K", dy=-30)
