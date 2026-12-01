@@ -161,7 +161,7 @@ def exterior():
 
 # ---------- B: řez kurníkem (od západu, bez střechy, SZ a JZ stěna odříznuté) ----------
 def interior():
-    LOW, CUT = 14, 86                                               # výška řezu, konec plné části SZ stěny
+    LOW, CUT = 14, 81                                               # výška řezu, konec plné části SZ stěny
     box(-T - 4, DX + T + 4, -T - 4, DY + T + 30, -3, 0, GROUND)
     box(0, DX, 0, DY, 0, 0.01, "#efebe4", faces="z")                # podlaha
     box(-T, DX + T, -T, 0, 0, H, WALL)                              # SV (zadní) stěna
