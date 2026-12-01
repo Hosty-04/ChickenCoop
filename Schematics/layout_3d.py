@@ -125,13 +125,13 @@ def compass(x, y, r=13):
 
 KY = 55.0   # střed dvířek a krabičky K podél SZ stěny (od SV rohu)
 
-def nw_wall_items(ymax=DY):
+def nw_wall_items(ymax=DY, dz=0.0):
     """Vnější strana SZ stěny: lišty, akumulátor, drážky, dvířka, krabička K."""
     duct([(17.8, 101.9), (17.8, ZC), (KY - 5.55, ZC)], "x", 0, -1)
     duct([(KY + 5.55, ZC), (ymax, ZC)], "x", 0, -1)
-    box(-2.6, 0, KY - 9.7, KY - 7.35, 0, 39, "#bfc3c7"); box(-2.6, 0, KY + 7.35, KY + 9.7, 0, 39, "#bfc3c7")   # drážky (U-profily)
-    box(-1.8, -0.6, KY - 7.35, KY + 7.35, 3, 32.3, "#f2f2f2")                                                   # dvířka
-    line([(-1.2, KY, 32.3), (-1.2, KY, ZC - 5.3)], sw=0.45)                                                      # lanko
+    box(-2.6, 0, KY - 9.7, KY - 7.35, dz, 39 + dz, "#bfc3c7"); box(-2.6, 0, KY + 7.35, KY + 9.7, dz, 39 + dz, "#bfc3c7")   # drážky (U-profily)
+    box(-1.8, -0.6, KY - 7.35, KY + 7.35, 3 + dz, 32.3 + dz, "#f2f2f2")                                                   # dvířka
+    line([(-1.2, KY, 32.3 + dz), (-1.2, KY, ZC - 5.3)], sw=0.45)                                                      # lanko
     box(-5, 0, 12.1, 23.4, 101.9, 112.5, BOX)                                                                    # akumulátor
     box(-4, 0, KY - 5.55, KY + 5.55, ZC - 5.3, ZC + 5.3, BOX)                                                    # krabička K
 
@@ -139,7 +139,7 @@ def nw_wall_items(ymax=DY):
 def exterior():
     box(-88, DX + 8, -8, DY + 48, -3, 0, GROUND)
     box(0, DX, 0, DY, 0, H, WALL)                                    # budova
-    nw_wall_items()
+    nw_wall_items(dz=T * S)   # stejná výška nad zemí jako ve vnitřním pohledu
     duct([(0, ZC), (16.8, ZC), (16.8, 96.6)], "y", DY, +1)          # za rohem na JZ stěně k panelu
     # JZ stěna: panel v rámečku, vchod (do poloviny výšky panelu)
     box(5.6, 28, DY, DY + 2, 96.6, 117.8, "#9aa0a6")
@@ -163,7 +163,7 @@ def exterior():
 
 # ---------- B: řez kurníkem (od západu, bez střechy, SZ a JZ stěna odříznuté) ----------
 def interior():
-    LOW, CUT = 14, 81                                               # výška řezu, konec plné části SZ stěny
+    LOW, CUT = 14, 73                                               # výška řezu, konec plné části SZ stěny
     box(-T - 4, DX + T + 4, -T - 4, DY + T + 30, -3, 0, GROUND)
     box(0, DX, 0, DY, 0, 0.01, "#efebe4", faces="z")                # podlaha
     box(-T, DX + T, -T, 0, 0, H, WALL)                              # SV (zadní) stěna
@@ -185,9 +185,13 @@ def interior():
         box(x0, x1 - 0.5, a + 0.5, b - 0.5, 2.2, 3.6, "#8a8a8a", sw=0.35)
         box(x0 - 0.5, x1, a - 0.5, b + 0.5, 3.6, 5.0, WOOD, sw=0.45)
         z0, zb, zf = 5.0, 30, 22
-        poly([(x0, a, z0), (x0, b, z0), (x0, b, zf), (x0, a, zf)], NEST)                       # čelo s otvorem
-        poly([(x0, b, z0), (x1, b, z0), (x1, b, zb), (x0, b, zf)], shade(NEST, 0.8))            # bok
-        poly([(x0, a, zf), (x0, b, zf), (x1, b, zb), (x1, a, zb)], shade(NEST, 1.35))           # spádovaná střecha
+        # plochy bez obrysu, obrys bez spodní hrany (hnízdo leží na vážicí desce)
+        poly([(x0, a, z0), (x0, b, z0), (x0, b, zf), (x0, a, zf)], NEST, stroke="none")         # čelo s otvorem
+        poly([(x0, b, z0), (x1, b, z0), (x1, b, zb), (x0, b, zf)], shade(NEST, 0.8), stroke="none")  # bok
+        poly([(x0, a, zf), (x0, b, zf), (x1, b, zb), (x1, a, zb)], shade(NEST, 1.35), stroke="none") # spádovaná střecha
+        line([(x0, a, z0), (x0, a, zf), (x1, a, zb), (x1, b, zb), (x1, b, z0)])
+        line([(x0, a, zf), (x0, b, zf), (x1, b, zb)])
+        line([(x0, b, z0), (x0, b, zf)])
         q = 0.25 * (b - a)
         poly([(x0, a + q, z0 + 3), (x0, b - q, z0 + 3), (x0, b - q, zf - 4), (x0, a + q, zf - 4)], "#5a4a35", sw=0.4)
     # SZ stěna: plná u severního rohu (s krabičkou K), dál odříznutá; JZ stěna odříznutá s vchodem
