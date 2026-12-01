@@ -138,7 +138,7 @@ Příjem dat (manuální ovládání) následuje vždy po skončení vysílání
 
 Kalibrace tenzometrů probíhá vůči etalonu o hmotnosti 1 kg a oba její kroky se spouštějí z webové stránky právě tímto manuálním ovládáním. S prázdným hnízdem se nejprve vynulováním uloží referenční nulová hodnota, poté se s etalonem uprostřed hnízda kalibrací spočítá převodní konstanta (gramy na jeden dílek převodníku); obojí si hnízdový řadič uloží do paměti EEPROM. Vynulování i kalibrace proběhnou ihned po přijetí, a to jen u vybraných hnízd; ostatní hnízda se přitom neměří a po dokončení se odešlou všechny bajty, takže stránka hned ukáže výsledek.
 
-Komunikaci mezi hlavní řídicí jednotkou (master) a hnízdovými řídicími jednotkami (slave), propojenými sériově přes sběrnici RS485 v topologii daisy chain, zajišťuje periferie LPUART (Low-Power UART), která nevyžaduje hodinový signál a vyznačuje se nízkou spotřebou energie. RS485 byla zvolena, protože propojí jedním párem vodičů více jednotek. Topologie daisy chain vystačí s jedním kabelem vedeným od krabičky ke krabičce; hvězda by potřebovala samostatný kabel ke každé krabičce a sběrnici RS485 nesvědčí kvůli odrazům na odbočkách. Sběrnice je pro potlačení odrazů na obou koncích zakončena terminačním rezistorem 120 Ω: na hlavní desce trvale, na hnízdové desce přes pájecí propojku JP1 (TERM), která se propojí jen na posledním hnízdě. Přenosová rychlost je 9600 Bd. Na aplikační vrstvě slouží tradiční a jednoduchý protokol Modbus RTU. Ten vytváří datový rámec obsahující adresu jednotky slave, přenášená data a kontrolní součet CRC pro detekci chyb při přenosu. Hardware LPUART v mikrořadiči následně převádí jednotlivé bajty na sériový datový tok, doplňuje start a stop bity a zajišťuje jejich přenos po sběrnici; na straně přijímače probíhá opačný proces. Během komunikace s hnízdy je na pinu LPUART RX zapnutý interní pull-up, protože SN65HVD72 má při vysílání výstup R ve vysoké impedanci; spotřeba je zanedbatelná.
+Komunikaci mezi hlavní řídicí jednotkou (master) a hnízdovými řídicími jednotkami (slave), propojenými sériově přes sběrnici RS485 v topologii daisy chain, zajišťuje periferie LPUART (Low-Power UART), která nevyžaduje hodinový signál a vyznačuje se nízkou spotřebou energie. RS485 byla zvolena, protože propojí jedním párem vodičů více jednotek. Topologie daisy chain vystačí s jedním kabelem vedeným od krabičky ke krabičce; hvězda by potřebovala samostatný kabel ke každé krabičce a sběrnici RS485 nesvědčí kvůli odrazům na odbočkách. Sběrnice je pro potlačení odrazů na obou koncích zakončena terminačním rezistorem 100 Ω: na hlavní desce trvale, na hnízdové desce přes pájecí propojku JP1 (TERM), která se propojí jen na posledním hnízdě. Aby se signál na konci vedení neodrážel, musí hodnota terminačního rezistoru odpovídat charakteristické impedanci kabelu ([TI SLLA272][slla272], kap. 6; datasheet SN65HVD72). Obvykle uváděná hodnota 120 Ω vychází z kabelů pro RS485 s impedancí 120 Ω, sběrnice je však vedena kabelem UTP CAT5e, jehož jmenovitá impedance je 100 Ω, proto byla zvolena terminace 100 Ω. Dva rezistory 100 Ω paralelně představují pro budič zátěž 50 Ω, což je o něco méně než minimální zátěž 54 Ω, se kterou datasheet SN65HVD72 počítá v doporučených pracovních podmínkách a pro kterou zaručuje diferenciální výstupní napětí nejméně 1,5 V. Výstupní proud budiče (asi 40 mA) přitom zůstává pod povolenou mezí 60 mA. Přenosová rychlost je 9600 Bd. Na aplikační vrstvě slouží tradiční a jednoduchý protokol Modbus RTU. Ten vytváří datový rámec obsahující adresu jednotky slave, přenášená data a kontrolní součet CRC pro detekci chyb při přenosu. Hardware LPUART v mikrořadiči následně převádí jednotlivé bajty na sériový datový tok, doplňuje start a stop bity a zajišťuje jejich přenos po sběrnici; na straně přijímače probíhá opačný proces. Během komunikace s hnízdy je na pinu LPUART RX zapnutý interní pull-up, protože SN65HVD72 má při vysílání výstup R ve vysoké impedanci; spotřeba je zanedbatelná.
 
 Hnízdové řadiče mají adresy 1 až N podle pořadí v řetězci (nastavují se 4bitovým DIP přepínačem) a hlavní řadič je obsluhuje jeden po druhém. Nejprve připojí napájení, potom funkcí 0x10 zapíše do registrů 0 a 1 příkaz a jeho parametr: 1 = změřit (parametrem je dnešní datum, aby hnízdový řadič kontroloval drift nanejvýš jednou denně), 2 = vynulovat, 3 = zkalibrovat (parametrem je hmotnost etalonu v gramech) a 4 = uvolnit sběrnici. Na odpověď čeká nejvýše 200 ms; nepřijde-li, zápis zopakuje, celkem nejvýše třikrát. Potom 3,7 s mlčí, aby hnízdový řadič mohl v klidu ustálit HX711 a odebrat 32 vzorků, a následně se ho každých 250 ms, nejdéle však 10 s, ptá na výsledek, což pokryje i kontrolu driftu. Funkcí 0x03 přitom čte registry 2 až 4: stav (0 = čeká, 1 = měří, 2 = hotovo), počet vajec a příznaky (bit 0 kvočna, bit 1 nezkalibrovaná váha, bit 2 porucha váhy, bit 3 nevynulovaná váha). Obsluha jednoho hnízda tak trvá obvykle asi 4 s, nejdéle 15 s. Po příkazu „uvolnit“ vypne hnízdový řadič místní SN65HVD72 a HX711, připojí napájení další krabičky a přejde do režimu Stop bez RTC; po obsloužení všech hnízd odpojí hlavní řadič napájení celé větve. Neozve-li se některé hnízdo, nedostanou napájení ani hnízda za ním. Nepřijde-li hnízdovému řadiči 30 s žádný dotaz, přejde do režimu Stop sám, ale napájení další krabičky nepřipojí.
 
@@ -543,8 +543,8 @@ Mikrospínače spotřebovávají málo energie, a to jen velmi krátkou dobu; v�
 | HX711 a tenzometr | 4,4 mA | 4,4 mA | 587 µAh | 645 µAh |
 | Spínače (P,pu) | 33 µA | 33 µA | 13,2 µAh | 14,4 µAh |
 | Spínače (P,pd) | 33 µA | 33 µA | 8,8 µAh | 9,63 µAh |
-| Terminace RS485 (průměr) | 0,56 mA | 0,83 mA | 74,1 µAh | 122 µAh |
-| **Celkem** | **6,78 mA** | **7,72 mA** | **0,917 mAh** | **1,15 mAh** |
+| Terminace RS485 (průměr) | 0,64 mA | 0,95 mA | 84,7 µAh | 139 µAh |
+| **Celkem** | **6,86 mA** | **7,84 mA** | **0,927 mAh** | **1,16 mAh** |
 
 <br>
 
@@ -581,7 +581,7 @@ t_{T,max} = 24 \cdot h \cdot n_{B,max} \cdot t_B + h \cdot \frac{t_r}{t_p} \cdot
 $$
 
 $$
-I_T = \frac{U_{diff}}{R} = \frac{U_{diff}}{R_{term} \parallel R_{term}} = \frac{2\ \text{V}}{120\ \Omega \parallel 120\ \Omega} = 33\ \text{mA} \approx \mathbf{35\ \text{mA}}
+I_T = \frac{U_{diff}}{R} = \frac{U_{diff}}{R_{term} \parallel R_{term}} = \frac{2\ \text{V}}{100\ \Omega \parallel 100\ \Omega} = \mathbf{40\ \text{mA}}
 $$
 
 $$
@@ -621,7 +621,7 @@ kde:
 - $n_{B,max}$ ... počet přenesených bajtů s jedním dotazem a odpovědí na stav navíc
 - $n_{B,s}$ ... počet bajtů jednoho dotazu na stav s odpovědí
 - $t_B$ ... doba přenosu jednoho bajtu při 9600 Bd (start bit + 8 bitů + stop bit = 10 bitů)
-- $I_T$ ... proud terminačními rezistory během vysílání (dva rezistory 120 Ω paralelně)
+- $I_T$ ... proud terminačními rezistory během vysílání (dva rezistory 100 Ω paralelně)
 - $t_r$ ... čas navíc při aktualizaci referenční nulové hodnoty tenzometru (nanejvýš jednou denně)
 - $t_v$ ... doba vzorkování
 - $t_p$ ... perioda dotazování na stav měření
@@ -634,7 +634,7 @@ kde:
 - $R_{pull}$ ... pull-up/pull-down rezistor o hodnotě 100 kΩ
 - $R_G$ ... ochranný rezistor
 
-STM32 NUCLEO-L031K6, SN65HVD72, HX711 a tenzometr jsou přítomny v každé krabičce Kx, ale díky chytrému využití tranzistorových spínačů je zapnuté vždy jen to, co zrovna pracuje, což znamená několikanásobně nižší spotřebu. Využito je šest spínačů s P-MOS tranzistorem a pull-up rezistorem a pět spínačů s P-MOS tranzistorem a pull-down rezistorem. Spínače s P-MOS tranzistorem s pull-up rezistorem spotřebovávají energii pouze tehdy, když probíhá kontrola vajec a jsou sepnuty (každý z nich je sepnutý jinak dlouho). Spínače s P-MOS tranzistorem s pull-down rezistorem spotřebovávají energii pouze tehdy, když probíhá kontrola vajec a jsou rozepnuty (každý z nich je rozepnutý jinak dlouho). Spínač napájení větve je sepnutý po celou dobu kontroly všech pěti hnízd a každý další v řetězci o jedno hnízdo kratší dobu, odtud součet 5 + 4 + 3 + 2 + 1; spínač s pull-down rezistorem je v krabičce rozepnutý, dokud se kontrolují hnízda za ní, odtud součet 4 + 3 + 2 + 1. Přes ochranné rezistory teče proud pouze po velmi krátkou dobu, a to při změně stavu spínače. Teoreticky by bylo možné namísto P-MOS spínačů s pull-down rezistorem čipy SN65HVD72 a HX711 uspávat. To by sice snížilo spotřebu, ale ta se pro tyto spínače pohybuje už tak velmi nízko (8,8–9,6 µAh/den). Terminace odebírá asi 35 mA jen během vysílání rámců, v tabulce je proto uveden průměrný proud za dobu kontroly vajec.
+STM32 NUCLEO-L031K6, SN65HVD72, HX711 a tenzometr jsou přítomny v každé krabičce Kx, ale díky chytrému využití tranzistorových spínačů je zapnuté vždy jen to, co zrovna pracuje, což znamená několikanásobně nižší spotřebu. Využito je šest spínačů s P-MOS tranzistorem a pull-up rezistorem a pět spínačů s P-MOS tranzistorem a pull-down rezistorem. Spínače s P-MOS tranzistorem s pull-up rezistorem spotřebovávají energii pouze tehdy, když probíhá kontrola vajec a jsou sepnuty (každý z nich je sepnutý jinak dlouho). Spínače s P-MOS tranzistorem s pull-down rezistorem spotřebovávají energii pouze tehdy, když probíhá kontrola vajec a jsou rozepnuty (každý z nich je rozepnutý jinak dlouho). Spínač napájení větve je sepnutý po celou dobu kontroly všech pěti hnízd a každý další v řetězci o jedno hnízdo kratší dobu, odtud součet 5 + 4 + 3 + 2 + 1; spínač s pull-down rezistorem je v krabičce rozepnutý, dokud se kontrolují hnízda za ní, odtud součet 4 + 3 + 2 + 1. Přes ochranné rezistory teče proud pouze po velmi krátkou dobu, a to při změně stavu spínače. Teoreticky by bylo možné namísto P-MOS spínačů s pull-down rezistorem čipy SN65HVD72 a HX711 uspávat. To by sice snížilo spotřebu, ale ta se pro tyto spínače pohybuje už tak velmi nízko (8,8–9,6 µAh/den). Terminace odebírá asi 40 mA jen během vysílání rámců (napětí 2 V je typická hodnota z datasheetu SN65HVD72 při zátěži 54 Ω, proto jde o odhad), v tabulce je proto uveden průměrný proud za dobu kontroly vajec.
 
 ### Komunikace (25 s a 5–15 s)
 
@@ -697,12 +697,12 @@ CPU je většinu času v režimu Stop2 s RTC.
 
 | Blok | Spotřeba (typ) | Podíl | Spotřeba (max) | Podíl |
 |:---|:---:|:---:|:---:|:---:|
-| Kontrola vajec | 917 µAh | 43,6 % | 1,15 mAh | 6,6 % |
-| Pohyb dvířek | 897 µAh | 42,7 % | 15,0 mAh | 86,4 % |
-| Komunikace | 153 µAh | 7,3 % | 166 µAh | 1,0 % |
+| Kontrola vajec | 927 µAh | 43,9 % | 1,16 mAh | 6,7 % |
+| Pohyb dvířek | 897 µAh | 42,5 % | 15,0 mAh | 86,3 % |
+| Komunikace | 153 µAh | 7,2 % | 166 µAh | 1,0 % |
 | Klidový režim | 130 µAh | 6,2 % | 1,04 mAh | 6,0 % |
 | Kontrola panelu a baterie | 3,53 µAh | 0,2 % | 6,89 µAh | < 0,1 % |
-| **Celkem** | **2,10 mAh** | **100 %** | **17,4 mAh** | **100 %** |
+| **Celkem** | **2,11 mAh** | **100 %** | **17,4 mAh** | **100 %** |
 
 ### Energie dodávaná do akumulátoru
 
@@ -833,7 +833,7 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 | DIP přepínač 4pól | 2 ks | [Odkaz][prepinac] | 13,22 Kč | 16,00 Kč |
 | Rezistor 1 MΩ | 2 ks | [Odkaz][odpor-1M] | 1,65 Kč | 2,00 Kč |
 | Rezistor 330 kΩ | 2 ks | [Odkaz][odpor-330k] | 1,65 Kč | 2,00 Kč |
-| Rezistor 120 Ω | 3 ks | [Odkaz][odpor-120] | 2,48 Kč | 3,00 Kč |
+| Rezistor 100 Ω | 3 ks | [Odkaz][odpor-100] | 2,48 Kč | 3,00 Kč |
 | Kondenzátor 1 µF | 10 ks | [Odkaz][kondik-1u] | 4,46 Kč | 5,40 Kč |
 | Kondenzátor s nízkým ESR | 20 ks | [Odkaz][kondik-esr] | 23,44 Kč | 28,36 Kč |
 | Adaptér pro SO8 | 3 ks | [Odkaz][so8] | 9,92 Kč | 12,00 Kč |
@@ -895,7 +895,9 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 [prepinac]: https://www.gme.cz/v/1498853/connfly-dip-04-blue-dip-prepinac-4pol
 [odpor-1M]: https://dratek.cz/arduino-platforma/7658-rezistor-1m-0.25-w-1.html
 [odpor-330k]: https://dratek.cz/arduino-platforma/174965-metalizovany-rezistor-330k-0-25w-1.html
-[odpor-120]: https://dratek.cz/arduino-platforma/148642-rezistor-120r-0.25-w-1.html
+<!-- TODO: odkaz a cena níže patří ještě k rezistoru 120 Ω, nahradit odkazem na 100 Ω -->
+[odpor-100]: https://dratek.cz/arduino-platforma/148642-rezistor-120r-0.25-w-1.html
+[slla272]: https://www.ti.com/lit/an/slla272d/slla272d.pdf
 [kondik-1u]: https://www.gme.cz/v/1486151/hitano-ck-1u-50v-x7r-rm508-10-keramicky-kondenzator
 [kondik-esr]: https://www.tme.eu/cz/details/ed1e470mnn0511u/elektrolyticke-kondenzatory-tht/elite/
 [so8]: https://dratek.cz/arduino-platforma/1046-dps-adapter-sop8-so8-soic8-na-dip8.html
