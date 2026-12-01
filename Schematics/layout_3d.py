@@ -85,24 +85,32 @@ DX, DY, H, T = 110.0, 132.0, 131.8, 6.0   # SZ stěna = DY, JZ stěna = DX (sou�
 
 # Souřadnice: x od SZ stěny (x=0) k JV stěně (x=DX), y od SV stěny (y=0) k JZ stěně (y=DY).
 # Pohled je od západu: viditelné jsou plochy směřující na SZ (-x), JZ (+y) a nahoru.
-ZC = 49.6                         # výška lišty u krabičky K (střed krabičky)
+ZC = 76.0                         # výška lišty a krabičky K, zarovnaná s datovým kabelem uvnitř
 
-def compass(x, y):
-    # sever leží ve směru (-1, -1): SZ = -x, SV = -y
-    cx, cy = P(x, y, 0)
-    out.append(f'<line x1="{cx+9:.2f}" y1="{cy:.2f}" x2="{cx-9:.2f}" y2="{cy:.2f}" stroke="#000" stroke-width="0.7"/>')
-    out.append(f'<polygon points="{cx-12:.2f},{cy:.2f} {cx-7:.2f},{cy-2.4:.2f} {cx-7:.2f},{cy+2.4:.2f}" fill="#000"/>')
-    text(cx - 14, cy + FS * 0.35, "S", "end")
+def compass(x, y, r=13):
+    """Kompas ležící na zemi. Sever je ve směru (-1, -1) (SZ = -x, SV = -y), západ míří k pozorovateli."""
+    n = 48
+    ring = [(x + r * math.cos(2*math.pi*i/n), y + r * math.sin(2*math.pi*i/n), 0) for i in range(n)]
+    poly(ring, "#ffffff", sw=0.5)
+    k = r / math.sqrt(2)
+    dirs = {"S": (-k, -k), "J": (k, k), "V": (k, -k), "Z": (-k, k)}
+    for name, (dx, dy) in dirs.items():
+        w = 0.16 * r; px, py = -dy / r * w * math.sqrt(2) / 2, dx / r * w * math.sqrt(2) / 2
+        tip = (x + dx, y + dy, 0)
+        fill = "#000" if name == "S" else "#ffffff"
+        poly([tip, (x + px, y + py, 0), (x - px, y - py, 0)], fill, sw=0.4)
+        lx, ly = P(x + dx * 1.45, y + dy * 1.45, 0)
+        out.append(f'<text x="{lx:.2f}" y="{ly + FS*0.35:.2f}" font-family="{FONT}" font-size="{FS*0.85:.2f}" text-anchor="middle"{" font-weight=\"bold\"" if name == "S" else ""}>{name}</text>')
 
 def nw_wall_items(ymax=DY):
     """Vnější strana SZ stěny: lišty, akumulátor, drážky, dvířka, krabička K."""
-    duct([(17.8, 96.6), (17.8, ZC), (49, ZC)], "x", 0, -1)
-    duct([(71.3, ZC), (ymax, ZC)], "x", 0, -1)
+    duct([(17.8, 101.9), (17.8, ZC), (54.6, ZC)], "x", 0, -1)
+    duct([(65.7, ZC), (ymax, ZC)], "x", 0, -1)
     box(-2.6, 0, 50.3, 52.65, 0, 39, "#bfc3c7"); box(-2.6, 0, 67.35, 69.7, 0, 39, "#bfc3c7")   # drážky (U-profily)
     box(-1.8, -0.6, 52.65, 67.35, 3, 32.3, "#f2f2f2")                                           # dvířka
-    line([(-1.2, 60, 32.3), (-1.2, 60, 39)], sw=0.8)
-    box(-10, 0, 6.5, 29, 96.6, 117.8, BOX)                                                       # akumulátor
-    box(-8, 0, 49, 71.3, 39, 60.2, BOX)                                                          # krabička K
+    line([(-1.2, 60, 32.3), (-1.2, 60, ZC - 5.3)], sw=0.45)                                      # lanko
+    box(-5, 0, 12.1, 23.4, 101.9, 112.5, BOX)                                                    # akumulátor
+    box(-4, 0, 54.6, 65.7, ZC - 5.3, ZC + 5.3, BOX)                                              # krabička K
 
 # ---------- A: pohled zvenku (od západu) ----------
 def exterior():
@@ -119,17 +127,17 @@ def exterior():
     line([(55.5, DY + 1.6, 50), (55.5, DY + 1.6, 56)], sw=1.4)
     box(-9, DX + 3, -3, DY + 9, H, H + 4.5, ROOF)                   # plochá střecha s přesahem
     fence("x", DY, -80, 0)                                          # plot výběhu navazuje na JZ stěnu
-    label((-10, 17.8, 107), -38, -4, "Akumulátor", "end")
-    label((-8, 60, 52), -66, -6, "Krabička K", "end")
-    label((-1.8, 60, 18), -60, 14, "Dvířka", "end")
-    label((16.8, DY + 1.4, 84), 62, 18, "Lišta s kabely")
+    label((-5, 17.8, 107), -44, -4, "Akumulátor", "end")
+    label((-4, 60, ZC), -72, -2, "Krabička K", "end")
+    label((-1.2, 60, 55), -72, 4, "Lanko", "end")
+    label((-1.8, 60, 18), -66, 10, "Dvířka", "end")
+    label((16.8, DY + 1.4, 88), 62, 14, "Lišta s kabely")
     label((16.8, DY + 2, 110), 64, -30, "Fotovoltaický panel|pod přesahem střechy")
     label((47, DY + 1.6, 30), 58, 14, "Vchod")
     label((70, DY + 9, H + 4.5), 30, -44, "Plochá střecha|s přesahem")
-    label((-40, DY, 40), 70, 66, "Plot výběhu")
-    ground_text(-44, 52, "výběh", axis="y")
-    ground_text(60, DY + 30, "mimo výběh", axis="x")
-    compass(-60, DY + 30)
+    label((-40, DY, 40), 44, 70, "Plot výběhu")
+    label((-50, 40, 0), -40, 14, "Výběh", "end")
+    compass(DX + 40, DY + 46)
 
 # ---------- B: řez kurníkem (od západu, bez střechy, SZ a JZ stěna odříznuté) ----------
 def interior():
@@ -140,13 +148,13 @@ def interior():
     box(DX, DX + T, 0, DY + T, 0, H, WALL)                          # JV (pravá) stěna
     # hnízda vedle sebe u JV stěny vzadu, krabičky nad nimi
     nests = [(8, 32), (38, 62)]
-    kz0, kz1, cz = 44, 61, 76
+    kz0, kz1, cz = 46, 54.5, ZC
     ky = [(a + b) / 2 for a, b in nests]
-    duct([(ky[1], kz1), (ky[1], cz), (0, cz)], "x", DX, -1)          # po JV stěně do rohu
+    duct([(ky[1], kz1), (ky[1], cz), (1.4 + 1.3, cz)], "x", DX, -1)  # po JV stěně do rohu
     duct([(ky[0], kz1), (ky[0], cz)], "x", DX, -1)
-    duct([(DX, cz), (0, cz)], "y", 0, +1)                            # po zadní stěně na protější stranu
+    duct([(DX - 1.3, cz), (0, cz)], "y", 0, +1)                      # po zadní stěně na protější stranu
     for k in ky: duct([(k, kz0), (k, 6)], "x", DX, -1, w=1.6, d=1.0) # kabel tenzometru
-    for k in ky: box(DX - 8, DX, k - 10, k + 10, kz0, kz1, BOX)
+    for k in ky: box(DX - 4, DX, k - 5, k + 5, kz0, kz1, BOX)
     for a, b in nests:
         Dp = 34; x1 = DX; x0 = x1 - Dp
         box(x0 - 1, x1, a - 1, b + 1, 0, 2.2, WOOD, sw=0.45)
@@ -164,11 +172,9 @@ def interior():
     box(-T, 0, CUT, DY + T, 0, LOW, WALL)
     door = (34, 60.5)
     box(0, door[0], DY, DY + T, 0, LOW, WALL); box(door[1], DX + T, DY, DY + T, 0, LOW, WALL)
-    # skrytý úsek kabelu po vnitřní straně SZ stěny ke krabičce K
-    line([(0, 0, cz), (0, 60, cz), (0, 60, 60.2)], stroke="#000", sw=0.7, dash="2,1.5")
     label((DX - 1.4, 18, cz), 40, -40, "Lišta s datovým kabelem")
-    label((DX - 8, ky[0], kz1 - 4), 46, -10, "Krabička K1")
-    label((DX - 8, ky[1], kz1 - 4), 46, 6, "Krabička K2")
+    label((DX - 4, ky[0], 50), 50, -10, "Krabička K1")
+    label((DX - 4, ky[1], 50), 46, 6, "Krabička K2")
     label((DX - 1, ky[1], 37), 52, 18, "Kabel|tenzometru")
     a1, a2 = P(DX - 34, ky[0], 14), P(DX - 34, ky[1], 14)
     tx, ty = a2[0] + 40, a2[1] + 40
@@ -177,10 +183,9 @@ def interior():
         out.append(f'<line x1="{ax:.2f}" y1="{ay:.2f}" x2="{tx:.2f}" y2="{ty:.2f}" stroke="#000" stroke-width="0.4"/>')
     out.append(f'<line x1="{tx:.2f}" y1="{ty:.2f}" x2="{tx+3:.2f}" y2="{ty:.2f}" stroke="#000" stroke-width="0.4"/>')
     text(tx + 4, ty + FS * 0.35, "Snášková hnízda")
-    label((0, 30, cz), -60, -34, "Skrytý úsek kabelu po vnitřní|straně stěny ke krabičce K", "end")
-    label((-8, 60, 52), -60, -6, "Krabička K (zvenku)", "end")
+    label((82, 1.4, cz), -60, -40, "Dál za stěnou po její vnitřní|straně a skrz zeď ke krabičce K", "end")
+    label((-4, 60, ZC), -60, 10, "Krabička K (zvenku)", "end")
     label(((door[0] + door[1]) / 2, DY + T / 2, 0), 40, 30, "Vchod")
-    compass(-20, DY + 40)
 
 def render(fn):
     out.clear(); fn()
