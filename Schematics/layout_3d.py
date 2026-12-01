@@ -9,7 +9,9 @@ C, S = math.cos(math.radians(30)), math.sin(math.radians(30))
 FS = 8.5
 FONT = "DejaVu Sans, sans-serif"
 
-def P(x, y, z):  # x -> vpravo nahoru, y -> vpravo dolů, z -> nahoru; viditelné stěny -x, +y, +z
+XO = 0.0   # posun x (prvky na vnější straně SZ stěny v řezu leží na ploše x = -T)
+def P(x, y, z):
+    x = x + XO  # x -> vpravo nahoru, y -> vpravo dolů, z -> nahoru; viditelné stěny -x, +y, +z
     return ((x + y) * C, (-x + y) * S - z)
 
 out = []
@@ -191,7 +193,8 @@ def interior():
     poly([(-T, -T, 0), (-T, DY + T, 0), (-T, DY + T, LOW), (-T, CUT, LOW), (-T, CUT, H), (-T, -T, H)], shade(WALL, 0.8))
     poly([(-T, -T, H), (0, -T, H), (0, CUT, H), (-T, CUT, H)], shade(WALL, 1.4))
     poly([(-T, CUT, LOW), (0, CUT, LOW), (0, CUT, H), (-T, CUT, H)], WALL)                  # čelo řezu
-    nw_wall_items(ymax=CUT - 1.3)
+    global XO
+    XO = -T; nw_wall_items(ymax=CUT - 1.3); XO = 0.0
     door = (34, 60.5)
     # odříznutý zbytek JZ stěny navazuje na SZ i JV stěnu bez spár
     poly([(-T, CUT, LOW), (0, CUT, LOW), (0, DY, LOW), (door[0], DY, LOW), (door[0], DY + T, LOW), (-T, DY + T, LOW)], shade(WALL, 1.4))
