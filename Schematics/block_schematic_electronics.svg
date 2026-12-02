@@ -44,7 +44,6 @@
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 200.9881,259.6458 L 202.8479,258.9102 L 199.0814,249.3867 L 197.2216,250.1223 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 203.0119,259.6458 L 201.1521,258.9102 L 204.9186,249.3867 L 206.7784,250.1223 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 201.0000,58.0000 L 201.0000,259.3440 L 203.0000,259.3440 L 203.0000,58.0000 Z" />
-    <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.46666px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:start" x="208.0000" y="162.0000">ADC</text>
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 173.6458,272.2119 L 172.9102,270.3521 L 163.3867,274.1186 L 164.1223,275.9784 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 173.6458,270.1881 L 172.9102,272.0479 L 163.3867,268.2814 L 164.1223,266.4216 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 144.0000,203.0000 L 160.0000,203.0000 L 160.0000,201.0000 L 144.0000,201.0000 Z" />
@@ -67,8 +66,9 @@
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 29.0000,402.0000 L 29.0000,431.3440 L 31.0000,431.3440 L 31.0000,402.0000 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 58.3542,372.9881 L 59.0898,374.8479 L 68.6133,371.0814 L 67.8777,369.2216 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 58.3542,375.0119 L 59.0898,373.1521 L 68.6133,376.9186 L 67.8777,378.7784 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 184.2000,316.0000 L 184.2000,375.0000 L 186.2000,375.0000 L 186.2000,316.0000 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 186.2000,373.0000 L 58.6560,373.0000 L 58.6560,375.0000 L 186.2000,375.0000 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 174.0000,303.8000 L 158.0000,303.8000 L 158.0000,305.8000 L 174.0000,305.8000 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 158.0000,303.8000 L 158.0000,375.0000 L 160.0000,375.0000 L 160.0000,303.8000 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 160.0000,373.0000 L 58.6560,373.0000 L 58.6560,375.0000 L 160.0000,375.0000 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 203.0119,316.3542 L 201.1521,317.0898 L 204.9186,326.6133 L 206.7784,325.8777 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 200.9881,316.3542 L 202.8479,317.0898 L 199.0814,326.6133 L 197.2216,325.8777 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 203.0000,432.0000 L 203.0000,316.6560 L 201.0000,316.6560 L 201.0000,432.0000 Z" />
