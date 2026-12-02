@@ -1,6 +1,8 @@
 # Přestylování grafu v panel_characteristic.xlsx do stejné podoby jako panel_characteristic.svg/png:
 # bodový graf s vyhlazenými čarami bez bodů, proud plnou čarou (levá osa), výkon čárkovaně (pravá osa),
-# čárkované vodicí čáry k Umpp a Impp, bod MPP, Noto Sans, čáry 0,56 mm, bez nadpisu, velikost 120 × 72 mm.
+# čárkované vodicí čáry k Umpp a Impp, bod MPP s popiskem nad ním, nadpis, legenda (jen I a P) v levém horním rohu,
+# Noto Sans, čáry 0,56 mm, velikost 150 × 115 mm (přes půl stránky).
+# Popisky os Umpp, Uoc, Impp, Isc místo čísel Excel neumí (popisky os jsou jen čísla) – ty má jen SVG/PNG.
 # Tabulka (vzorce) zůstává beze změny; vodicí čáry a MPP berou hodnoty z řádku U = 9 V přes vzorce.
 # Použití: python3 gen_panel_characteristic_xlsx.py Plots/panel_characteristic.xlsx
 import sys, openpyxl
@@ -37,11 +39,11 @@ def font(size=FS, color='000000'):
     return cp
 def rich(size=FS):
     return RichText(p=[Paragraph(pPr=ParagraphProperties(defRPr=font(size)), endParaRPr=font(size))])
-def title(text):
+def title(text, size=FS):
     from openpyxl.chart.title import Title
     from openpyxl.chart.text import Text
-    t = Title(tx=Text(rich=RichText(p=[Paragraph(pPr=ParagraphProperties(defRPr=font()),
-              r=[RegularTextRun(rPr=font(), t=text)])])), overlay=False)
+    t = Title(tx=Text(rich=RichText(p=[Paragraph(pPr=ParagraphProperties(defRPr=font(size)),
+              r=[RegularTextRun(rPr=font(size), t=text)])])), overlay=False)
     return t
 def line(w=LW, dash=None, color='000000'):
     ln = LineProperties(w=w, solidFill=color); ln.prstDash = dash
@@ -57,7 +59,7 @@ def ser(x, y, name, w=LW, dash=None, marker=False):
     return s
 
 U = Reference(ws, min_col=1, min_row=r0, max_row=r1)
-c1 = ScatterChart(); c1.style = 1; c1.legend = None; c1.title = None
+c1 = ScatterChart(); c1.style = 1; c1.title = title('V-A charakteristika fotovoltaického panelu', 850)
 c1.series.append(ser(U, Reference(ws, min_col=2, min_row=r0, max_row=r1), 'I [A]'))
 for a in (2, 4):
     gs = ser(Reference(ws, min_col=5, min_row=a, max_row=a+1), Reference(ws, min_col=6, min_row=a, max_row=a+1), 'Vodicí čára', LWH, 'dash')
@@ -85,7 +87,12 @@ c2.y_axis.axId = 200; c2.y_axis.crosses = 'max'; c2.y_axis.majorGridlines = None
 c2.x_axis.axId = 500; c2.x_axis.delete = True; c2.x_axis.title = None
 c2.y_axis.crossAx = 500; c2.x_axis.crossAx = 200
 c1 += c2
-c1.width, c1.height = 12.0, 7.2                  # cm, velikost v práci
+c1.width, c1.height = 15.0, 11.5                 # cm, velikost v práci (přes půl stránky)
+# legenda jen pro I a P (pořadí řad: I, vodicí ×2, MPP I, P, MPP), v levém horním rohu grafu
+from openpyxl.chart.legend import Legend, LegendEntry
+c1.legend = Legend(); c1.legend.overlay = True; c1.legend.txPr = rich()
+c1.legend.legendEntry = [LegendEntry(idx=k, delete=True) for k in (1, 2, 3, 5)]
+c1.legend.layout = Layout(manualLayout=ManualLayout(xMode='edge', yMode='edge', x=0.14, y=0.13, w=0.2, h=0.06))
 c1.graphical_properties = GraphicalProperties(noFill=True); c1.graphical_properties.line.noFill = True
 c1.plot_area.graphicalProperties = GraphicalProperties(noFill=True)
 c1.plot_area.graphicalProperties.line.noFill = True
