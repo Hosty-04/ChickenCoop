@@ -718,12 +718,12 @@ CPU je většinu času v režimu Stop2 s RTC.
 
 ### Energie dodávaná do akumulátoru
 
-| Orientace | Léto (mAh/den) | Zima (mAh/den) | Prosinec (mAh/den) |
-|:---|:---:|:---:|:---:|
-| Jih | 2607 | 1558 | 1289 |
-| Východ | 2499 | 444 | 322 |
-| Západ | 2607 | 556 | 322 |
-| Jihozápad | 2719 | 1224 | 967 |
+| Orientace | Léto (mAh/den) | Zima (mAh/den) |
+|:---|:---:|:---:|
+| Jih | 2607 | 1558 |
+| Východ | 2499 | 444 |
+| Západ | 2607 | 556 |
+| Jihozápad | 2719 | 1224 |
 
 <br>
 
@@ -782,12 +782,12 @@ Pro zjištění výkonu fotovoltaického panelu v lokalitě kurníku byl použit
 
 ### Energetická bilance
 
-| Orientace | Léto (mAh/den) | Zima (mAh/den) | Prosinec (mAh/den) |
-|:---|:---:|:---:|:---:|
-| Jih | +2582 | +1533 | +1264 |
-| Východ | +2474 | +419 | +297 |
-| Západ | +2582 | +531 | +297 |
-| Jihozápad | +2694 | +1199 | +942 |
+| Orientace | Léto (mAh/den) | Zima (mAh/den) |
+|:---|:---:|:---:|
+| Jih | +2582 | +1533 |
+| Východ | +2474 | +419 |
+| Západ | +2582 | +531 |
+| Jihozápad | +2694 | +1199 |
 
 <br>
 
@@ -814,7 +814,7 @@ kde:
 - $k_{krit}$ ... kritická hodnota nabití akumulátoru v zimě (50 %)
 - $Q_{den,typ}$, $Q_{den,max}$ ... typická denní spotřeba systému pro 5 hnízd a maximální pro 15 hnízd
 
-Energetická bilance je rozdílem energie dodávané do akumulátoru a součtu maximální denní spotřeby pro 15 hnízd (19,8 mAh), náboje ztraceného samovybíjením akumulátoru (4 mAh) a rezervy (1,2 mAh) — celkem 25 mAh. Prosinec je měsíc s nejnižší výrobou ve všech orientacích (PVGIS udává měsíční výrobu zaokrouhlenou na 0,1 kWh, u východu a západu tedy 0,1 kWh za 31 dní).
+Energetická bilance je rozdílem energie dodávané do akumulátoru a součtu maximální denní spotřeby pro 15 hnízd (19,8 mAh), náboje ztraceného samovybíjením akumulátoru (4 mAh) a rezervy (1,2 mAh) — celkem 25 mAh.
 
 Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou nehledě na orientaci fotovoltaického panelu. I se zohledněním zimního poklesu kapacity akumulátoru o 30 % vydrží plně nabitý akumulátor bez dobíjení až do zimní kritické hodnoty (50 %) přibližně 230 dní při typické denní spotřebě 5 hnízd a 59 dní při maximální denní spotřebě 15 hnízd včetně samovybíjení — v praxi provozní dobu omezuje spíše několik týdnů nepříznivého počasí v kombinaci s přirozeným stárnutím akumulátoru než samotná spotřeba systému a samovybíjení.
 
