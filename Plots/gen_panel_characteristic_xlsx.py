@@ -1,0 +1,93 @@
+# Přestylování grafu v panel_characteristic.xlsx do stejné podoby jako panel_characteristic.svg/png:
+# bodový graf s vyhlazenými čarami bez bodů, proud plnou čarou (levá osa), výkon čárkovaně (pravá osa),
+# čárkované vodicí čáry k Umpp a Impp, bod MPP, Noto Sans, čáry 0,56 mm, bez nadpisu, velikost 120 × 72 mm.
+# Tabulka (vzorce) zůstává beze změny; vodicí čáry a MPP berou hodnoty z řádku U = 9 V přes vzorce.
+# Použití: python3 gen_panel_characteristic_xlsx.py Plots/panel_characteristic.xlsx
+import sys, openpyxl
+from openpyxl.chart import ScatterChart, Reference, Series
+from openpyxl.chart.shapes import GraphicalProperties
+from openpyxl.chart.text import RichText
+from openpyxl.chart.label import DataLabelList
+from openpyxl.drawing.line import LineProperties
+from openpyxl.drawing.text import Paragraph, ParagraphProperties, CharacterProperties, Font, RegularTextRun
+from openpyxl.chart.layout import Layout, ManualLayout
+from openpyxl.chart.axis import ChartLines
+from openpyxl.chart.marker import Marker
+
+F = sys.argv[1]
+wb = openpyxl.load_workbook(F); ws = wb.active
+ws._charts = []
+EMU_PT = 12700
+LW = int(0.56/25.4*72*EMU_PT); LWG = int(0.15/25.4*72*EMU_PT); LWH = int(LW*0.6)
+FS = 680                                     # 6,8 pt jako ve schématech
+rows = [r for r in range(2, ws.max_row + 1) if ws.cell(r, 1).value is not None]
+r0, r1 = rows[0], rows[-1]
+rm = next(r for r in rows if ws.cell(r, 1).value == 9)        # Umpp = 9 V
+
+# pomocná data pro vodicí čáru a MPP (vzorce odkazují na tabulku)
+# (dvě rovné úsečky, protože LibreOffice vyhlazuje všechny řady jednoho grafu stejně)
+ws['E1'] = 'Vodicí čáry U [V]'; ws['F1'] = 'Vodicí čáry I [A]'; ws['G1'] = 'MPP P [W]'
+for k, (u, i) in enumerate([('=0', f'=B{rm}'), (f'=A{rm}', f'=B{rm}'), (f'=A{rm}', '=0'), (f'=A{rm}', f'=B{rm}')], start=2):
+    ws[f'E{k}'] = u; ws[f'F{k}'] = i
+ws['G2'] = f'=C{rm}'
+for col in 'EFG': ws.column_dimensions[col].width = 18
+
+def font(size=FS, color='000000'):
+    cp = CharacterProperties(sz=size, b=False, solidFill=color, latin=Font(typeface='Noto Sans'))
+    return cp
+def rich(size=FS):
+    return RichText(p=[Paragraph(pPr=ParagraphProperties(defRPr=font(size)), endParaRPr=font(size))])
+def title(text):
+    from openpyxl.chart.title import Title
+    from openpyxl.chart.text import Text
+    t = Title(tx=Text(rich=RichText(p=[Paragraph(pPr=ParagraphProperties(defRPr=font()),
+              r=[RegularTextRun(rPr=font(), t=text)])])), overlay=False)
+    return t
+def line(w=LW, dash=None, color='000000'):
+    ln = LineProperties(w=w, solidFill=color); ln.prstDash = dash
+    return GraphicalProperties(ln=ln)
+def ser(x, y, name, w=LW, dash=None, marker=False):
+    s = Series(y, x, title=name); s.smooth = True
+    s.graphicalProperties = line(w, dash)
+    if marker:
+        s.marker = Marker(symbol='circle', size=5); s.marker.graphicalProperties = GraphicalProperties(solidFill='000000', ln=LineProperties(solidFill='000000'))
+        s.graphicalProperties.line.noFill = True
+    else:
+        s.marker = Marker(symbol='none')
+    return s
+
+U = Reference(ws, min_col=1, min_row=r0, max_row=r1)
+c1 = ScatterChart(); c1.style = 1; c1.legend = None; c1.title = None
+c1.series.append(ser(U, Reference(ws, min_col=2, min_row=r0, max_row=r1), 'I [A]'))
+for a in (2, 4):
+    gs = ser(Reference(ws, min_col=5, min_row=a, max_row=a+1), Reference(ws, min_col=6, min_row=a, max_row=a+1), 'Vodicí čára', LWH, 'dash')
+    gs.smooth = False; c1.series.append(gs)
+c1.series.append(ser(Reference(ws, min_col=1, min_row=rm), Reference(ws, min_col=2, min_row=rm), 'MPP I', marker=True))
+
+c2 = ScatterChart(); c2.style = 1
+c2.series.append(ser(U, Reference(ws, min_col=3, min_row=r0, max_row=r1), 'P [W]', dash='dash'))
+mp = ser(Reference(ws, min_col=1, min_row=rm), Reference(ws, min_col=7, min_row=2), 'MPP', marker=True)
+mp.dLbls = DataLabelList(); mp.dLbls.showSerName = True; mp.dLbls.showVal = False; mp.dLbls.position = 't'; mp.dLbls.txPr = rich()
+for k in ('showLegendKey', 'showCatName', 'showPercent', 'showLeaderLines'): setattr(mp.dLbls, k, False)
+c2.series.append(mp)
+
+def style_axis(ax, ttl, lo, hi, step, fmt):
+    ax.title = title(ttl); ax.scaling.min = lo; ax.scaling.max = hi; ax.majorUnit = step
+    ax.number_format = fmt; ax.numFmt.sourceLinked = False if ax.numFmt else None
+    ax.majorTickMark = 'out'; ax.minorTickMark = 'none'; ax.tickLblPos = 'nextTo'
+    ax.graphicalProperties = line(); ax.txPr = rich(); ax.delete = False
+style_axis(c1.x_axis, 'U [V]', 0, 11, 1, '0')
+style_axis(c1.y_axis, 'I [A]', 0, 1.5, 0.25, '0.00')
+c1.x_axis.majorGridlines = ChartLines(spPr=line(LWG, color='B3B3B3'))
+c1.y_axis.majorGridlines = ChartLines(spPr=line(LWG, color='B3B3B3'))
+style_axis(c2.y_axis, 'P [W]', 0, 12, 2, '0')
+c2.y_axis.axId = 200; c2.y_axis.crosses = 'max'; c2.y_axis.majorGridlines = None
+c2.x_axis.axId = 500; c2.x_axis.delete = True; c2.x_axis.title = None
+c2.y_axis.crossAx = 500; c2.x_axis.crossAx = 200
+c1 += c2
+c1.width, c1.height = 12.0, 7.2                  # cm, velikost v práci
+c1.graphical_properties = GraphicalProperties(noFill=True); c1.graphical_properties.line.noFill = True
+c1.plot_area.graphicalProperties = GraphicalProperties(noFill=True)
+c1.plot_area.graphicalProperties.line.noFill = True
+ws.add_chart(c1, f'A{r1 + 3}')               # pod tabulkou
+wb.save(F)
