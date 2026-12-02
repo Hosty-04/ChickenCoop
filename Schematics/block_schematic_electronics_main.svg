@@ -22,23 +22,23 @@
     <rect style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:2.46;stroke-dasharray:none;stroke-opacity:1" width="64.0" height="64.0" x="210.0000" y="2.0000" />
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.41399px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" x="242.0000" y="31.1778">Dělič</text>
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.41399px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" x="242.0000" y="44.1953">napětí</text>
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 34.0000,107.7395 L 22.7805,96.5200 L 45.2195,96.5200 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 34.0000,107.7395 L 28.4461,96.5200 L 39.5539,96.5200 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 32.7700,66.0000 L 32.7700,101.0000 L 35.2300,101.0000 L 35.2300,66.0000 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 34.0000,211.7395 L 22.7805,200.5200 L 45.2195,200.5200 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 34.0000,211.7395 L 28.4461,200.5200 L 39.5539,200.5200 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 32.7700,170.0000 L 32.7700,205.0000 L 35.2300,205.0000 L 35.2300,170.0000 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 211.7395,34.0000 L 200.5200,45.2195 L 200.5200,22.7805 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 211.7395,34.0000 L 200.5200,39.5539 L 200.5200,28.4461 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 66.0000,35.2300 L 205.0000,35.2300 L 205.0000,32.7700 L 66.0000,32.7700 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 107.7395,242.0000 L 96.5200,253.2195 L 96.5200,230.7805 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 107.7395,242.0000 L 96.5200,247.5539 L 96.5200,236.4461 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 66.0000,243.2300 L 101.0000,243.2300 L 101.0000,240.7700 L 66.0000,240.7700 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 34.0000,315.7395 L 22.7805,304.5200 L 45.2195,304.5200 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 34.0000,315.7395 L 28.4461,304.5200 L 39.5539,304.5200 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 32.7700,274.0000 L 32.7700,309.0000 L 35.2300,309.0000 L 35.2300,274.0000 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 64.2605,138.0000 L 75.4800,126.7805 L 75.4800,149.2195 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 64.2605,138.0000 L 75.4800,132.4461 L 75.4800,143.5539 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 224.0300,314.0000 L 224.0300,136.7700 L 221.5700,136.7700 L 221.5700,314.0000 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 224.0300,136.7700 L 71.0000,136.7700 L 71.0000,139.2300 L 224.0300,139.2300 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 242.0000,315.7395 L 230.7805,304.5200 L 253.2195,304.5200 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 242.0000,315.7395 L 236.4461,304.5200 L 247.5539,304.5200 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 240.7700,66.0000 L 240.7700,309.0000 L 243.2300,309.0000 L 243.2300,66.0000 Z" />
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.41399px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" transform="rotate(90)" x="190.0000" y="-247.0000">ADC</text>
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 211.7395,326.8000 L 200.5200,338.0195 L 200.5200,315.5805 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 211.7395,326.8000 L 200.5200,332.3539 L 200.5200,321.2461 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 170.0000,243.2300 L 191.2300,243.2300 L 191.2300,240.7700 L 170.0000,240.7700 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 188.7700,240.7700 L 188.7700,328.0300 L 191.2300,328.0300 L 191.2300,240.7700 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 188.7700,328.0300 L 205.0000,328.0300 L 205.0000,325.5700 L 188.7700,325.5700 Z" />
@@ -51,15 +51,15 @@
     <rect style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:2.46;stroke-dasharray:none;stroke-opacity:1" width="64.0" height="64.0" x="210.0000" y="522.0000" />
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.41399px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" x="242.0000" y="551.1778">Koncové</text>
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.41399px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" x="242.0000" y="564.1953">spínače</text>
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 34.0000,419.7395 L 22.7805,408.5200 L 45.2195,408.5200 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 34.0000,419.7395 L 28.4461,408.5200 L 39.5539,408.5200 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 32.7700,378.0000 L 32.7700,413.0000 L 35.2300,413.0000 L 35.2300,378.0000 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 34.0000,523.7395 L 22.7805,512.5200 L 45.2195,512.5200 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 34.0000,523.7395 L 28.4461,512.5200 L 39.5539,512.5200 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 32.7700,482.0000 L 32.7700,517.0000 L 35.2300,517.0000 L 35.2300,482.0000 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 64.2605,450.0000 L 75.4800,438.7805 L 75.4800,461.2195 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 64.2605,450.0000 L 75.4800,444.4461 L 75.4800,455.5539 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 210.0000,363.9700 L 188.7700,363.9700 L 188.7700,366.4300 L 210.0000,366.4300 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 188.7700,363.9700 L 188.7700,451.2300 L 191.2300,451.2300 L 191.2300,363.9700 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 191.2300,448.7700 L 71.0000,448.7700 L 71.0000,451.2300 L 191.2300,451.2300 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 242.0000,376.2605 L 253.2195,387.4800 L 230.7805,387.4800 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 242.0000,376.2605 L 247.5539,387.4800 L 236.4461,387.4800 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 243.2300,522.0000 L 243.2300,383.0000 L 240.7700,383.0000 L 240.7700,522.0000 Z" />
     <g transform="matrix(0,0.87007794,-0.86872725,0,377.81200,302.50720)"><g fill="none" stroke="#000000" stroke-width="9" stroke-linecap="round"><path d="m 35.858,62.858 a 20,20 0 0 1 28.284,0" /><path d="m 23.13,50.13 a 38,38 0 0 1 53.74,0" /><path d="m 10.402,37.402 a 56,56 0 0 1 79.196,0" /></g><circle cx="50" cy="77" r="6.5" fill="#000000" /></g>
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.41399px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" x="334.3930" y="293.0854">LoRaWAN</text>
