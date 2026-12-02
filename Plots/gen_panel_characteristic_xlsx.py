@@ -33,6 +33,9 @@ for k, (u, i) in enumerate([('=0', f'=B{rm}'), (f'=A{rm}', f'=B{rm}'), (f'=A{rm}
     ws[f'E{k}'] = u; ws[f'F{k}'] = i
 ws['G2'] = f'=C{rm}'
 for col in 'EFG': ws.column_dimensions[col].width = 18
+for k in range(2, 6):
+    ws[f'E{k}'].number_format = '0.0'; ws[f'F{k}'].number_format = '0.00'
+ws['G2'].number_format = '0.00'
 
 def font(size=FS, color='000000'):
     cp = CharacterProperties(sz=size, b=False, solidFill=color, latin=Font(typeface='Noto Sans'))
@@ -95,6 +98,46 @@ c1.legend.legendEntry = [LegendEntry(idx=k, delete=True) for k in (1, 2, 3, 5)]
 c1.legend.layout = Layout(manualLayout=ManualLayout(xMode='edge', yMode='edge', x=0.14, y=0.13, w=0.2, h=0.06))
 c1.graphical_properties = GraphicalProperties(noFill=True); c1.graphical_properties.line.noFill = True
 c1.plot_area.graphicalProperties = GraphicalProperties(noFill=True)
-c1.plot_area.graphicalProperties.line.noFill = True
+c1.plot_area.graphicalProperties.line = LineProperties(w=LW, solidFill='000000')   # rámeček i nahoře
+wb.calculation.fullCalcOnLoad = True           # Excel po otevření vše přepočítá
 ws.add_chart(c1, f'A{r1 + 3}')               # pod tabulkou
 wb.save(F)
+
+# openpyxl ukládá vzorce bez vypočtených hodnot a graf bez mezipaměti dat, takže prohlížeče bez přepočtu
+# (náhled souboru, mobil) ukážou prázdné buňky i prázdný graf. Hodnoty se proto spočítají a doplní do XML.
+import re, zipfile, shutil, tempfile
+def evaluate(ws):
+    vals = {}
+    def val(ref):
+        if ref in vals: return vals[ref]
+        v = ws[ref].value
+        if isinstance(v, str) and v.startswith('='):
+            expr = re.sub(r'\$?([A-Z]+)\$?(\d+)', lambda m: repr(val(m[1] + m[2])), v[1:]).replace('^', '**')
+            v = eval(expr, {'__builtins__': {}})             # jen aritmetika z vlastní tabulky
+        vals[ref] = v; return v
+    for row in ws.iter_rows():
+        for c in row:
+            if c.value is not None: val(c.coordinate)
+    return vals
+vals = evaluate(openpyxl.load_workbook(F).active)
+tmp = tempfile.mktemp(suffix='.xlsx'); shutil.copy(F, tmp)
+with zipfile.ZipFile(tmp) as zin, zipfile.ZipFile(F, 'w', zipfile.ZIP_DEFLATED) as zout:
+    for item in zin.infolist():
+        data = zin.read(item.filename)
+        if item.filename.startswith('xl/worksheets/sheet'):
+            x = data.decode()
+            x = re.sub(r'<c r="([A-Z]+\d+)"([^>]*)><f>([^<]*)</f><v\s*/?>(</v>)?',
+                       lambda m: f'<c r="{m[1]}"{m[2]}><f>{m[3]}</f><v>{float(vals[m[1]])!r}</v>', x)
+            data = x.encode()
+        elif item.filename.startswith('xl/charts/chart'):
+            x = data.decode()
+            def cache(m):
+                ref = m[1]; sh, rng = ref.split('!'); rng = rng.replace('$', '')
+                a, b = (rng.split(':') + [rng])[:2]
+                col_a, ra = re.match(r'([A-Z]+)(\d+)', a).groups(); col_b, rb = re.match(r'([A-Z]+)(\d+)', b).groups()
+                cells = [f'{col_a}{r}' for r in range(int(ra), int(rb) + 1)]
+                pts = ''.join(f'<pt idx="{k}"><v>{float(vals[c])!r}</v></pt>' for k, c in enumerate(cells))
+                return f'<numRef><f>{ref}</f><numCache><formatCode>General</formatCode><ptCount val="{len(cells)}"/>{pts}</numCache></numRef>'
+            x = re.sub(r'<numRef><f>([^<]+)</f>(<numCache>.*?</numCache>)?</numRef>', cache, x)   # openpyxl píše graf bez prefixu c:
+            data = x.encode()
+        zout.writestr(item, data)

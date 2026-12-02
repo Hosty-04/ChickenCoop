@@ -68,7 +68,7 @@ ax = fig.add_axes([0.07, 0.08, 0.86, 0.85])
 ax2 = ax.twinx()
 for a in (ax, ax2):
     a.patch.set_visible(False)
-    a.spines['top'].set_visible(False)
+    pass
 for gx in np.arange(1, 11):                                            # mřížka po 1 V a 0,25 A
     ax.axvline(gx, color=C, alpha=0.3, lw=LW_GRID, zorder=0)
 for gy in np.arange(0.25, 1.5, 0.25):
