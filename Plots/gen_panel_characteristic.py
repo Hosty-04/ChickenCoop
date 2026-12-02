@@ -1,8 +1,8 @@
 # V-A a výkonová charakteristika fotovoltaického panelu
 # Data se čtou přímo z panel_characteristic.xlsx (sloupce U [V], I [A], P [W], hodnoty uložené Excelem),
-# křivka je vyhlazená mezi body tabulky stejně jako v grafu v Excelu (smooth line), body tabulky jsou vyznačené.
+# křivka je vyhlazená mezi body tabulky stejně jako v grafu v Excelu (smooth line).
 # Styl sladěný s blokovými schématy v práci: Noto Sans, písmo 6,8 pt a čáry 0,56 mm po vložení
-# na šířku 0.8\linewidth (120 mm), monochromní, varianta _black (černá) a _white (bílá) s průhledným pozadím.
+# na šířku 0.8\linewidth (120 mm), monochromní (proud plnou čarou, výkon čárkovaně), varianta _black (černá) a _white (bílá) s průhledným pozadím.
 # Použití: python3 gen_panel_characteristic.py <výstup.svg> [barva]
 import sys
 import numpy as np
@@ -64,8 +64,6 @@ ax.set_axisbelow(True)
 
 ax.plot(*smooth(U, I), color=C, lw=LW, solid_capstyle='butt')
 ax2.plot(*smooth(U, P), color=C, lw=LW, dashes=(4, 2), dash_capstyle='butt')
-ax.plot(U, I, 'x', ms=2.6, mew=LW*0.6, color=C, zorder=4)
-ax2.plot(U, P, 'x', ms=2.6, mew=LW*0.6, color=C, zorder=4)
 
 # bod maximálního výkonu (Umpp, Impp z PROTOTYPE.md)
 ax.plot([UMPP, UMPP, 0], [0, impp, impp], color=C, lw=LW*0.6, dashes=(2.5, 1.5), zorder=1)   # čárkovaně k Umpp a Impp
@@ -73,9 +71,6 @@ ax.plot(UMPP, impp, 'o', ms=3.2, color=C, mec=C, zorder=5)
 ax2.plot(UMPP, pmpp, 'o', ms=3.2, color=C, mec=C, zorder=5)
 ax2.annotate('MPP', (UMPP, pmpp), xytext=(-4, 4), textcoords='offset points', ha='right', va='bottom')
 
-# popisky křivek přímo u čar (místo legendy, monochromně čitelné)
-ax.text(2.0, I[0] + 0.035, 'proud I', ha='center', va='bottom')
-ax2.text(4.1, np.interp(4.1, U, P) + 0.3, 'výkon P', ha='right', va='bottom', rotation=0)
 
 ax.set_xlim(0, UOC); ax.set_ylim(0, 1.5); ax2.set_ylim(0, 12)
 ax.xaxis.set_major_locator(MultipleLocator(1)); ax.xaxis.set_major_formatter(comma(0))
