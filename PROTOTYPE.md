@@ -14,14 +14,24 @@ Systém pro automatizaci kurníku s detekcí snesených vajec - bakalářská pr
 
 ## Schémata
 
-## Elektronika
+## Elektronika - hlavní
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Schematics/block_schematic_electronics_white.png">
-  <source media="(prefers-color-scheme: light)" srcset="Schematics/block_schematic_electronics_black.png">
-  <img alt="electronics_block_schematic" src="Schematics/block_schematic_electronics_black.png">
+  <source media="(prefers-color-scheme: dark)" srcset="Schematics/block_schematic_electronics_main_white.png">
+  <source media="(prefers-color-scheme: light)" srcset="Schematics/block_schematic_electronics_main_black.png">
+  <img alt="electronics_block_schematic_main" src="Schematics/block_schematic_electronics_main_black.png">
+</picture>
+
+## Elektronika - hnízda
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Schematics/block_schematic_electronics_nests_white.png">
+  <source media="(prefers-color-scheme: light)" srcset="Schematics/block_schematic_electronics_nests_black.png">
+  <img alt="electronics_block_schematic_nests" src="Schematics/block_schematic_electronics_nests_black.png">
 </picture>
 
 ## Komunikace
