@@ -394,7 +394,9 @@ Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSF
 
 Silová část systému pracuje s napětím 6 V, veškerá elektronika pak s napětím 3,3 V. Napětí 6 V odpovídá jmenovitému napětí motoru. Snížení napětí zajišťuje nízkopříkonový LDO regulátor MCP1702 s přesnou stabilizací, dostačujícím výstupním proudem 250 mA a velmi nízkým klidovým proudem. Na jeho vstupu i výstupu je připojen blokovací keramický kondenzátor 1 µF / 50 V — na vstupu jako filtrace, na výstupu pro stabilizaci napětí. Použití spínaného buck měniče není vhodné kvůli horší dostupnosti nízkopříkonových variant a velmi nízkému odběru systému po většinu dne. Jeho vyšší účinnost by se projevila jen po několik minut denně a kvůli vlastní spotřebě by měnič paradoxně dosahoval nižší celkové účinnosti než jednoduchý lineární LDO regulátor.
 
-## Denní přehled (15 hnízd)
+## Denní přehled (typicky 5 hnízd, maximálně 15 hnízd)
+
+Typické hodnoty odpovídají běžné instalaci s pěti hnízdy, maximální hodnoty nejvyššímu počtu hnízd, který firmware dovoluje (15, omezení `NESTS_COUNT` v `Master/Core/Inc/nests.h`).
 
 ### Klidová spotřeba (24 h / 0–10 h)
 
@@ -448,7 +450,7 @@ kde:
 - $I_{DSS,sp,max}$ ... maximální svodový proud drainu P-MOS tranzistoru spínačů
 - $I_{GSS,sp}$ ... svodový proud tekoucí přes gate P-MOS tranzistoru spínačů
 
-U MOSFET odpojovače přispívá do spotřeby pouze pull-down rezistor při sepnutí N-MOS tranzistoru (0–10 hodin denně — jen při nabíjení) a svodový proud tekoucí do gate N-MOS tranzistoru (celý den); přes ochranný rezistor teče proud pouze po velmi krátkou dobu, a to při změně stavu spínače. Při rozepnutém odpojovači (14–24 hodin denně) teče z akumulátoru přes parazitní diodu P-MOS tranzistoru na straně akumulátoru do společného source svodový proud drainu N-MOS tranzistoru (přes pull-up rezistor) a svodový proud drainu P-MOS tranzistoru na straně panelu. U větve zodpovědné za kontrolu vajec je 16 spínačů s P-MOS tranzistorem s pull-up rezistorem a 15 spínačů s P-MOS tranzistorem s pull-down rezistorem. Největší část spotřeby spínačů s P-MOS tranzistorem s pull-up rezistorem tvoří svodové proudy tekoucí přes drain při jejich rozepnutí (téměř celý den) a svodové proudy tekoucí přes gate (celý den); ty tekoucí přes gate jsou při sepnutí zanedbatelné. Všemi těmito šestnácti spínači teče tentýž svodový proud, klidová spotřeba proto na počtu hnízd nezávisí. U spínačů s P-MOS tranzistorem s pull-down rezistorem tečou svodové proudy pouze po přivedení napájecího napětí, tedy zanedbatelnou dobu.
+U MOSFET odpojovače přispívá do spotřeby pouze pull-down rezistor při sepnutí N-MOS tranzistoru (0–10 hodin denně — jen při nabíjení) a svodový proud tekoucí do gate N-MOS tranzistoru (celý den); přes ochranný rezistor teče proud pouze po velmi krátkou dobu, a to při změně stavu spínače. Při rozepnutém odpojovači (14–24 hodin denně) teče z akumulátoru přes parazitní diodu P-MOS tranzistoru na straně akumulátoru do společného source svodový proud drainu N-MOS tranzistoru (přes pull-up rezistor) a svodový proud drainu P-MOS tranzistoru na straně panelu. U větve zodpovědné za kontrolu vajec je h + 1 spínačů s P-MOS tranzistorem s pull-up rezistorem a h spínačů s P-MOS tranzistorem s pull-down rezistorem (6 a 5 pro 5 hnízd, 16 a 15 pro 15 hnízd). Největší část spotřeby spínačů s P-MOS tranzistorem s pull-up rezistorem tvoří svodové proudy tekoucí přes drain při jejich rozepnutí (téměř celý den) a svodové proudy tekoucí přes gate (celý den); ty tekoucí přes gate jsou při sepnutí zanedbatelné. Všemi těmito spínači teče tentýž svodový proud, klidová spotřeba proto na počtu hnízd nezávisí. U spínačů s P-MOS tranzistorem s pull-down rezistorem tečou svodové proudy pouze po přivedení napájecího napětí, tedy zanedbatelnou dobu.
 
 ### Kontrola fotovoltaického panelu a akumulátoru (29 s a 12 s)
 
@@ -532,20 +534,20 @@ kde:
 
 Mikrospínače spotřebovávají málo energie, a to jen velmi krátkou dobu; výpočet astronomických hodin trvá pouze jednu milisekundu.
 
-### Kontrola vajec (192–210 min / 168–183 min / 24–26,2 min)
+### Kontrola vajec (24–210 min / 16–183 min / 8–26,2 min)
 
 | Komponenta | Proud (typ) | Proud (max) | Spotřeba (typ) | Spotřeba (max) |
 |:---|:---:|:---:|:---:|:---:|
-| M (LP Run @ 2 MHz) | 220 µA | 490 µA | 88,0 µAh | 214 µAh |
-| SN65HVD72 (M) | 0,75 mA | 0,95 mA | 300 µAh | 415 µAh |
-| SN65HVD72 (Mx) | 0,75 mA | 0,95 mA | 300 µAh | 415 µAh |
-| Mx (LP Run @ 131 kHz) | 32 µA | 37 µA | 12,8 µAh | 16,2 µAh |
-| Mx (Stop, zkontrolovaná hnízda) | 0,38 µA | 0,99 µA | 1,06 µAh | 3,03 µAh |
-| HX711 a tenzometr | 4,4 mA | 4,4 mA | 1,76 mAh | 1,92 mAh |
-| Spínače (P,pu) | 33 µA | 33 µA | 106 µAh | 115 µAh |
-| Spínače (P,pd) | 33 µA | 33 µA | 92,4 µAh | 101 µAh |
-| Terminace RS485 (průměr) | 0,56 mA | 0,84 mA | 222 µAh | 365 µAh |
-| **Celkem** | **6,78 mA** | **7,73 mA** | **2,88 mAh** | **3,57 mAh** |
+| M (LP Run @ 2 MHz) | 220 µA | 490 µA | 29,3 µAh | 214 µAh |
+| SN65HVD72 (M) | 0,75 mA | 0,95 mA | 100 µAh | 415 µAh |
+| SN65HVD72 (Mx) | 0,75 mA | 0,95 mA | 100 µAh | 415 µAh |
+| Mx (LP Run @ 131 kHz) | 32 µA | 37 µA | 4,27 µAh | 16,2 µAh |
+| Mx (Stop, zkontrolovaná hnízda) | 0,38 µA | 0,99 µA | 0,10 µAh | 3,03 µAh |
+| HX711 a tenzometr | 4,4 mA | 4,4 mA | 587 µAh | 1,92 mAh |
+| Spínače (P,pu) | 33 µA | 33 µA | 13,2 µAh | 115 µAh |
+| Spínače (P,pd) | 33 µA | 33 µA | 8,8 µAh | 101 µAh |
+| Terminace RS485 (průměr) | 0,56 mA | 0,84 mA | 74,1 µAh | 365 µAh |
+| **Celkem** | **6,78 mA** | **7,73 mA** | **0,917 mAh** | **3,57 mAh** |
 
 <br>
 
@@ -562,7 +564,7 @@ t_{h,max} = t_{h,typ} + t_p + t_x = 3,79\ \text{s} + 250\ \text{ms} + 30\ \text{
 $$
 
 $$
-t_{typ} = 24 \cdot h \cdot t_{h,typ} = 24 \cdot 15 \cdot 4\ \text{s} = \mathbf{24\ \text{min}}
+t_{typ} = 24 \cdot h \cdot t_{h,typ} = 24 \cdot 5 \cdot 4\ \text{s} = \mathbf{8\ \text{min}}
 $$
 
 $$
@@ -574,7 +576,7 @@ t_{max} = 24 \cdot h \cdot t_{h,max} + h \cdot t_r = 24 \cdot 15 \cdot 4,1\ \tex
 $$
 
 $$
-t_{T,typ} = 24 \cdot h \cdot n_{B,typ} \cdot t_B = 24 \cdot 15 \cdot 61 \cdot 1,04\ \text{ms} \approx \mathbf{22,8\ \text{s}}
+t_{T,typ} = 24 \cdot h \cdot n_{B,typ} \cdot t_B = 24 \cdot 5 \cdot 61 \cdot 1,04\ \text{ms} \approx \mathbf{7,6\ \text{s}}
 $$
 
 $$
@@ -586,7 +588,7 @@ I_T = \frac{U_{diff}}{R} = \frac{U_{diff}}{R_{term} \parallel R_{term}} = \frac{
 $$
 
 $$
-t_{P,pu,typ} = 24 \cdot t_{h,typ} \cdot \sum_{k=1}^{h} k = 24 \cdot 4\ \text{s} \cdot 120 = \mathbf{192\ \text{min}}
+t_{P,pu,typ} = 24 \cdot t_{h,typ} \cdot \sum_{k=1}^{h} k = 24 \cdot 4\ \text{s} \cdot 15 = \mathbf{24\ \text{min}}
 $$
 
 $$
@@ -594,7 +596,7 @@ t_{P,pu,max} = (24 \cdot t_{h,max} + t_r) \cdot \sum_{k=1}^{h} k = (24 \cdot 4,1
 $$
 
 $$
-t_{P,pd,typ} = 24 \cdot t_{h,typ} \cdot \sum_{k=1}^{h-1} k = 24 \cdot 4\ \text{s} \cdot 105 = \mathbf{168\ \text{min}}
+t_{P,pd,typ} = 24 \cdot t_{h,typ} \cdot \sum_{k=1}^{h-1} k = 24 \cdot 4\ \text{s} \cdot 10 = \mathbf{16\ \text{min}}
 $$
 
 $$
@@ -608,7 +610,7 @@ $$
 kde:
 - $t_{max}$ ... maximální denní doba každohodinových kontrol h hnízd
 - $t_{typ}$ ... typická denní doba každohodinových kontrol h hnízd
-- $h$ ... počet hnízd
+- $h$ ... počet hnízd (5 pro typické, 15 pro maximální hodnoty)
 - $t_{h,max}$ ... doba kontroly jednoho hnízda s jedním dotazem na stav navíc (nejdelší možná obsluha s opakováním a časovými limity je 15 s)
 - $t_{h,typ}$ ... typická doba kontroly jednoho hnízda
 - $n_x$ ... počet výměn rámců při kontrole jednoho hnízda (příkaz, stav, uvolnění)
@@ -635,15 +637,15 @@ kde:
 - $R_{pull}$ ... pull-up/pull-down rezistor o hodnotě 100 kΩ
 - $R_G$ ... ochranný rezistor
 
-STM32 NUCLEO-L031K6, SN65HVD72, HX711 a tenzometr jsou přítomny v každé krabičce Kx, ale díky chytrému využití tranzistorových spínačů je zapnuté vždy jen to, co zrovna pracuje, což znamená několikanásobně nižší spotřebu. Využito je šestnáct spínačů s P-MOS tranzistorem a pull-up rezistorem a patnáct spínačů s P-MOS tranzistorem a pull-down rezistorem. Spínače s P-MOS tranzistorem s pull-up rezistorem spotřebovávají energii pouze tehdy, když probíhá kontrola vajec a jsou sepnuty (každý z nich je sepnutý jinak dlouho). Spínače s P-MOS tranzistorem s pull-down rezistorem spotřebovávají energii pouze tehdy, když probíhá kontrola vajec a jsou rozepnuty (každý z nich je rozepnutý jinak dlouho). Spínač napájení větve je sepnutý po celou dobu kontroly všech patnácti hnízd a každý další v řetězci o jedno hnízdo kratší dobu, odtud součet 15 + 14 + … + 1 = 120; spínač s pull-down rezistorem je v krabičce rozepnutý, dokud se kontrolují hnízda za ní, odtud součet 14 + 13 + … + 1 = 105. Po dokončení kontroly svého hnízda Mx rozepne místní spínač, sepne spínač další krabičky a přejde do režimu Stop, ve kterém zůstává až do odpojení napájení větve; jeho odběr (0,38 µA typicky, 0,99 µA maximálně při teplotě do 25 °C) proto teče po stejnou dobu jako proud pull-down rezistorem. Přes ochranné rezistory teče proud pouze po velmi krátkou dobu, a to při změně stavu spínače. Teoreticky by bylo možné namísto P-MOS spínačů s pull-down rezistorem čipy SN65HVD72 a HX711 uspávat. To by sice snížilo spotřebu, ale ta se pro tyto spínače pohybuje už tak velmi nízko (92–101 µAh/den, tedy asi 0,5 % maximální denní spotřeby). Terminace odebírá asi 35 mA jen během vysílání rámců, v tabulce je proto uveden průměrný proud za dobu kontroly vajec.
+STM32 NUCLEO-L031K6, SN65HVD72, HX711 a tenzometr jsou přítomny v každé krabičce Kx, ale díky chytrému využití tranzistorových spínačů je zapnuté vždy jen to, co zrovna pracuje, což znamená několikanásobně nižší spotřebu. Využito je h + 1 spínačů s P-MOS tranzistorem a pull-up rezistorem a h spínačů s P-MOS tranzistorem a pull-down rezistorem. Spínače s P-MOS tranzistorem s pull-up rezistorem spotřebovávají energii pouze tehdy, když probíhá kontrola vajec a jsou sepnuty (každý z nich je sepnutý jinak dlouho). Spínače s P-MOS tranzistorem s pull-down rezistorem spotřebovávají energii pouze tehdy, když probíhá kontrola vajec a jsou rozepnuty (každý z nich je rozepnutý jinak dlouho). Spínač napájení větve je sepnutý po celou dobu kontroly všech hnízd a každý další v řetězci o jedno hnízdo kratší dobu, odtud součet h + (h − 1) + … + 1 (15 pro 5 hnízd, 120 pro 15 hnízd); spínač s pull-down rezistorem je v krabičce rozepnutý, dokud se kontrolují hnízda za ní, odtud součet (h − 1) + … + 1 (10, resp. 105). Po dokončení kontroly svého hnízda Mx rozepne místní spínač, sepne spínač další krabičky a přejde do režimu Stop, ve kterém zůstává až do odpojení napájení větve; jeho odběr (0,38 µA typicky, 0,99 µA maximálně při teplotě do 25 °C) proto teče po stejnou dobu jako proud pull-down rezistorem. Přes ochranné rezistory teče proud pouze po velmi krátkou dobu, a to při změně stavu spínače. Teoreticky by bylo možné namísto P-MOS spínačů s pull-down rezistorem čipy SN65HVD72 a HX711 uspávat. To by sice snížilo spotřebu, ale ta se pro tyto spínače pohybuje už tak velmi nízko (8,8 µAh/den typicky pro 5 hnízd, 101 µAh/den maximálně pro 15 hnízd, tedy asi 0,5 % maximální denní spotřeby). Terminace odebírá asi 35 mA jen během vysílání rámců, v tabulce je proto uveden průměrný proud za dobu kontroly vajec.
 
-### Komunikace (25,4 s a 5–15 s)
+### Komunikace (25–25,4 s a 5–15 s)
 
 | Komponenta | Proud (typ) | Proud (max) | Spotřeba (typ) | Spotřeba (max) |
 |:---|:---:|:---:|:---:|:---:|
-| LoRa TX | 21 mA | 21 mA | 148 µAh | 148 µAh |
+| LoRa TX | 21 mA | 21 mA | 146 µAh | 148 µAh |
 | LoRa RX | 4,8 mA | 4,8 mA | 6,67 µAh | 20 µAh |
-| **Celkem** | **25,8 mA** | **25,8 mA** | **155 µAh** | **168 µAh** |
+| **Celkem** | **25,8 mA** | **25,8 mA** | **153 µAh** | **168 µAh** |
 
 <br>
 
@@ -656,6 +658,10 @@ n_{sym} = 8 + \left\lceil \frac{8 \cdot n_B - 4 \cdot SF + 44}{4 \cdot SF} \righ
 $$
 
 $$
+t_{5B} = (n_{pre} + 4,25 + n_{sym}) \cdot T_{sym} = (8 + 4,25 + 33) \cdot 4,096\ \text{ms} = 185,3\ \text{ms}
+$$
+
+$$
 t_{10B} = (n_{pre} + 4,25 + n_{sym}) \cdot T_{sym} = (8 + 4,25 + 38) \cdot 4,096\ \text{ms} = 205,8\ \text{ms}
 $$
 
@@ -664,7 +670,11 @@ t_{2B} = (n_{pre} + 4,25 + n_{sym}) \cdot T_{sym} = (8 + 4,25 + 28) \cdot 4,096\
 $$
 
 $$
-t_{v} = 24 \cdot t_{10B} + 2 \cdot t_{2B} + 120 \cdot t_{2B} + 2 \cdot t_{2B} = 24 \cdot 205,8\ \text{ms} + 2 \cdot 164,9\ \text{ms} + 120 \cdot 164,9\ \text{ms} + 2 \cdot 164,9\ \text{ms} = 25,38\ \text{s} \approx \mathbf{25,4\ \text{s}}
+t_{v,typ} = 24 \cdot t_{5B} + 2 \cdot t_{2B} + 120 \cdot t_{2B} + 2 \cdot t_{2B} = 24 \cdot 185,3\ \text{ms} + 2 \cdot 164,9\ \text{ms} + 120 \cdot 164,9\ \text{ms} + 2 \cdot 164,9\ \text{ms} = 24,9\ \text{s} \approx \mathbf{25\ \text{s}}
+$$
+
+$$
+t_{v,max} = 24 \cdot t_{10B} + 2 \cdot t_{2B} + 120 \cdot t_{2B} + 2 \cdot t_{2B} = 24 \cdot 205,8\ \text{ms} + 2 \cdot 164,9\ \text{ms} + 120 \cdot 164,9\ \text{ms} + 2 \cdot 164,9\ \text{ms} = 25,38\ \text{s} \approx \mathbf{25,4\ \text{s}}
 $$
 
 $$
@@ -676,11 +686,12 @@ t_{p,max} = 2 \cdot 148 \cdot t_{o,max} = 2 \cdot 148 \cdot 50\ \text{ms} = 14,8
 $$
 
 kde:
-- $t_v$ ... doba vysílání
-- $t_{10B}$ ... doba vysílání úplné zprávy s 10 B dat (2 B stav a 4 bity na každé z 15 hnízd, tj. $2 + \lceil h/2 \rceil$ B)
+- $t_{v,typ}$, $t_{v,max}$ ... doba vysílání pro 5 a 15 hnízd
+- $t_{5B}$ ... doba vysílání úplné zprávy s 5 B dat (5 hnízd)
+- $t_{10B}$ ... doba vysílání úplné zprávy s 10 B dat (15 hnízd); úplná zpráva má 2 B stavu a 4 bity na každé hnízdo, tj. $2 + \lceil h/2 \rceil$ B
 - $t_{2B}$ ... doba vysílání zprávy s 2 B dat
 - $n_{pre}$ ... počet symbolů preambule
-- $n_{sym}$ ... počet symbolů záhlaví, dat a CRC (38 pro zprávu s 10 B, 28 pro zprávu s 2 B)
+- $n_{sym}$ ... počet symbolů záhlaví, dat a CRC (33 pro zprávu s 5 B, 38 pro zprávu s 10 B, 28 pro zprávu s 2 B)
 - $n_B$ ... délka rámce v bajtech: data a 13 B režie LoRaWAN (hlavička, port a MIC)
 - $T_{sym}$ ... doba jednoho symbolu
 - $SF$ ... rozprostírací faktor
@@ -698,12 +709,12 @@ CPU je většinu času v režimu Stop2 s RTC.
 
 | Blok | Spotřeba (typ) | Podíl | Spotřeba (max) | Podíl |
 |:---|:---:|:---:|:---:|:---:|
-| Kontrola vajec | 2,88 mAh | 70,9 % | 3,57 mAh | 18,0 % |
-| Pohyb dvířek | 897 µAh | 22,1 % | 15,0 mAh | 75,8 % |
-| Komunikace | 155 µAh | 3,8 % | 168 µAh | 0,9 % |
-| Klidový režim | 130 µAh | 3,2 % | 1,04 mAh | 5,3 % |
-| Kontrola panelu a baterie | 3,53 µAh | 0,1 % | 6,89 µAh | < 0,1 % |
-| **Celkem** | **4,07 mAh** | **100 %** | **19,8 mAh** | **100 %** |
+| Kontrola vajec | 917 µAh | 43,6 % | 3,57 mAh | 18,0 % |
+| Pohyb dvířek | 897 µAh | 42,7 % | 15,0 mAh | 75,8 % |
+| Komunikace | 153 µAh | 7,3 % | 168 µAh | 0,9 % |
+| Klidový režim | 130 µAh | 6,2 % | 1,04 mAh | 5,3 % |
+| Kontrola panelu a baterie | 3,53 µAh | 0,2 % | 6,89 µAh | < 0,1 % |
+| **Celkem** | **2,10 mAh** | **100 %** | **19,8 mAh** | **100 %** |
 
 ### Energie dodávaná do akumulátoru
 
@@ -790,7 +801,7 @@ kde:
 - $rate$ ... míra samovybíjení za měsíc
 
 $$
-t_{typ} = \frac{Q_{aku} \cdot (1 - k_{z}) \cdot (1 - k_{krit})}{Q_{den,typ} + Q_{ztr}} = \frac{4\ \text{Ah} \cdot 0,7 \cdot 0,5}{4,07\ \text{mAh/den} + 4\ \text{mAh/den}} \approx \mathbf{173\ \text{dní}}
+t_{typ} = \frac{Q_{aku} \cdot (1 - k_{z}) \cdot (1 - k_{krit})}{Q_{den,typ} + Q_{ztr}} = \frac{4\ \text{Ah} \cdot 0,7 \cdot 0,5}{2,10\ \text{mAh/den} + 4\ \text{mAh/den}} \approx \mathbf{230\ \text{dní}}
 $$
 
 $$
@@ -801,11 +812,11 @@ kde:
 - $t_{typ}$, $t_{max}$ ... výdrž plně nabitého akumulátoru bez dobíjení v zimě při typické a maximální denní spotřebě
 - $k_{z}$ ... zimní pokles kapacity akumulátoru (30 %)
 - $k_{krit}$ ... kritická hodnota nabití akumulátoru v zimě (50 %)
-- $Q_{den,typ}$, $Q_{den,max}$ ... typická a maximální denní spotřeba systému pro 15 hnízd
+- $Q_{den,typ}$, $Q_{den,max}$ ... typická denní spotřeba systému pro 5 hnízd a maximální pro 15 hnízd
 
 Energetická bilance je rozdílem energie dodávané do akumulátoru a součtu maximální denní spotřeby pro 15 hnízd (19,8 mAh), náboje ztraceného samovybíjením akumulátoru (4 mAh) a rezervy (1,2 mAh) — celkem 25 mAh. Prosinec je měsíc s nejnižší výrobou ve všech orientacích (PVGIS udává měsíční výrobu zaokrouhlenou na 0,1 kWh, u východu a západu tedy 0,1 kWh za 31 dní).
 
-Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou nehledě na orientaci fotovoltaického panelu. I se zohledněním zimního poklesu kapacity akumulátoru o 30 % vydrží plně nabitý akumulátor bez dobíjení až do zimní kritické hodnoty (50 %) přibližně 173 dní při typické a 59 dní při maximální denní spotřebě 15 hnízd včetně samovybíjení — v praxi provozní dobu omezuje spíše několik týdnů nepříznivého počasí v kombinaci s přirozeným stárnutím akumulátoru než samotná spotřeba systému a samovybíjení.
+Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou nehledě na orientaci fotovoltaického panelu. I se zohledněním zimního poklesu kapacity akumulátoru o 30 % vydrží plně nabitý akumulátor bez dobíjení až do zimní kritické hodnoty (50 %) přibližně 230 dní při typické denní spotřebě 5 hnízd a 59 dní při maximální denní spotřebě 15 hnízd včetně samovybíjení — v praxi provozní dobu omezuje spíše několik týdnů nepříznivého počasí v kombinaci s přirozeným stárnutím akumulátoru než samotná spotřeba systému a samovybíjení.
 
 ## Nákup
 
