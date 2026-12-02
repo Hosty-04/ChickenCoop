@@ -25,15 +25,15 @@
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.41399px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" x="498.0000" y="37.6866">Tenzometr</text>
     <path style="fill:none;stroke:#000000;stroke-width:2.46;stroke-linejoin:miter;stroke-miterlimit:10" d="M 194.0000,34.0000 L 202.2500,42.2500 L 202.2500,37.7500 L 249.7500,37.7500 L 249.7500,42.2500 L 258.0000,34.0000 L 249.7500,25.7500 L 249.7500,30.2500 L 202.2500,30.2500 L 202.2500,25.7500 Z" />
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.41399px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" x="226.0000" y="21.7500">LPUART</text>
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 361.7304,35.2258 L 360.8256,32.9382 L 345.2071,39.1153 L 346.1118,41.4029 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 361.7304,32.7742 L 360.8256,35.0618 L 345.2071,28.8847 L 346.1118,26.5971 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 322.2696,32.7742 L 323.1744,35.0618 L 338.7929,28.8847 L 337.8882,26.5971 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 322.2696,35.2258 L 323.1744,32.9382 L 338.7929,39.1153 L 337.8882,41.4029 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 361.7304,35.2258 L 360.8256,32.9382 L 349.8927,37.2621 L 350.7974,39.5497 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 361.7304,32.7742 L 360.8256,35.0618 L 349.8927,30.7379 L 350.7974,28.4503 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 322.2696,32.7742 L 323.1744,35.0618 L 334.1073,30.7379 L 333.2026,28.4503 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 322.2696,35.2258 L 323.1744,32.9382 L 334.1073,37.2621 L 333.2026,39.5497 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 322.8069,35.2300 L 361.1931,35.2300 L 361.1931,32.7700 L 322.8069,32.7700 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 465.7304,35.2258 L 464.8256,32.9382 L 449.2071,39.1153 L 450.1118,41.4029 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 465.7304,32.7742 L 464.8256,35.0618 L 449.2071,28.8847 L 450.1118,26.5971 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 426.2696,32.7742 L 427.1744,35.0618 L 442.7929,28.8847 L 441.8882,26.5971 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 426.2696,35.2258 L 427.1744,32.9382 L 442.7929,39.1153 L 441.8882,41.4029 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 465.7304,35.2258 L 464.8256,32.9382 L 453.8927,37.2621 L 454.7974,39.5497 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 465.7304,32.7742 L 464.8256,35.0618 L 453.8927,30.7379 L 454.7974,28.4503 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 426.2696,32.7742 L 427.1744,35.0618 L 438.1073,30.7379 L 437.2026,28.4503 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 426.2696,35.2258 L 427.1744,32.9382 L 438.1073,37.2621 L 437.2026,39.5497 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 426.8069,35.2300 L 465.1931,35.2300 L 465.1931,32.7700 L 426.8069,32.7700 Z" />
     <rect style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:2.46;stroke-dasharray:none;stroke-opacity:1" width="64.0" height="64.0" x="130.0000" y="258.0000" />
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.41399px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" x="162.0000" y="287.1778">Převodník</text>
@@ -50,15 +50,15 @@
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.41399px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" x="498.0000" y="293.6866">Tenzometr</text>
     <path style="fill:none;stroke:#000000;stroke-width:2.46;stroke-linejoin:miter;stroke-miterlimit:10" d="M 194.0000,290.0000 L 202.2500,298.2500 L 202.2500,293.7500 L 249.7500,293.7500 L 249.7500,298.2500 L 258.0000,290.0000 L 249.7500,281.7500 L 249.7500,286.2500 L 202.2500,286.2500 L 202.2500,281.7500 Z" />
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.41399px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" x="226.0000" y="277.7500">LPUART</text>
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 361.7304,291.2258 L 360.8256,288.9382 L 345.2071,295.1153 L 346.1118,297.4029 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 361.7304,288.7742 L 360.8256,291.0618 L 345.2071,284.8847 L 346.1118,282.5971 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 322.2696,288.7742 L 323.1744,291.0618 L 338.7929,284.8847 L 337.8882,282.5971 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 322.2696,291.2258 L 323.1744,288.9382 L 338.7929,295.1153 L 337.8882,297.4029 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 361.7304,291.2258 L 360.8256,288.9382 L 349.8927,293.2621 L 350.7974,295.5497 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 361.7304,288.7742 L 360.8256,291.0618 L 349.8927,286.7379 L 350.7974,284.4503 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 322.2696,288.7742 L 323.1744,291.0618 L 334.1073,286.7379 L 333.2026,284.4503 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 322.2696,291.2258 L 323.1744,288.9382 L 334.1073,293.2621 L 333.2026,295.5497 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 322.8069,291.2300 L 361.1931,291.2300 L 361.1931,288.7700 L 322.8069,288.7700 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 465.7304,291.2258 L 464.8256,288.9382 L 449.2071,295.1153 L 450.1118,297.4029 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 465.7304,288.7742 L 464.8256,291.0618 L 449.2071,284.8847 L 450.1118,282.5971 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 426.2696,288.7742 L 427.1744,291.0618 L 442.7929,284.8847 L 441.8882,282.5971 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 426.2696,291.2258 L 427.1744,288.9382 L 442.7929,295.1153 L 441.8882,297.4029 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 465.7304,291.2258 L 464.8256,288.9382 L 453.8927,293.2621 L 454.7974,295.5497 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 465.7304,288.7742 L 464.8256,291.0618 L 453.8927,286.7379 L 454.7974,284.4503 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 426.2696,288.7742 L 427.1744,291.0618 L 438.1073,286.7379 L 437.2026,284.4503 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 426.2696,291.2258 L 427.1744,288.9382 L 438.1073,293.2621 L 437.2026,295.5497 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 426.8069,291.2300 L 465.1931,291.2300 L 465.1931,288.7700 L 426.8069,288.7700 Z" />
   </g>
 </svg>
