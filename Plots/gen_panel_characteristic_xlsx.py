@@ -98,7 +98,7 @@ c1.legend.legendEntry = [LegendEntry(idx=k, delete=True) for k in (1, 2, 3, 5)]
 c1.legend.layout = Layout(manualLayout=ManualLayout(xMode='edge', yMode='edge', x=0.14, y=0.13, w=0.2, h=0.06))
 c1.graphical_properties = GraphicalProperties(noFill=True); c1.graphical_properties.line.noFill = True
 c1.plot_area.graphicalProperties = GraphicalProperties(noFill=True)
-c1.plot_area.graphicalProperties.line = LineProperties(w=LW, solidFill='000000')   # rámeček i nahoře
+c1.plot_area.graphicalProperties.line.noFill = True
 wb.calculation.fullCalcOnLoad = True           # Excel po otevření vše přepočítá
 ws.add_chart(c1, f'A{r1 + 3}')               # pod tabulkou
 wb.save(F)

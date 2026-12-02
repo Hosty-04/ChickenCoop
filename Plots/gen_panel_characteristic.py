@@ -68,11 +68,11 @@ ax = fig.add_axes([0.07, 0.08, 0.86, 0.85])
 ax2 = ax.twinx()
 for a in (ax, ax2):
     a.patch.set_visible(False)
-    pass
+    a.spines['top'].set_visible(False)                                    # nahoře jen tenká čára mřížky
 for gx in np.arange(1, 11):                                            # mřížka po 1 V a 0,25 A
-    ax.axvline(gx, color=C, alpha=0.3, lw=LW_GRID, zorder=0)
-for gy in np.arange(0.25, 1.5, 0.25):
-    ax.axhline(gy, color=C, alpha=0.3, lw=LW_GRID, zorder=0)
+    ax.plot([gx, gx], [0, 1.5], color=C, alpha=0.3, lw=LW_GRID, zorder=0, clip_on=False)
+for gy in np.arange(0.25, 1.51, 0.25):
+    ax.plot([0, UOC], [gy, gy], color=C, alpha=0.3, lw=LW_GRID, zorder=0, clip_on=False)
 ax.set_axisbelow(True)
 
 ax.plot(*smooth(U, I), color=C, lw=LW, solid_capstyle='butt')
