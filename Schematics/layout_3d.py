@@ -177,7 +177,7 @@ def interior():
     poly([(DX, 0, 0), (DX, DY + T, 0), (DX, DY + T, H), (DX, 0, H)], shade(WALL, 0.8))
     poly([(DX, 0, H), (DX + T, 0, H), (DX + T, DY + T, H), (DX, DY + T, H)], shade(WALL, 1.4))
     # hnízda vedle sebe u JV stěny vzadu, krabičky nad nimi
-    nests = [(8, 32), (38, 62)]
+    nests = [(8, 32), (46, 70)]
     cz = 58.0; kz0, kz1 = cz - 4.25, cz + 4.25    # krabičky K1, K2 a lišty uvnitř ve stejné výšce
     ky = [(a + b) / 2 for a, b in nests]
     duct([(ky[0] - 5 - 1.3, cz), (1.4 + 1.3, cz)], "x", DX, -1)      # z K1 po JV stěně do rohu
