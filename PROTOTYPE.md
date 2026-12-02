@@ -39,9 +39,9 @@ Systém pro automatizaci kurníku s detekcí snesených vajec - bakalářská pr
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Schematics/block_schematic_comms_white.png" width="80%">
-  <source media="(prefers-color-scheme: light)" srcset="Schematics/block_schematic_comms_black.png" width="80%">
-  <img alt="comms_block_schematic" src="Schematics/block_schematic_comms_black.png" width="80%">
+  <source media="(prefers-color-scheme: dark)" srcset="Schematics/block_schematic_comms_white.png" width="60%">
+  <source media="(prefers-color-scheme: light)" srcset="Schematics/block_schematic_comms_black.png" width="60%">
+  <img alt="comms_block_schematic" src="Schematics/block_schematic_comms_black.png" width="60%">
 </picture>
 
 <br><br>
