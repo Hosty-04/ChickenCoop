@@ -212,7 +212,7 @@ def interior():
     poly([(door[1], DY, 0), (door[1], DY + T, 0), (door[1], DY + T, LOW), (door[1], DY, LOW)], shade(WALL, 0.8))
     poly([(door[1], DY, LOW), (DX, DY, LOW), (DX, DY + T, LOW), (door[1], DY + T, LOW)], shade(WALL, 1.4))
     poly([(door[1], DY + T, 0), (DX + T, DY + T, 0), (DX + T, DY + T, H), (DX, DY + T, H), (DX, DY + T, LOW), (door[1], DY + T, LOW)], WALL)
-    label((DX - 1.4, (ky[0] + ky[1]) / 2, cz), "R", "Lišta s datovým kabelem")
+    label((DX - 0.7, (ky[0] + ky[1]) / 2, cz + 1.3), "R", "Lišta s datovým kabelem")   # z horní plochy lišty
     label((DX - 4, ky[0], cz), "R", "Krabička K1")
     label((DX - 4, ky[1], cz), "R", "Krabička K2")
     label((DX - 1, ky[1], 46), "R", "Kabel tenzometru")
