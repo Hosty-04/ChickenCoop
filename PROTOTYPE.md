@@ -400,6 +400,8 @@ Výrobu energie zajišťuje fotovoltaický panel s parametry Voc = 11 V / Vmpp =
   <img alt="panel_characteristic" src="Plots/panel_characteristic_black.png">
 </picture>
 
+<br>
+
 Systém je napájen z bezúdržbového olověného AGM akumulátoru 6 V / 4 Ah, umístěného venku ve stínu asi 25 cm pod stříškou. Jeho nabíjecí účinnost je přibližně 88 %, samovybíjení činí 3 % měsíčně a v zimě akumulátor ztrácí přibližně 30 % kapacity. Tento typ nesmí být hluboce vybíjen, což je kvůli velmi nízké spotřebě systému splněno. Akumulátor typu LiFePO4 je sice v mnoha ohledech kvalitnější, nesmí se však nabíjet při teplotě pod 0 °C a vyžaduje složitější nabíjecí systém. Vzhledem k venkovnímu umístění (zvolenému kvůli snížení vlivu amoniaku ze slepičího trusu na akumulátor) a jednoduchému nabíjecímu systému je pro celoroční provoz vhodnější olověný akumulátor. Je důležité mít na paměti životnost kolem 5 let a roční ztrátu kapacity 15 %. Napájecí kabely jsou připojeny přes konektory Faston F1.
 
 Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSFET odpojovač fotovoltaického zdroje s ochranou akumulátoru. Od použití MPPT regulátoru se ustoupilo, protože u systému s velmi nízkým denním odběrem by zlepšení účinnosti nabíjení nepřineslo oproti jednoduchému odpojovači s téměř nulovou klidovou spotřebou žádný významný energetický přínos. Účinnost pracovního bodu dosahuje 81,6 %, neboť akumulátor stahuje napětí panelu na svou úroveň (průměrně 6,8 V) a panel tak nepracuje v bodě maximálního výkonu, ale v oblasti konstantního proudu; účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování a vratná pojistka) dosahuje 94,6 %.
@@ -700,7 +702,7 @@ kde:
 - $t_{v,max}$ ... doba vysílání pro 15 hnízd
 - $t_{2B}$ ... doba vysílání zprávy s 2 B dat
 - $t_{5B}$ ... doba vysílání úplné zprávy s 5 B dat (5 hnízd)
-- $t_{10B}$ ... doba vysílání úplné zprávy s 10 B dat (15 hnízd); úplná zpráva má 2 B stavu a 4 bity na každé hnízdo, tj. $2 + \lceil h/2 \rceil$ B
+- $t_{10B}$ ... doba vysílání úplné zprávy s 10 B dat (15 hnízd)
 - $n_{pre}$ ... počet symbolů preambule
 - $n_{sym}$ ... počet symbolů záhlaví, dat a CRC (28 pro zprávu s 2 B, 33 pro zprávu s 5 B, 38 pro zprávu s 10 B)
 - $n_B$ ... délka rámce v bajtech: data a 13 B režie LoRaWAN (hlavička, port a MIC)
@@ -779,8 +781,8 @@ kde:
 - $\eta_{bias}$ ... účinnost pracovního bodu
 - $\eta_{mos}$ ... účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování a vratná pojistka)
 - $P_{vst}$ ... dosažitelný výkon panelu při plném osvitu v pracovním bodě daném akumulátorem
-- $P_{ztr}$ ... ztrátový výkon v cestě nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování a vratná pojistka)
-- $U_{ztr}$ ... úbytek napětí v cestě nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování a vratná pojistka)
+- $P_{ztr}$ ... ztrátový výkon v cestě nabíjecího proudu
+- $U_{ztr}$ ... úbytek napětí v cestě nabíjecího proudu
 - $R_{DSon}$ ... maximální odpor sepnutého tranzistoru použitého v napájecí větvi
 - $R_{PTC}$ ... maximální odpor vratné pojistky PTC
 - $P_{max}$ ... maximální výkon panelu při plném osvitu
