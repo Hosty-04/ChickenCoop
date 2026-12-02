@@ -201,7 +201,6 @@ def interior():
     label((DX - 1, ky[1], 46), "R", "Kabel tenzometru")
     label([(DX - 18, ky[0] + 4, 27), (DX - 18, ky[1] + 4, 27)], "R", "Snášková hnízda", dy=30)
     label(((door[0] + door[1]) / 2, DY + T / 2, 0), "R", "Vchod")
-    label((82, 1.4, cz), "L", "Dál za stěnou po její vnitřní straně|a skrz zeď ke krabičce K", dy=-30)
     label((-4, KY, ZC), "L", "Krabička K")
     label((-1.8, KY, 18), "L", "Dvířka")
 
