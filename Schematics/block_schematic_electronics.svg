@@ -39,17 +39,16 @@
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 29.0000,230.0000 L 29.0000,259.3440 L 31.0000,259.3440 L 31.0000,230.0000 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 58.3542,114.9881 L 59.0898,116.8479 L 68.6133,113.0814 L 67.8777,111.2216 Z" />
     <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 58.3542,117.0119 L 59.0898,115.1521 L 68.6133,118.9186 L 67.8777,120.7784 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 186.2000,260.0000 L 186.2000,115.0000 L 184.2000,115.0000 L 184.2000,260.0000 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 186.2000,115.0000 L 58.6560,115.0000 L 58.6560,117.0000 L 186.2000,117.0000 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 200.9881,259.6458 L 202.8479,258.9102 L 199.0814,249.3867 L 197.2216,250.1223 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 203.0119,259.6458 L 201.1521,258.9102 L 204.9186,249.3867 L 206.7784,250.1223 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 201.0000,58.0000 L 201.0000,259.3440 L 203.0000,259.3440 L 203.0000,58.0000 Z" />
-    <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.46666px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:start" x="208.0000" y="162.0000">ADC</text>
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 173.6458,272.2119 L 172.9102,270.3521 L 163.3867,274.1186 L 164.1223,275.9784 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 173.6458,270.1881 L 172.9102,272.0479 L 163.3867,268.2814 L 164.1223,266.4216 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 144.0000,203.0000 L 160.0000,203.0000 L 160.0000,201.0000 L 144.0000,201.0000 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 158.0000,201.0000 L 158.0000,272.2000 L 160.0000,272.2000 L 160.0000,201.0000 Z" />
-    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 158.0000,272.2000 L 173.3440,272.2000 L 173.3440,270.2000 L 158.0000,270.2000 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 203.0000,260.0000 L 203.0000,115.0000 L 201.0000,115.0000 L 201.0000,260.0000 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 203.0000,115.0000 L 58.6560,115.0000 L 58.6560,117.0000 L 203.0000,117.0000 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 217.7881,259.6458 L 219.6479,258.9102 L 215.8814,249.3867 L 214.0216,250.1223 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 219.8119,259.6458 L 217.9521,258.9102 L 221.7186,249.3867 L 223.5784,250.1223 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 217.8000,58.0000 L 217.8000,259.3440 L 219.8000,259.3440 L 219.8000,58.0000 Z" />
+    <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.46666px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:start" x="224.8000" y="162.0000">ADC</text>
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 184.1881,259.6458 L 186.0479,258.9102 L 182.2814,249.3867 L 180.4216,250.1223 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 186.2119,259.6458 L 184.3521,258.9102 L 188.1186,249.3867 L 189.9784,250.1223 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 144.0000,203.0000 L 186.2000,203.0000 L 186.2000,201.0000 L 144.0000,201.0000 Z" />
+    <path style="fill:#000000;fill-opacity:1;stroke:none" d="M 184.2000,201.0000 L 184.2000,259.3440 L 186.2000,259.3440 L 186.2000,201.0000 Z" />
     <path style="fill:none;stroke:#000000;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10" d="M 58.0000,288.0000 L 66.2500,296.2500 L 66.2500,291.7500 L 165.7500,291.7500 L 165.7500,296.2500 L 174.0000,288.0000 L 165.7500,279.7500 L 165.7500,284.2500 L 66.2500,284.2500 L 66.2500,279.7500 Z" />
     <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.46666px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle" x="116.0000" y="275.7500">I²C</text>
     <rect style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-dasharray:none;stroke-opacity:1" width="56.0" height="56.0" x="2.0000" y="346.0000" />
