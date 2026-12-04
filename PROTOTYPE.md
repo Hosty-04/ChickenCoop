@@ -273,11 +273,11 @@ Kvůli nízkopříkonové povaze systému je nutné u mikrořadiče LoRa-E5 mini
 
 Prototyp je sestaven z modulů umístěných na nepájivém poli pomocí kolíkových lišt. Finální verze obsahuje jednu hlavní desku plošných spojů a několik (v tomto případě dvě, obecně například pět) vedlejších desek pro jednotlivá snášková hnízda. Na všech deskách jsou moduly nahrazeny čipy a nezbytnými externími SMD součástkami.
 
-Celý systém lze vypnout hlavním vypínačem — kolébkovým spínačem MRS-201-2 (DPST ON-OFF, 6 A / 125 V AC, kontaktní odpor max. 35 mΩ, provozní teplota −25 až +85 °C), zařazeným sériově do kladného vodiče akumulátoru před svorkovnici desky plošných spojů, takže deska zůstává beze změny. Vypínač slouží k bezpečné manipulaci se systémem (výměna akumulátoru, úpravy kabeláže, přeprava) bez nutnosti rozpojovat svorkovnici. Využit je pouze jeden ze dvou pólů: odpojovač fotovoltaického panelu je bez napájení mikrořadiče rozepnutý, takže po vypnutí akumulátoru zůstane odpojený i panel a druhý pól není potřeba. Datasheet udává pouze střídavé jmenovité hodnoty; proud v obvodu (běžně 250 mA, špičky do 550 mA, nabíjecí proud nejvýše 1,2 A) je ale vůči 6 A velmi malý. Úbytek na kontaktu činí při 550 mA nejvýše asi 19 mV, v cestě nabíjecího proudu pak ztráta nepřesáhne 1,2² A · 35 mΩ ≈ 50 mW, o což klesne účinnost cesty nabíjecího proudu z 94,6 % na 94,0 % (započteno ve výpočtu energie dodávané do akumulátoru).
+Celý systém lze vypnout hlavním vypínačem — kolébkovým spínačem zařazeným sériově mezi akumulátorem a svorkovnicí. Vypínač slouží k bezpečné manipulaci se systémem (výměna akumulátoru, úpravy kabeláže, přeprava) bez nutnosti rozpojovat svorkovnici. Využit je pouze jeden ze dvou pólů: odpojovač fotovoltaického panelu je bez napájení mikrořadiče rozepnutý, takže po vypnutí akumulátoru zůstane odpojený i panel a druhý pól není potřeba. Datasheet udává pouze střídavé jmenovité hodnoty; proud v obvodu (špičky do 550 mA, nabíjecí proud nejvýše 1,2 A) je ale vůči 6 A velmi malý.
 
 Za akumulátorem je do napájecí větve zařazena vratná polymerová pojistka (PTC) 1812 s přídržným proudem 2 A a vypínacím 3,5 A. Po odstranění poruchy a vychladnutí se sama obnoví, takže ji není potřeba měnit. Tato hodnota poskytuje dostatečnou rezervu vůči běžnému provoznímu odběru systému, který při pohybu dvířek dosahuje pouhých 250 mA, a pojistka snese i krátkodobé proudové špičky do 550 mA při rozběhu nebo zaseknutí motoru. Zároveň je však tato hodnota dostatečně nízká na to, aby pojistka při poruchovém stavu (zkrat na desce plošných spojů nebo zkrat vinutí motoru) spolehlivě omezila proud dříve, než by proud mohl cokoliv poškodit.
 
-Proti přepólování akumulátoru chrání P-MOS tranzistor AO3407A zařazený za pojistkou do kladné napájecí větve: jeho drain je připojen ke straně akumulátoru, source k napájecí větvi systému a gate přímo na zem. Při správné polaritě nejprve vede parazitní dioda tranzistoru, napětí source se tím přiblíží napětí akumulátoru, napětí gate-source dosáhne přibližně −6 V a tranzistor se plně otevře. Jeho odpor v sepnutém stavu je nejvýše 78 mΩ (při −4,5 V), takže i při proudové špičce 550 mA činí úbytek napětí jen asi 40 mV, a to bez jakékoli klidové spotřeby. Při přepólování je napětí gate-source nulové, tranzistor zůstává zavřený a jeho parazitní dioda je v závěrném směru, takže do obvodu neprojde žádný proud. Oproti sériové ochranné diodě, která by znamenala trvalý úbytek několika desetin voltu a zbytečnou ztrátu energie v celé napájecí větvi, je toto řešení prakticky bezeztrátové. Solární panel má přepěťovou ochranu ve formě MOSFET odpojovače, který jej k akumulátoru nepřipojí, pokud je jeho napětí menší než to na akumulátoru, respektive záporné.
+Proti přepólování akumulátoru chrání P-MOS tranzistor AO3407A zařazený za pojistkou do kladné napájecí větve: jeho drain je připojen ke straně akumulátoru, source k napájecí větvi systému a gate přímo na zem. Při správné polaritě nejprve vede parazitní dioda tranzistoru, napětí source se tím přiblíží napětí akumulátoru, napětí gate-source dosáhne přibližně −6 V a tranzistor se plně otevře. Při přepólování je napětí gate-source nulové, tranzistor zůstává zavřený a jeho parazitní dioda je v závěrném směru, takže do obvodu neprojde žádný proud. Oproti sériové ochranné diodě, která by znamenala trvalý úbytek několika desetin voltu a zbytečnou ztrátu energie v celé napájecí větvi, je toto řešení prakticky bezeztrátové. Solární panel má přepěťovou ochranu ve formě MOSFET odpojovače, který jej k akumulátoru nepřipojí, pokud je jeho napětí menší než to na akumulátoru, respektive záporné.
 
 Samostatná přepěťová ochrana není do systému zařazena. Napětí akumulátoru je již průběžně softwarově hlídáno hlavním mikrořadičem, který při překročení bezpečné meze odpojuje solární panel pomocí MOSFET odpojovače, a napětí panelu je navíc přirozeně omezeno jeho konstrukčními parametry (naprázdno nepřekračuje bezpečnou hodnotu pro napájecí obvody); dedikovaná přepěťová ochrana by tak měla jen marginální přínos za cenu vyšší klidové spotřeby a složitosti obvodu.
 
@@ -787,7 +787,7 @@ kde:
 - $U_{ztr}$ ... úbytek napětí v cestě nabíjecího proudu
 - $R_{DSon}$ ... maximální odpor sepnutého tranzistoru použitého v napájecí větvi
 - $R_{PTC}$ ... maximální odpor vratné pojistky PTC
-- $R_{SW}$ ... maximální kontaktní odpor hlavního vypínače
+- $R_{SW}$ ... maximální odpor hlavního vypínače
 - $P_{max}$ ... maximální výkon panelu při plném osvitu
 - $I_{max}$ ... maximální proud panelu při plném osvitu
 - $\eta_{aku}$ ... účinnost nabíjení akumulátoru
@@ -855,7 +855,7 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 | WAGO svorkovnice 4pól 2,54 mm | 2 ks | [Odkaz][wago-hnizda] | 65,54 Kč | 79,30 Kč |
 | WAGO svorka | 8 ks | [Odkaz][wago-svorka] | 112,40 Kč | 136,00 Kč |
 | Konektor RJ45 | 4 ks | [Odkaz][rj45] | 82,64 Kč | 100,00 Kč |
-| Kolébkový vypínač MRS-201-2 | 1 ks | [Odkaz][vypinac] | 14,05 Kč | 17,00 Kč |
+| Kolébkový vypínač | 1 ks | [Odkaz][vypinac] | 14,05 Kč | 17,00 Kč |
 | Konektor Faston F1 | 6 ks | [Odkaz][faston] | 16,38 Kč | 19,80 Kč |
 | Solární panel | 1 ks | [Odkaz][solar] | 479,34 Kč | 580,00 Kč |
 | N-MOS tranzistor | 5 ks | [Odkaz][n-mos] | 10,05 Kč | 12,15 Kč |
