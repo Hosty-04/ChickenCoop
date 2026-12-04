@@ -857,7 +857,7 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 | WAGO svorkovnice 4pól 2,54 mm | 2 ks | [Odkaz][wago-hnizda] | 65,54 Kč | 79,30 Kč |
 | WAGO svorka | 8 ks | [Odkaz][wago-svorka] | 112,40 Kč | 136,00 Kč |
 | Konektor RJ45 | 4 ks | [Odkaz][rj45] | 82,64 Kč | 100,00 Kč |
-| Kolébkový vypínač | 1 ks | [Odkaz][vypinac] | 14,05 Kč | 17,00 Kč |
+| Vypínač | 1 ks | [Odkaz][vypinac] | 14,05 Kč | 17,00 Kč |
 | Konektor Faston F1 | 6 ks | [Odkaz][faston] | 16,38 Kč | 19,80 Kč |
 | Solární panel | 1 ks | [Odkaz][solar] | 479,34 Kč | 580,00 Kč |
 | N-MOS tranzistor | 5 ks | [Odkaz][n-mos] | 10,05 Kč | 12,15 Kč |
