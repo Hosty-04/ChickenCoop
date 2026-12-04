@@ -58,7 +58,7 @@ Solární panel je uchycen v rámečku vytištěném z materiálu PETG, jehož v
 
 Konstrukce obsahuje jednu krabičku pro akumulátor o tloušťce stěny 2,4 mm a jednu krabičku (K) o tloušťce stěny 1,6 mm určenou pro mechaniku a elektroniku dvířek a hlavní mikrořadič. Pro každé snáškové hnízdo je dále vyhrazena samostatná krabička (Kx) se stejnou tloušťkou stěny, obsahující potřebnou elektroniku a hnízdový mikrořadič. Všechny krabičky jsou vytištěny na 3D tiskárně z materiálu PETG. Do tohoto materiálu je kvůli riziku deformace nutné vrtat při nízkých otáčkách. Zadní stěna krabiček je ve svislém směru prodloužena a má tloušťku 3,5 mm; v každém rohu této stěny jsou otvory pro vruty 4 × 40 mm, které umožňují upevnění krabiček k betonové stěně kurníku pomocí hmoždinek o průměru 6 mm. Víko je vytištěno samostatně s přesahem 2 mm; uprostřed jeho levé hrany je dutá trubička s vnitřním průměrem 2 mm. Stejná trubička je u všech krabiček na obou koncích vnější horní hrany levé stěny. Po vytištění je všemi třemi trubičkami protažen filament o průměru 1,75 mm, jehož konce se krátce nahřejí zapalovačem a roztepou do podoby hlaviček. Tím vzniká jednoduchý pant pro uchycení víka.
 
-V krabičkách K a Kx jsou desky plošných spojů připevněny ke dnu pomocí montážních děr, šrouby vedou zeshora přes distanční sloupky a jsou zajištěny maticí. U víka krabiček jsou vytvořeny nízké drážky ve tvaru písmene U s mírně zaoblenými rohy, sloužící k protažení kabelů. Pro kabel o průřezu 1,5 mm² mají šířku 4,5 mm, hloubku 3 mm a zaoblení dna i hran 1 mm; pro kabel o průřezu 0,5 mm² šířku 3,5 mm, hloubku 2 mm a zaoblení dna i hran 0,75 mm; pro datový kabel pak šířku 6 mm, hloubku 3,5 mm a stejné zaoblení jako u prvního kabelu. Krabička pro akumulátor má zespodu dva kruhové otvory o průměru 5 mm určené pro průchod napájecích kabelů a dva větrací otvory o průměru 4 mm, umístěné v horní a spodní části tak, aby mohl uvnitř cirkulovat vzduch. Krabička Kx má zespodu jeden podlouhlý otvor 6 × 2 mm se zaoblenými rohy pro průchod 4 vodičů plochého kabelu, které prodlužují vodiče tenzometru, V boční stěně krabičky K je obdélníkový otvor 13 × 19,2 mm pro zacvakávací hlavní vypínač; umístění na boku u stěny omezuje zatékání vody kolem kolébky. Hroty západek vypínače jsou 4,16 mm pod spodní hranou jeho rámečku, proto je stěna v okolí otvoru zesílena na 4 mm: západky za ní celé vyskočí a vypínač drží bez vůle, zatímco při tloušťce 1,6 mm by se v otvoru viklal. Dále krabička K disponuje ručně vyvrtaným a zakulaceným otvorem o průměru 4 mm pro lanko; anténa bude položená horizontálně uvnitř krabičky.
+V krabičkách K a Kx jsou desky plošných spojů připevněny ke dnu pomocí montážních děr, šrouby vedou zeshora přes distanční sloupky do ručně vyvrtaných děr a jsou zajištěny maticí. Pod víkem krabiček jsou vytvořeny nízké drážky ve tvaru písmene U s mírně zaoblenými rohy (šířka 10 mm, hloubka 5 mm a zaoblení rohů 1 mm), které slouží k protažení napájecích a datových kabelů. Dále mají zespodu každá jeden oválný otvor o stejných rozměrech. Krabička K pro průchod kabelů k mikrospínačům a krabička Kx pro průchod 4 vodičů plochého kabelu, které prodlužují vodiče tenzometru. V boční stěně krabičky K je obdélníkový otvor 13 × 19,2 mm pro zacvakávací hlavní vypínač; umístění na boku u stěny omezuje zatékání vody kolem kolébky. Hroty západek vypínače jsou 4,16 mm pod spodní hranou jeho rámečku, proto je stěna v okolí otvoru zesílena na 4 mm: západky za ní celé vyskočí a vypínač drží bez vůle, zatímco při tloušťce 1,6 mm by se v otvoru viklal. Dále krabička K disponuje ručně vyvrtaným otvorem o průměru 4 mm pro lanko; anténa je položená horizontálně uvnitř krabičky. Krabička pro akumulátor má zespodu oválný otvor (šířka 10 mm, hloubka 5 mm a zaoblení rohů 1 mm), určený pro průchod napájecích kabelů, a dva větrací otvory o průměru 4 mm, umístěné v horní a spodní části tak, aby mohl uvnitř cirkulovat vzduch.
 
 ### b) Kabeláž
 
@@ -122,11 +122,11 @@ Otvor pro mosaznou závitovou vložku má průměr 8 mm a v posledních 6,5 mm s
 
 Vedlejší část systému tvoří spádovaná snášková hnízda s košíkem, orientovaná příčně ke stěně. Celá konstrukce musí být od stěny vzdálena natolik, aby se jí nikde nedotýkala a zároveň za ní zůstal prostor pro vedení kabelu. Návrh je koncipován tak, aby se do prostoru s tenzometrem nemohli dostat ani ti nejmenší hlodavci — rozměr základové desky a výška lišt jsou klíčové.
 
-Pod hnízda je vruty (na vyšší straně hnízda přes dřevěné kvantlíky) připevněna voděodolná OSB 3 deska o rozměrech 37 × 28 cm a tloušťce 12 mm. Další deska (37-1,2-0,2 × 28-1,2-0,2 cm, stejná tloušťka) tvoří základovou desku a je připevněna k podlaze kurníku; třetí deska stejné tloušťky, o rozměrech 40 × 50 cm, slouží jako zadní stěna. Řezné hrany desek jsou natřeny lakem. Mezi horní a spodní deskou je u stěny umístěn tenzometr o tloušťce 12,7 mm, orientovaný kratší stranou s vodiči směrem ke stěně. Tenzometr váží s přesností 2 g, což pro vejce o hmotnosti 50–70 g plně postačuje, a je dimenzován na zatížení 20 kg — maximální předpokládané zatížení (dvě desky, hnízdo, dvě slepice a deset vajec) přitom činí přibližně 10 kg. Volný i pevný konec tenzometru je upevněn dvěma zápustnými imbusovými šrouby M5 z nerezové oceli A2, procházejícími vážicí, respektive základovou deskou skrz otvory o průměru 4,5 mm a zapuštěnými do záhlubení o průměru 10 mm a hloubce 3 mm; hlava šroubu je u vážicí desky zalita akrylovým tmelem. Použité šrouby mají délku 25 mm. Mezi deskami a závity tenzometru jsou umístěny distanční matice M6 z nerezové oceli A2 o tloušťce 4 mm.
+Pod hnízda je vruty (na vyšší straně hnízda přes dřevěné kvantlíky) připevněna voděodolná OSB 3 deska o rozměrech 37 × 28 cm a tloušťce 12 mm. Další deska (47 × 28 cm, stejná tloušťka) tvoří základovou desku a je připevněna k podlaze kurníku; třetí deska stejné tloušťky, o rozměrech 40 × 50 cm, slouží jako zadní stěna. Řezné hrany desek jsou natřeny lakem. Mezi horní a spodní deskou je u stěny umístěn tenzometr o tloušťce 12,7 mm, orientovaný kratší stranou s vodiči směrem ke stěně. Tenzometr váží s přesností 2 g, což pro vejce o hmotnosti 50–70 g plně postačuje, a je dimenzován na zatížení 20 kg — maximální předpokládané zatížení (dvě desky, hnízdo, dvě slepice a deset vajec) přitom činí přibližně 10 kg. Volný i pevný konec tenzometru je upevněn dvěma zápustnými imbusovými šrouby M5 z nerezové oceli A2, procházejícími vážicí, respektive základovou deskou skrz otvory o průměru 4,5 mm a zapuštěnými do záhlubení o průměru 10 mm a hloubce 3 mm; hlava šroubu je u vážicí desky zalita akrylovým tmelem. Použité šrouby mají délku 25 mm. Mezi deskami a závity tenzometru jsou umístěny distanční matice M6 z nerezové oceli A2 o tloušťce 4 mm.
 
 Optická závora není pro počítání vajec v kurníku vhodná mimo jiné kvůli prachu, peří, podestýlce a zvědavým slepicím, jejichž přítomnost by mohla přerušit laserový paprsek a být chybně vyhodnocena jako propadnuté vejce. Z tohoto důvodu byl pro detekci vajec zvolen tenzometr.
 
-Ze zbytku OSB desky jsou vyrobeny ochranné lišty, přišroubované zeshora po bocích základové desky. Lišty jsou vysoké 21,5 mm, protože vzdálenost mezi deskami činí 20,7 mm a celá horní konstrukce musí být podepřena pouze tenzometrem — zároveň musí zůstat zachována vůle alespoň 3 mm. Do zadní lišty je vyvrtán otvor, kterým prochází již prodloužený kabel od tenzometru; kabel nesmí být mechanicky namáhán tahem. Kabel dále vede vzhůru po stěně do krabičky Kx, odkud je z boku vyveden datový kabel, vedoucí vysoko po stěně až do krabičky K. Uprostřed konstrukce, naproti košíku, je vytvořen stavitelný doraz pomocí zápustného imbusového šroubu M5 z nerezové oceli A2 (délka 30 mm), procházejícího spodní deskou skrz otvor o průměru 4,5 mm a zapuštěného do záhlubení o průměru 10 mm a hloubce 6 mm. Doraz tvoří mosazná kloboučková matice M5 (délka 10 mm, délka závitu 7,5 mm), zvolená kvůli omezení ulpívání nečistot. Optimální vůle dorazu je 0,8 mm, což odpovídá jedné otáčce šroubu M5 nebo přibližně tloušťce běžné platební karty.
+Ze zbytku OSB desky jsou vyrobeny ochranné lišty, přišroubované zespodu (mírně zapuštěné) po bocích základové desky. Lišty jsou vysoké 21,5 mm, protože vzdálenost mezi deskami činí 20,7 mm a celá horní konstrukce musí být podepřena pouze tenzometrem — zároveň musí zůstat zachována vůle alespoň 3 mm. Do zadní lišty je vyvrtán otvor, kterým prochází již prodloužený kabel od tenzometru; kabel nesmí být mechanicky namáhán tahem. Kabel dále vede vzhůru po stěně do krabičky Kx, odkud je z boku vyveden datový kabel, vedoucí vysoko po stěně až do krabičky K. Uprostřed konstrukce, naproti košíku, je vytvořen stavitelný doraz pomocí zápustného imbusového šroubu M5 z nerezové oceli A2 (délka 30 mm), procházejícího spodní deskou skrz otvor o průměru 4,5 mm a zapuštěného do záhlubení o průměru 10 mm a hloubce 6 mm. Doraz tvoří mosazná kloboučková matice M5 (délka 10 mm, délka závitu 7,5 mm), zvolená kvůli omezení ulpívání nečistot. Optimální vůle dorazu je 0,8 mm, což odpovídá jedné otáčce šroubu M5 nebo přibližně tloušťce běžné platební karty.
 
 ### 2) Řízení
 
@@ -847,9 +847,11 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 | Kabel plochý barevný | 3 m | [Odkaz][plochy] | 18,20 Kč | 22,00 Kč |
 | Bužírka | 1 ks | [Odkaz][buzirka] | 45,45 Kč | 55,00 Kč |
 | Lišty | 10 m | [Odkaz][listy] | 115,70 Kč | 140,00 Kč |
-| Ukončovací profil | 3 ks | [Odkaz][profil-u] | 22,31 Kč | 27,00 Kč |
-| Ukončovací profil vnitřní úhel | 4 ks | [Odkaz][profil-vni] | 29,75 Kč | 36,00 Kč |
-| Ukončovací profil vnější úhel | 2 ks | [Odkaz][profil-vne] | 14,88 Kč | 18,00 Kč |
+| Ukončovací profil vnější úhel | 2 ks | [Odkaz][profil-vnejsi] | 14,88 Kč | 18,00 Kč |
+| Ukončovací profil vnitřní úhel | 4 ks | [Odkaz][profil-vnitrni] | 29,75 Kč | 36,00 Kč |
+| Ukončovací profil plochý úhel | 5 ks | [Odkaz][profil-plochy] | 41,32 Kč | 50,00 Kč |
+| Ukončovací profil T-kus | 2 ks | [Odkaz][profil-t] | 24,79 Kč | 30,00 Kč |
+| Ukončovací profil | 2 ks | [Odkaz][profil-u] | 14,88 Kč | 18,00 Kč |
 | WAGO svorkovnice 2pól 5,08 mm | 1 ks | [Odkaz][wago-motor] | 12,40 Kč | 15,00 Kč |
 | WAGO svorkovnice 4pól 5,08 mm | 2 ks | [Odkaz][wago-baterie] | 74,38 Kč | 90,00 Kč |
 | WAGO svorkovnice 4pól 2,54 mm | 2 ks | [Odkaz][wago-hnizda] | 65,54 Kč | 79,30 Kč |
@@ -896,7 +898,7 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 | Matice M5 samojistná | 2 ks | [Odkaz][matice-samojistna] | 1,12 Kč | 1,36 Kč |
 | Matice M5 klobouková | 2 ks | [Odkaz][matice-kloboukova] | 7,52 Kč | 9,10 Kč |
 | Podložka M5 | 4 ks | [Odkaz][podlozka] | 0,89 Kč | 1,08 Kč |
-| **Celkem** | | | **5 730 Kč** | **6 935 Kč** |
+| **Celkem** | | | **5 789 Kč** | **7 006 Kč** |
 
 > Do celkové ceny *není* započtena doprava
 
@@ -910,9 +912,11 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 [plochy]: https://www.kondik.cz/kabel-plochy-ds1058-1-27mm-barevny/
 [buzirka]: https://www.hornbach.cz/p/smrstovaci-buzirka-s-lepidlem-3-1mm-cerna/8570253/
 [listy]: https://www.hornbach.cz/p/lista-na-kabely-malpro-15x10-mm-2m-bila/6647360/
+[profil-vnejsi]: https://www.hornbach.cz/p/ukoncovaci-profil-vnejsi-uhel-15x10-mm/6647272/
+[profil-vnitrni]: https://www.hornbach.cz/p/ukoncovaci-profil-vnitrni-uhel-15x10-mm/6647265/
+[profil-plochy]: https://www.hornbach.cz/p/ukoncovaci-profil-15x10mm-plochy-uhel/6647251/
+[profil-t]: https://www.hornbach.cz/p/ukoncovaci-profil-t-kus-15x10-mm/6647258/
 [profil-u]: https://www.hornbach.cz/p/ukoncovaci-profil-15x10-mm-bily-9003/6647353/
-[profil-vni]: https://www.hornbach.cz/p/ukoncovaci-profil-vnitrni-uhel-15x10-mm/6647265/
-[profil-vne]: https://www.hornbach.cz/p/ukoncovaci-profil-vnejsi-uhel-15x10-mm/6647272/
 [wago-motor]: https://www.gme.cz/v/1501431/wago-256-402-svorkovnice-2pol-roztec-508mm-24a-320v-vstup-45-pruzina
 [wago-baterie]: https://www.gme.cz/v/1499112/wago-256-404-svorkovnice-4pol-roztec-508mm-24a-320v-vstup-45-pruzina
 [wago-hnizda]: https://www.gme.cz/v/1502769/wago-233-504-svorkovnice-4pol-roztec-254mm-6a-160v-vstup-45-pruzina
