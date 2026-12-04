@@ -58,7 +58,7 @@ Solární panel je uchycen v rámečku vytištěném z materiálu PETG, jehož v
 
 Konstrukce obsahuje jednu krabičku pro akumulátor o tloušťce stěny 2,4 mm a jednu krabičku (K) o tloušťce stěny 1,6 mm určenou pro mechaniku a elektroniku dvířek a hlavní mikrořadič. Pro každé snáškové hnízdo je dále vyhrazena samostatná krabička (Kx) se stejnou tloušťkou stěny, obsahující potřebnou elektroniku a hnízdový mikrořadič. Všechny krabičky jsou vytištěny na 3D tiskárně z materiálu PETG. Do tohoto materiálu je kvůli riziku deformace nutné vrtat při nízkých otáčkách. Zadní stěna krabiček je ve svislém směru prodloužena a má tloušťku 3,5 mm; v každém rohu této stěny jsou otvory pro vruty 4 × 40 mm, které umožňují upevnění krabiček k betonové stěně kurníku pomocí hmoždinek o průměru 6 mm. Víko je vytištěno samostatně s přesahem 2 mm; uprostřed jeho levé hrany je dutá trubička s vnitřním průměrem 2 mm. Stejná trubička je u všech krabiček na obou koncích vnější horní hrany levé stěny. Po vytištění je všemi třemi trubičkami protažen filament o průměru 1,75 mm, jehož konce se krátce nahřejí zapalovačem a roztepou do podoby hlaviček. Tím vzniká jednoduchý pant pro uchycení víka.
 
-V krabičkách K a Kx jsou desky plošných spojů připevněny ke dnu pomocí montážních děr, šrouby vedou zeshora přes distanční sloupky a jsou zajištěny maticí. U víka krabiček jsou vytvořeny nízké drážky ve tvaru písmene U s mírně zaoblenými rohy, sloužící k protažení kabelů. Pro kabel o průřezu 1,5 mm² mají šířku 4,5 mm, hloubku 3 mm a zaoblení dna i hran 1 mm; pro kabel o průřezu 0,5 mm² šířku 3,5 mm, hloubku 2 mm a zaoblení dna i hran 0,75 mm; pro datový kabel pak šířku 6 mm, hloubku 3,5 mm a stejné zaoblení jako u prvního kabelu. Krabička pro akumulátor má zespodu dva kruhové otvory o průměru 5 mm určené pro průchod napájecích kabelů a dva větrací otvory o průměru 4 mm, umístěné v horní a spodní části tak, aby mohl uvnitř cirkulovat vzduch. Krabička Kx má zespodu jeden podlouhlý otvor 6 × 2 mm se zaoblenými rohy pro průchod 4 vodičů plochého kabelu, které prodlužují vodiče tenzometru, krabička K pak ručně vyvrtaný a zakulacený otvor o průměru 4 mm pro lanko; anténa bude položená horizontálně uvnitř krabičky. V boční, případně spodní stěně krabičky K je obdélníkový otvor 13 × 19,2 mm (montážní rozměr podle datasheetu) pro zacvakávací hlavní vypínač; umístění na boku nebo zespodu omezuje zatékání vody kolem kolébky.
+V krabičkách K a Kx jsou desky plošných spojů připevněny ke dnu pomocí montážních děr, šrouby vedou zeshora přes distanční sloupky a jsou zajištěny maticí. U víka krabiček jsou vytvořeny nízké drážky ve tvaru písmene U s mírně zaoblenými rohy, sloužící k protažení kabelů. Pro kabel o průřezu 1,5 mm² mají šířku 4,5 mm, hloubku 3 mm a zaoblení dna i hran 1 mm; pro kabel o průřezu 0,5 mm² šířku 3,5 mm, hloubku 2 mm a zaoblení dna i hran 0,75 mm; pro datový kabel pak šířku 6 mm, hloubku 3,5 mm a stejné zaoblení jako u prvního kabelu. Krabička pro akumulátor má zespodu dva kruhové otvory o průměru 5 mm určené pro průchod napájecích kabelů a dva větrací otvory o průměru 4 mm, umístěné v horní a spodní části tak, aby mohl uvnitř cirkulovat vzduch. Krabička Kx má zespodu jeden podlouhlý otvor 6 × 2 mm se zaoblenými rohy pro průchod 4 vodičů plochého kabelu, které prodlužují vodiče tenzometru, krabička K pak ručně vyvrtaný a zakulacený otvor o průměru 4 mm pro lanko; anténa bude položená horizontálně uvnitř krabičky. V boční, případně spodní stěně krabičky K je obdélníkový otvor 13 × 19,2 mm (montážní rozměr podle datasheetu) pro zacvakávací hlavní vypínač; umístění na boku nebo zespodu omezuje zatékání vody kolem kolébky. Hroty západek vypínače jsou 4,16 mm pod spodní hranou jeho rámečku (změřeno), proto je stěna v okolí otvoru zesílena na 4 mm: západky za ní celé vyskočí a vypínač drží bez vůle, zatímco při tloušťce 1,6 mm by se v otvoru viklal.
 
 ### b) Kabeláž
 
@@ -273,7 +273,7 @@ Kvůli nízkopříkonové povaze systému je nutné u mikrořadiče LoRa-E5 mini
 
 Prototyp je sestaven z modulů umístěných na nepájivém poli pomocí kolíkových lišt. Finální verze obsahuje jednu hlavní desku plošných spojů a několik (v tomto případě dvě, obecně například pět) vedlejších desek pro jednotlivá snášková hnízda. Na všech deskách jsou moduly nahrazeny čipy a nezbytnými externími SMD součástkami.
 
-Celý systém lze vypnout hlavním vypínačem — kolébkovým spínačem MRS-201-2 (DPST ON-OFF, 6 A / 125 V AC, kontaktní odpor max. 35 mΩ, provozní teplota −25 až +85 °C), zařazeným sériově do kladného vodiče akumulátoru před svorkovnici desky plošných spojů, takže deska zůstává beze změny. Vypínač slouží k bezpečné manipulaci se systémem (výměna akumulátoru, úpravy kabeláže, přeprava) bez nutnosti rozpojovat svorkovnici. Využit je pouze jeden ze dvou pólů: odpojovač fotovoltaického panelu je bez napájení mikrořadiče rozepnutý, takže po vypnutí akumulátoru zůstane odpojený i panel a druhý pól není potřeba. Datasheet udává pouze střídavé jmenovité hodnoty; proud v obvodu (běžně 250 mA, špičky do 550 mA, nabíjecí proud nejvýše 1,2 A) je ale vůči 6 A velmi malý. Úbytek na kontaktu činí při 550 mA nejvýše asi 19 mV, v cestě nabíjecího proudu pak ztráta nepřesáhne 1,2² A · 35 mΩ ≈ 50 mW.
+Celý systém lze vypnout hlavním vypínačem — kolébkovým spínačem MRS-201-2 (DPST ON-OFF, 6 A / 125 V AC, kontaktní odpor max. 35 mΩ, provozní teplota −25 až +85 °C), zařazeným sériově do kladného vodiče akumulátoru před svorkovnici desky plošných spojů, takže deska zůstává beze změny. Vypínač slouží k bezpečné manipulaci se systémem (výměna akumulátoru, úpravy kabeláže, přeprava) bez nutnosti rozpojovat svorkovnici. Využit je pouze jeden ze dvou pólů: odpojovač fotovoltaického panelu je bez napájení mikrořadiče rozepnutý, takže po vypnutí akumulátoru zůstane odpojený i panel a druhý pól není potřeba. Datasheet udává pouze střídavé jmenovité hodnoty; proud v obvodu (běžně 250 mA, špičky do 550 mA, nabíjecí proud nejvýše 1,2 A) je ale vůči 6 A velmi malý. Úbytek na kontaktu činí při 550 mA nejvýše asi 19 mV, v cestě nabíjecího proudu pak ztráta nepřesáhne 1,2² A · 35 mΩ ≈ 50 mW, o což klesne účinnost cesty nabíjecího proudu z 94,6 % na 94,0 % (započteno ve výpočtu energie dodávané do akumulátoru).
 
 Za akumulátorem je do napájecí větve zařazena vratná polymerová pojistka (PTC) 1812 s přídržným proudem 2 A a vypínacím 3,5 A. Po odstranění poruchy a vychladnutí se sama obnoví, takže ji není potřeba měnit. Tato hodnota poskytuje dostatečnou rezervu vůči běžnému provoznímu odběru systému, který při pohybu dvířek dosahuje pouhých 250 mA, a pojistka snese i krátkodobé proudové špičky do 550 mA při rozběhu nebo zaseknutí motoru. Zároveň je však tato hodnota dostatečně nízká na to, aby pojistka při poruchovém stavu (zkrat na desce plošných spojů nebo zkrat vinutí motoru) spolehlivě omezila proud dříve, než by proud mohl cokoliv poškodit.
 
@@ -406,7 +406,7 @@ Výrobu energie zajišťuje fotovoltaický panel s parametry Voc = 11 V / Vmpp =
 
 Systém je napájen z bezúdržbového olověného AGM akumulátoru 6 V / 4 Ah, umístěného venku ve stínu asi 25 cm pod stříškou. Jeho nabíjecí účinnost je přibližně 88 %, samovybíjení činí 3 % měsíčně a v zimě akumulátor ztrácí přibližně 30 % kapacity. Tento typ nesmí být hluboce vybíjen, což je kvůli velmi nízké spotřebě systému splněno. Akumulátor typu LiFePO4 je sice v mnoha ohledech kvalitnější, nesmí se však nabíjet při teplotě pod 0 °C a vyžaduje složitější nabíjecí systém. Vzhledem k venkovnímu umístění (zvolenému kvůli snížení vlivu amoniaku ze slepičího trusu na akumulátor) a jednoduchému nabíjecímu systému je pro celoroční provoz vhodnější olověný akumulátor. Je důležité mít na paměti životnost kolem 5 let a roční ztrátu kapacity 15 %. Napájecí kabely jsou připojeny přes konektory Faston F1.
 
-Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSFET odpojovač fotovoltaického zdroje s ochranou akumulátoru. Od použití MPPT regulátoru se ustoupilo, protože u systému s velmi nízkým denním odběrem by zlepšení účinnosti nabíjení nepřineslo oproti jednoduchému odpojovači s téměř nulovou klidovou spotřebou žádný významný energetický přínos. Účinnost pracovního bodu dosahuje 81,6 %, neboť akumulátor stahuje napětí panelu na svou úroveň (průměrně 6,8 V) a panel tak nepracuje v bodě maximálního výkonu, ale v oblasti konstantního proudu; účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování a vratná pojistka) dosahuje 94,6 %.
+Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSFET odpojovač fotovoltaického zdroje s ochranou akumulátoru. Od použití MPPT regulátoru se ustoupilo, protože u systému s velmi nízkým denním odběrem by zlepšení účinnosti nabíjení nepřineslo oproti jednoduchému odpojovači s téměř nulovou klidovou spotřebou žádný významný energetický přínos. Účinnost pracovního bodu dosahuje 81,6 %, neboť akumulátor stahuje napětí panelu na svou úroveň (průměrně 6,8 V) a panel tak nepracuje v bodě maximálního výkonu, ale v oblasti konstantního proudu; účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a hlavní vypínač) dosahuje 94,0 %.
 
 Silová část systému pracuje s napětím 6 V, veškerá elektronika pak s napětím 3,3 V. Napětí 6 V odpovídá jmenovitému napětí motoru. Snížení napětí zajišťuje nízkopříkonový LDO regulátor MCP1702 s přesnou stabilizací, dostačujícím výstupním proudem 250 mA a velmi nízkým klidovým proudem. Na jeho vstupu i výstupu je připojen blokovací keramický kondenzátor 1 µF / 50 V — na vstupu jako filtrace, na výstupu pro stabilizaci napětí. Použití spínaného buck měniče není vhodné kvůli horší dostupnosti nízkopříkonových variant a velmi nízkému odběru systému po většinu dne. Jeho vyšší účinnost by se projevila jen po několik minut denně a kvůli vlastní spotřebě by měnič paradoxně dosahoval nižší celkové účinnosti než jednoduchý lineární LDO regulátor.
 
@@ -735,10 +735,10 @@ CPU je většinu času v režimu Stop2 s RTC.
 
 | Orientace | Léto (mAh/den) | Zima (mAh/den) |
 |:---|:---:|:---:|
-| Jih | 2607 | 1558 |
-| Východ | 2499 | 444 |
-| Západ | 2607 | 556 |
-| Jihozápad | 2719 | 1224 |
+| Jih | 2591 | 1548 |
+| Východ | 2483 | 441 |
+| Západ | 2591 | 552 |
+| Jihozápad | 2702 | 1216 |
 
 <br>
 
@@ -747,11 +747,11 @@ P_{vst} = U_{aku} \cdot I_{max} = 6,8\ \text{V} \cdot 1,2\ \text{A} = 8,16\ \tex
 $$
 
 $$
-P_{ztr} = I_{max}^2 \cdot (3 \cdot R_{DSon} + R_{PTC}) = 1,2^2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega) = 438\ \text{mW}
+P_{ztr} = I_{max}^2 \cdot (3 \cdot R_{DSon} + R_{PTC} + R_{SW}) = 1,2^2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 35\ \text{m}\Omega) = 488\ \text{mW}
 $$
 
 $$
-U_{ztr} = I_{max} \cdot (3 \cdot R_{DSon} + R_{PTC}) = 1,2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega) = 365\ \text{mV}
+U_{ztr} = I_{max} \cdot (3 \cdot R_{DSon} + R_{PTC} + R_{SW}) = 1,2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 35\ \text{m}\Omega) = 407\ \text{mV}
 $$
 
 $$
@@ -759,7 +759,7 @@ $$
 $$
 
 $$
-\eta_{mos} = \frac{P_{vst} - P_{ztr}}{P_{vst}} = \frac{8,16\ \text{W} - 438\ \text{mW}}{8,16\ \text{W}} = 0,946
+\eta_{mos} = \frac{P_{vst} - P_{ztr}}{P_{vst}} = \frac{8,16\ \text{W} - 488\ \text{mW}}{8,16\ \text{W}} = 0,940
 $$
 
 **Příklad výpočtu pro léto, jih**
@@ -769,11 +769,11 @@ E_{den} = \frac{E_{červen} + E_{červenec} + E_{srpen}}{\text{92 dní}} = \frac
 $$
 
 $$
-E_{aku} = E_{den} \cdot \eta_{bias} \cdot \eta_{mos} \cdot \eta_{aku} = 26,1\ \text{Wh/den} \cdot 0,816 \cdot 0,946 \cdot 0,88 = \mathbf{17,73\ \text{Wh/den}}
+E_{aku} = E_{den} \cdot \eta_{bias} \cdot \eta_{mos} \cdot \eta_{aku} = 26,1\ \text{Wh/den} \cdot 0,816 \cdot 0,940 \cdot 0,88 = \mathbf{17,62\ \text{Wh/den}}
 $$
 
 $$
-Q_{aku} = \frac{E_{aku}}{U_{aku}} = \frac{17,73\ \text{Wh/den}}{6,8\ \text{V}} = \mathbf{2607\ \text{mAh/den}}
+Q_{aku} = \frac{E_{aku}}{U_{aku}} = \frac{17,62\ \text{Wh/den}}{6,8\ \text{V}} = \mathbf{2591\ \text{mAh/den}}
 $$
 
 kde:
@@ -781,12 +781,13 @@ kde:
 - $E_{měsíc}$ ... energie vyrobená za daný měsíc
 - $E_{aku}$ ... energie nabíjející akumulátor
 - $\eta_{bias}$ ... účinnost pracovního bodu
-- $\eta_{mos}$ ... účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování a vratná pojistka)
+- $\eta_{mos}$ ... účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a hlavní vypínač)
 - $P_{vst}$ ... dosažitelný výkon panelu při plném osvitu v pracovním bodě daném akumulátorem
 - $P_{ztr}$ ... ztrátový výkon v cestě nabíjecího proudu
 - $U_{ztr}$ ... úbytek napětí v cestě nabíjecího proudu
 - $R_{DSon}$ ... maximální odpor sepnutého tranzistoru použitého v napájecí větvi
 - $R_{PTC}$ ... maximální odpor vratné pojistky PTC
+- $R_{SW}$ ... maximální kontaktní odpor hlavního vypínače
 - $P_{max}$ ... maximální výkon panelu při plném osvitu
 - $I_{max}$ ... maximální proud panelu při plném osvitu
 - $\eta_{aku}$ ... účinnost nabíjení akumulátoru
@@ -799,10 +800,10 @@ Pro zjištění výkonu fotovoltaického panelu v lokalitě kurníku byl použit
 
 | Orientace | Léto (mAh/den) | Zima (mAh/den) |
 |:---|:---:|:---:|
-| Jih | +2582 | +1533 |
-| Východ | +2474 | +419 |
-| Západ | +2582 | +531 |
-| Jihozápad | +2694 | +1199 |
+| Jih | +2566 | +1523 |
+| Východ | +2458 | +416 |
+| Západ | +2566 | +527 |
+| Jihozápad | +2677 | +1191 |
 
 <br>
 
@@ -854,6 +855,7 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 | WAGO svorkovnice 4pól 2,54 mm | 2 ks | [Odkaz][wago-hnizda] | 65,54 Kč | 79,30 Kč |
 | WAGO svorka | 8 ks | [Odkaz][wago-svorka] | 112,40 Kč | 136,00 Kč |
 | Konektor RJ45 | 4 ks | [Odkaz][rj45] | 82,64 Kč | 100,00 Kč |
+| Kolébkový vypínač MRS-201-2 | 1 ks | [Odkaz][vypinac] | 14,05 Kč | 17,00 Kč |
 | Konektor Faston F1 | 6 ks | [Odkaz][faston] | 16,38 Kč | 19,80 Kč |
 | Solární panel | 1 ks | [Odkaz][solar] | 479,34 Kč | 580,00 Kč |
 | N-MOS tranzistor | 5 ks | [Odkaz][n-mos] | 10,05 Kč | 12,15 Kč |
@@ -894,7 +896,7 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 | Matice M5 samojistná | 2 ks | [Odkaz][matice-samojistna] | 1,12 Kč | 1,36 Kč |
 | Matice M5 klobouková | 2 ks | [Odkaz][matice-kloboukova] | 7,52 Kč | 9,10 Kč |
 | Podložka M5 | 4 ks | [Odkaz][podlozka] | 0,89 Kč | 1,08 Kč |
-| **Celkem** | | | **5 716 Kč** | **6 918 Kč** |
+| **Celkem** | | | **5 730 Kč** | **6 935 Kč** |
 
 > Do celkové ceny *není* započtena doprava
 
@@ -916,6 +918,7 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 [wago-hnizda]: https://www.gme.cz/v/1502769/wago-233-504-svorkovnice-4pol-roztec-254mm-6a-160v-vstup-45-pruzina
 [wago-svorka]: https://www.gme.cz/v/1513875/wago-221-2411-svorka-bezsroubova-2pol-vodic-do-4mm2
 [rj45]: https://www.hezkyden.cz/shop/adapter-rj45/
+[vypinac]: https://www.gme.cz/v/1499828/mrs-201-2-c3-b-b-kolebkovy-spinac
 [faston]: https://www.gme.cz/v/1498755/kss-pv2-5a-faston-na-kabel-48mm
 [solar]: https://www.dexhal.cz/fotovoltaicky-panel-9v-1110ma-10w-solarni-clanek_z2900/
 [n-mos]: https://www.gme.cz/v/1496204/diodes-bss138-7-f-unipolarni-tranzistor
