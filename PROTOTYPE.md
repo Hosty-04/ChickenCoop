@@ -901,12 +901,13 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 | Šroub M5x30 | 2 ks | [Odkaz][sroub-m5x30] | 3,24 Kč | 3,92 Kč |
 | Šroub M5x25 | 10 ks | [Odkaz][sroub-m5x25] | 12,98 Kč | 15,70 Kč |
 | Šroub M5x16 | 1 ks | [Odkaz][sroub-m5x16] | 1,08 Kč | 1,31 Kč |
+| Šroub M3x6 | 26 ks | [Odkaz][sroub-m3x6] | 20,66 Kč | 25,00 Kč |
 | Červík | 4 ks | [Odkaz][cervik] | 2,98 Kč | 3,60 Kč |
 | Matice M5 | 10 ks | [Odkaz][matice-m5] | 3,80 Kč | 4,60 Kč |
 | Matice M5 samojistná | 2 ks | [Odkaz][matice-samojistna] | 1,12 Kč | 1,36 Kč |
 | Matice M5 klobouková | 2 ks | [Odkaz][matice-kloboukova] | 7,52 Kč | 9,10 Kč |
 | Podložka M5 | 4 ks | [Odkaz][podlozka] | 0,89 Kč | 1,08 Kč |
-| **Celkem** | | | **5 789 Kč** | **7 006 Kč** |
+| **Celkem** | | | **5 810 Kč** | **7 031 Kč** |
 
 > Do celkové ceny *není* započtena doprava
 
@@ -966,6 +967,7 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 [sroub-m5x30]: https://www.prumex.cz/sroub-zapustny-inbus-din-7991-m5x30-nerez-a2/
 [sroub-m5x25]: https://www.prumex.cz/sroub-zapustny-inbus-din-7991-m5x25-nerez-a2/
 [sroub-m5x16]: https://www.prumex.cz/sroub-sestihranny-cely-zavit-din-933-m5x16-nerez-a2-70/
+[sroub-m3x6]: https://www.prumex.cz/sroub-zapustny-inbus-din-7991-m5x30-nerez-a2/
 [cervik]: https://www.hornbach.cz/p/staveci-sroub-s-vnitrnim-sestihranem-a-hrotem-m5x6-mm-nerez-ocel-a4-1-ks/12120029/
 [matice-m5]: https://www.prumex.cz/matice-din-934-m5-nerez-a2/
 [matice-samojistna]: https://www.prumex.cz/matice-samojistna-nizka-din-985-m5-nerez-a2/
