@@ -967,7 +967,7 @@ Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou n
 [sroub-m5x30]: https://www.prumex.cz/sroub-zapustny-inbus-din-7991-m5x30-nerez-a2/
 [sroub-m5x25]: https://www.prumex.cz/sroub-zapustny-inbus-din-7991-m5x25-nerez-a2/
 [sroub-m5x16]: https://www.prumex.cz/sroub-sestihranny-cely-zavit-din-933-m5x16-nerez-a2-70/
-[sroub-m3x6]: https://www.prumex.cz/sroub-zapustny-inbus-din-7991-m5x30-nerez-a2/
+[sroub-m3x6]: https://www.prumex.cz/sroub-s-drazkou-phillips-din-7985-m3x6-nerez-a2/
 [cervik]: https://www.hornbach.cz/p/staveci-sroub-s-vnitrnim-sestihranem-a-hrotem-m5x6-mm-nerez-ocel-a4-1-ks/12120029/
 [matice-m5]: https://www.prumex.cz/matice-din-934-m5-nerez-a2/
 [matice-samojistna]: https://www.prumex.cz/matice-samojistna-nizka-din-985-m5-nerez-a2/
