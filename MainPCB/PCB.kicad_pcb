@@ -2894,7 +2894,7 @@
 		(path "/30c92d68-2c6c-4c05-9dc7-683cf95e3358")
 		(sheetname "/")
 		(sheetfile "PCB.kicad_sch")
-		(attr smd exclude_from_bom)
+		(attr smd exclude_from_pos_files exclude_from_bom)
 		(fp_line
 			(start -1.386252 -1.71)
 			(end 1.386252 -1.71)
