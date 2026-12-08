@@ -327,7 +327,7 @@ kde:
 - $U_{GS,P}$ ... napětí mezi gate a source P-MOS tranzistorů při sepnutém odpojovači
 - $U_S$ ... napětí společného source
 - $U_{aku}$ ... napětí akumulátoru
-- $U_{aku,min}$ ... minimální napětí akumulátoru (konečné napětí vybíjení)
+- $U_{aku,min}$ ... minimální napětí akumulátoru
 - $U_{G,N}$ ... napětí na gate N-MOS tranzistoru
 - $I_{leak}$ ... svodový proud tekoucí přes gate
 - $U_r$ ... napětí řadiče
