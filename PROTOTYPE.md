@@ -412,9 +412,9 @@ Výrobu energie zajišťuje fotovoltaický panel s parametry Voc = 11 V / Vmpp =
 
 <br><br>
 
-Systém je napájen z bezúdržbového olověného AGM akumulátoru 6 V / 4 Ah, umístěného venku ve stínu asi 25 cm pod stříškou. Jeho nabíjecí účinnost je přibližně 88 %, samovybíjení činí 3 % měsíčně a v zimě akumulátor ztrácí přibližně 30 % kapacity. Tento typ nesmí být hluboce vybíjen, což je kvůli velmi nízké spotřebě systému splněno. Akumulátor typu LiFePO4 je sice v mnoha ohledech kvalitnější, nesmí se však nabíjet při teplotě pod 0 °C a vyžaduje složitější nabíjecí systém. Vzhledem k venkovnímu umístění (zvolenému kvůli snížení vlivu amoniaku ze slepičího trusu na akumulátor) a jednoduchému nabíjecímu systému je pro celoroční provoz vhodnější olověný akumulátor. Je důležité mít na paměti životnost kolem 5 let a roční ztrátu kapacity 15 %.
+Systém je napájen z bezúdržbového olověného AGM akumulátoru 6 V / 4 Ah, umístěného venku ve stínu asi 25 cm pod stříškou. Jeho nabíjecí účinnost je přibližně 85 %, samovybíjení činí 3 % měsíčně a v zimě akumulátor ztrácí přibližně 30 % kapacity. Tento typ nesmí být hluboce vybíjen, což je kvůli velmi nízké spotřebě systému splněno. Akumulátor typu LiFePO4 je sice v mnoha ohledech kvalitnější, nesmí se však nabíjet při teplotě pod 0 °C a vyžaduje složitější nabíjecí systém. Vzhledem k venkovnímu umístění (zvolenému kvůli snížení vlivu amoniaku ze slepičího trusu na akumulátor) a jednoduchému nabíjecímu systému je pro celoroční provoz vhodnější olověný akumulátor. Je důležité mít na paměti životnost kolem 5 let a roční ztrátu kapacity 15 %.
 
-Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSFET odpojovač fotovoltaického zdroje s ochranou akumulátoru. Od použití MPPT regulátoru se ustoupilo, protože u systému s velmi nízkým denním odběrem by zlepšení účinnosti nabíjení nepřineslo oproti jednoduchému odpojovači s téměř nulovou klidovou spotřebou žádný významný energetický přínos. Účinnost pracovního bodu dosahuje 81,6 %, neboť akumulátor stahuje napětí panelu na svou úroveň (průměrně 6,8 V) a panel tak nepracuje v bodě maximálního výkonu, ale v oblasti konstantního proudu; účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a hlavní vypínač) dosahuje 94,0 %.
+Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSFET odpojovač fotovoltaického zdroje s ochranou akumulátoru. Od použití MPPT regulátoru se ustoupilo, protože u systému s velmi nízkým denním odběrem by zlepšení účinnosti nabíjení nepřineslo oproti jednoduchému odpojovači s téměř nulovou klidovou spotřebou žádný významný energetický přínos. Účinnost pracovního bodu dosahuje 78,0 %, neboť akumulátor stahuje napětí panelu na svou úroveň (při nabíjení 6,5 až 7,5 V, výpočet počítá s dolní mezí 6,5 V) a panel tak nepracuje v bodě maximálního výkonu, ale v oblasti konstantního proudu; účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a hlavní vypínač) dosahuje 93,7 %.
 
 Silová část systému pracuje s napětím 6 V, veškerá elektronika pak s napětím 3,3 V. Napětí 6 V odpovídá jmenovitému napětí motoru. Snížení napětí zajišťuje nízkopříkonový LDO regulátor MCP1702 s přesnou stabilizací, dostačujícím výstupním proudem 250 mA a velmi nízkým klidovým proudem. LDO regulátory s ještě nižším klidovým proudem zvoleny nebyly, protože jejich vstupní napětí je omezeno na 6 V — to nestačí ani na nejvyšší nabíjecí napětí akumulátoru 7,5 V, zatímco MCP1702 snese až 13,2 V, tedy i napětí panelu naprázdno (11 V). Na jeho vstupu i výstupu je připojen blokovací keramický kondenzátor 1 µF / 50 V — na vstupu jako filtrace, na výstupu pro stabilizaci napětí. Použití spínaného buck měniče není vhodné kvůli horší dostupnosti nízkopříkonových variant a velmi nízkému odběru systému po většinu dne. Jeho vyšší účinnost by se projevila jen po několik minut denně a kvůli vlastní spotřebě by měnič paradoxně dosahoval nižší celkové účinnosti než jednoduchý lineární LDO regulátor.
 
@@ -743,31 +743,31 @@ CPU je většinu času v režimu Stop2 s RTC.
 
 | Orientace | Léto (mAh/den) | Zima (mAh/den) |
 |:---|:---:|:---:|
-| Jih | 2591 | 1548 |
-| Východ | 2483 | 441 |
-| Západ | 2591 | 552 |
-| Jihozápad | 2702 | 1216 |
+| Jih | 2494 | 1487 |
+| Východ | 2390 | 425 |
+| Západ | 2494 | 531 |
+| Jihozápad | 2598 | 1169 |
 
 <br>
 
 $$
-P_{vst} = U_{aku} \cdot I_{max} = 6,8\ \text{V} \cdot 1,2\ \text{A} = 8,16\ \text{W}
+P_{vst} = U_{aku} \cdot I_{max} = 6,5\ \text{V} \cdot 1,2\ \text{A} = 7,8\ \text{W}
 $$
 
 $$
-P_{ztr} = I_{max}^2 \cdot (3 \cdot R_{DSon} + R_{PTC} + R_{SW}) = 1,2^2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 35\ \text{m}\Omega) = 488\ \text{mW}
+P_{ztr} = I_{max}^2 \cdot (3 \cdot R_{DSon} + R_{PTC} + R_{sw}) = 1,2^2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 35\ \text{m}\Omega) = 488\ \text{mW}
 $$
 
 $$
-U_{ztr} = I_{max} \cdot (3 \cdot R_{DSon} + R_{PTC} + R_{SW}) = 1,2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 35\ \text{m}\Omega) = 407\ \text{mV}
+U_{ztr} = I_{max} \cdot (3 \cdot R_{DSon} + R_{PTC} + R_{sw}) = 1,2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 35\ \text{m}\Omega) = 407\ \text{mV}
 $$
 
 $$
-\eta_{bias} = \frac{P_{vst}}{P_{max}} = \frac{8,16\ \text{W}}{10\ \text{W}} = 0,816
+\eta_{bias} = \frac{P_{vst}}{P_{max}} = \frac{7,8\ \text{W}}{10\ \text{W}} = 0,780
 $$
 
 $$
-\eta_{mos} = \frac{P_{vst} - P_{ztr}}{P_{vst}} = \frac{8,16\ \text{W} - 488\ \text{mW}}{8,16\ \text{W}} = 0,940
+\eta_{mos} = \frac{P_{vst} - P_{ztr}}{P_{vst}} = \frac{7,8\ \text{W} - 488\ \text{mW}}{7,8\ \text{W}} = 0,937
 $$
 
 **Příklad výpočtu pro léto, jih**
@@ -777,11 +777,11 @@ E_{den} = \frac{E_{červen} + E_{červenec} + E_{srpen}}{\text{92 dní}} = \frac
 $$
 
 $$
-E_{aku} = E_{den} \cdot \eta_{bias} \cdot \eta_{mos} \cdot \eta_{aku} = 26,1\ \text{Wh/den} \cdot 0,816 \cdot 0,940 \cdot 0,88 = \mathbf{17,62\ \text{Wh/den}}
+E_{aku} = E_{den} \cdot \eta_{bias} \cdot \eta_{mos} \cdot \eta_{aku} = 26,1\ \text{Wh/den} \cdot 0,780 \cdot 0,937 \cdot 0,85 = \mathbf{16,21\ \text{Wh/den}}
 $$
 
 $$
-Q_{aku} = \frac{E_{aku}}{U_{aku}} = \frac{17,62\ \text{Wh/den}}{6,8\ \text{V}} = \mathbf{2591\ \text{mAh/den}}
+Q_{aku} = \frac{E_{aku}}{U_{aku}} = \frac{16,21\ \text{Wh/den}}{6,5\ \text{V}} = \mathbf{2494\ \text{mAh/den}}
 $$
 
 kde:
@@ -790,17 +790,17 @@ kde:
 - $E_{aku}$ ... energie nabíjející akumulátor
 - $\eta_{bias}$ ... účinnost pracovního bodu
 - $\eta_{mos}$ ... účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a hlavní vypínač)
+- $\eta_{aku}$ ... účinnost nabíjení akumulátoru
 - $P_{vst}$ ... dosažitelný výkon panelu při plném osvitu v pracovním bodě daném akumulátorem
 - $P_{ztr}$ ... ztrátový výkon v cestě nabíjecího proudu
 - $U_{ztr}$ ... úbytek napětí v cestě nabíjecího proudu
 - $R_{DSon}$ ... maximální odpor sepnutého tranzistoru použitého v napájecí větvi
 - $R_{PTC}$ ... maximální odpor vratné pojistky PTC
-- $R_{SW}$ ... maximální odpor hlavního vypínače
+- $R_{sw}$ ... maximální odpor hlavního vypínače
 - $P_{max}$ ... maximální výkon panelu při plném osvitu
 - $I_{max}$ ... maximální proud panelu při plném osvitu
-- $\eta_{aku}$ ... účinnost nabíjení akumulátoru
 - $Q_{aku}$ ... náboj nabíjející akumulátor
-- $U_{aku}$ ... průměrné napětí akumulátoru
+- $U_{aku}$ ... napětí akumulátoru při nabíjení (dolní mez)
 
 Pro zjištění výkonu fotovoltaického panelu v lokalitě kurníku byl použit nástroj PVGIS. Úbytek napětí MOSFET odpojovače nijak zvlášť neovlivňuje účinnost pracovního bodu panelu, protože panel pracuje v oblasti konstantního proudu. Vliv pull-up rezistoru pro P-MOS tranzistor a svodového proudu tekoucího přes gate P-MOS tranzistoru je na účinnost MOSFET odpojovače a pracovního bodu panelu minimální. Svodový proud drainu P-MOS i N-MOS tranzistoru je ve srovnání s napájecím proudem z panelu zanedbatelný a teče pouze tehdy, když jsou spínače rozepnuty.
 
@@ -808,10 +808,10 @@ Pro zjištění výkonu fotovoltaického panelu v lokalitě kurníku byl použit
 
 | Orientace | Léto (mAh/den) | Zima (mAh/den) |
 |:---|:---:|:---:|
-| Jih | +2566 | +1523 |
-| Východ | +2458 | +416 |
-| Západ | +2566 | +527 |
-| Jihozápad | +2677 | +1191 |
+| Jih | +2469 | +1462 |
+| Východ | +2365 | +400 |
+| Západ | +2469 | +506 |
+| Jihozápad | +2573 | +1144 |
 
 <br>
 
