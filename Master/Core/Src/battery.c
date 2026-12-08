@@ -72,7 +72,7 @@ static float Battery_OverVoltageLimit(uint8_t month)
 
 static float Battery_CriticalLimit(uint8_t month)
 {
-  return ((month >= 11U) || (month <= 3U)) ? 6.15f : 6.0f;
+  return ((month >= 11U) || (month <= 3U)) ? 6.15f : 6.10f;
 }
 
 static HAL_StatusTypeDef Battery_AdcRead(uint32_t channel, uint32_t *raw)
