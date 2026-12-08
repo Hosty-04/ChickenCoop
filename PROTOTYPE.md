@@ -70,7 +70,7 @@ V boční stěně krabičky K je obdélníkový otvor 13 × 19,2 mm pro zacvaká
 
 ### b) Kabeláž
 
-Pro připojení solárního panelu a akumulátoru je použita měděná ohebná licna o průřezu 1,5 mm², připojená přes 4pinovou pružinovou WAGO svorkovnici s roztečí 5,08 mm k desce plošných spojů. Tento průřez poskytuje dostatečnou proudovou rezervu při minimálním úbytku napětí. Kabely akumulátoru jsou připojeny přes izolované zásuvky Faston F1. Mezi akumulátorem a svorkovnicí je sériově zařazen hlavní vypínač, připojený taktéž izolovanými zásuvkami Faston F1. Stejným způsobem, avšak za využití licny o průřezu 0,5 mm², jsou k desce plošných spojů připojeny mikrospínače. Motor je u finální verze přes držák připevněn přímo k desce plošných spojů; u prototypu je připojen licnou o průřezu 0,5 mm² přes 2pinovou svorkovnici.
+Pro připojení solárního panelu a akumulátoru je použita měděná ohebná licna o průřezu 1,5 mm², připojená přes 4pinovou pružinovou WAGO svorkovnici s roztečí 5,08 mm k desce plošných spojů. Tento průřez poskytuje dostatečnou proudovou rezervu při minimálním úbytku napětí. Kabely akumulátoru jsou připojeny přes izolované zásuvky Faston F1. Mezi akumulátorem a svorkovnicí i mezi solárním panelem a svorkovnicí je sériově zařazen vždy jeden pól hlavního vypínače, připojený taktéž izolovanými zásuvkami Faston F1. Stejným způsobem, avšak za využití licny o průřezu 0,5 mm², jsou k desce plošných spojů připojeny mikrospínače. Motor je u finální verze přes držák připevněn přímo k desce plošných spojů; u prototypu je připojen licnou o průřezu 0,5 mm² přes 2pinovou svorkovnici.
 
 Pro datovou komunikaci byl zvolen kabel UTP CAT5e typu licna, jehož kroucené páry omezují rušení. K deskám plošných spojů je připojený přes konektory RJ45. Prodloužení vodičů tenzometru o průřezu 0,08 mm² zajišťují 4 vodiče plochého kabelu o stejné barvě a průřezu. Spojeny jsou pájkou a přes každý spoj je převlečena smršťovací bužírka s lepidlem o poměru 3:1 a rozměru 3 mm / 1 mm. K desce plošných spojů jsou připojeny přes 4pinovou pružinovou WAGO svorkovnici.
 
@@ -281,7 +281,7 @@ Kvůli nízkopříkonové povaze systému je nutné u mikrořadiče LoRa-E5 mini
 
 Prototyp je sestaven z modulů umístěných na nepájivém poli pomocí kolíkových lišt. Finální verze obsahuje jednu hlavní desku plošných spojů a několik (v tomto případě dvě, obecně například pět) vedlejších desek pro jednotlivá snášková hnízda. Na všech deskách jsou moduly nahrazeny čipy a nezbytnými externími SMD součástkami.
 
-Celý systém lze vypnout hlavním vypínačem — kolébkovým spínačem zařazeným sériově mezi akumulátorem a svorkovnicí. Vypínač slouží k bezpečné manipulaci se systémem (výměna akumulátoru, úpravy kabeláže, přeprava) bez nutnosti rozpojovat svorkovnici. Využit je pouze jeden ze dvou pólů: odpojovač fotovoltaického panelu je bez napájení mikrořadiče rozepnutý, takže po vypnutí akumulátoru zůstane odpojený i panel a druhý pól není potřeba. Datasheet udává pouze střídavé jmenovité hodnoty; proud v obvodu (špičky do 550 mA, nabíjecí proud nejvýše 1,2 A) je ale vůči 6 A velmi malý.
+Celý systém lze vypnout hlavním vypínačem — dvoupólovým kolébkovým spínačem, jehož jeden pól je zařazen sériově v kladném vodiči akumulátoru a druhý v kladném vodiči solárního panelu, vždy před svorkovnicí. Vypínač slouží k bezpečné manipulaci se systémem (výměna akumulátoru, úpravy kabeláže, přeprava) bez nutnosti rozpojovat svorkovnici. Druhý pól je potřeba proto, že při vypnutí během dne se sepnutým odpojovačem by panel přes odpojovač dál napájel systém, dokud by ho M při nejbližším měření (nejpozději do 10 minut) neodpojil, a na napájecí větev by se dostalo napětí panelu naprázdno, které v mrazu přesahuje 12 V (mezní napětí driveru DRV8838). Datasheet udává pouze střídavé jmenovité hodnoty; proud v obvodu (špičky do 550 mA, nabíjecí proud nejvýše 1,2 A) je ale vůči 6 A velmi malý.
 
 Za akumulátorem je do napájecí větve zařazena vratná polymerová pojistka (PTC) 1812 s přídržným proudem 2 A a vypínacím 3,5 A. Po odstranění poruchy a vychladnutí se sama obnoví, takže ji není potřeba měnit. Tato hodnota poskytuje dostatečnou rezervu vůči běžnému provoznímu odběru systému, který při pohybu dvířek dosahuje pouhých 250 mA, a pojistka snese i krátkodobé proudové špičky do 550 mA při rozběhu nebo zaseknutí motoru. Zároveň je však tato hodnota dostatečně nízká na to, aby pojistka při poruchovém stavu (zkrat na desce plošných spojů nebo zkrat vinutí motoru) spolehlivě omezila proud dříve, než by proud mohl cokoliv poškodit.
 
@@ -414,7 +414,7 @@ Výrobu energie zajišťuje fotovoltaický panel s parametry Voc = 11 V / Vmpp =
 
 Systém je napájen z bezúdržbového olověného AGM akumulátoru 6 V / 4 Ah, umístěného venku ve stínu asi 25 cm pod stříškou. Jeho nabíjecí účinnost je přibližně 85 %, samovybíjení činí 3 % měsíčně a v zimě akumulátor ztrácí přibližně 30 % kapacity. Tento typ nesmí být hluboce vybíjen, což je kvůli velmi nízké spotřebě systému splněno. Akumulátor typu LiFePO4 je sice v mnoha ohledech kvalitnější, nesmí se však nabíjet při teplotě pod 0 °C a vyžaduje složitější nabíjecí systém. Vzhledem k venkovnímu umístění (zvolenému kvůli snížení vlivu amoniaku ze slepičího trusu na akumulátor) a jednoduchému nabíjecímu systému je pro celoroční provoz vhodnější olověný akumulátor. Je důležité mít na paměti životnost kolem 5 let a roční ztrátu kapacity 15 %.
 
-Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSFET odpojovač fotovoltaického zdroje s ochranou akumulátoru. Od použití MPPT regulátoru se ustoupilo, protože u systému s velmi nízkým denním odběrem by zlepšení účinnosti nabíjení nepřineslo oproti jednoduchému odpojovači s téměř nulovou klidovou spotřebou žádný významný energetický přínos. Účinnost pracovního bodu dosahuje 78,0 %, neboť akumulátor stahuje napětí panelu na svou úroveň (při nabíjení 6,5 až 7,5 V, výpočet počítá s dolní mezí 6,5 V) a panel tak nepracuje v bodě maximálního výkonu, ale v oblasti konstantního proudu; účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a hlavní vypínač) dosahuje 93,7 %.
+Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSFET odpojovač fotovoltaického zdroje s ochranou akumulátoru. Od použití MPPT regulátoru se ustoupilo, protože u systému s velmi nízkým denním odběrem by zlepšení účinnosti nabíjení nepřineslo oproti jednoduchému odpojovači s téměř nulovou klidovou spotřebou žádný významný energetický přínos. Účinnost pracovního bodu dosahuje 78,0 %, neboť akumulátor stahuje napětí panelu na svou úroveň (při nabíjení 6,5 až 7,5 V, výpočet počítá s dolní mezí 6,5 V) a panel tak nepracuje v bodě maximálního výkonu, ale v oblasti konstantního proudu; účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a oba póly hlavního vypínače) dosahuje 93,1 %.
 
 Silová část systému pracuje s napětím 6 V, veškerá elektronika pak s napětím 3,3 V. Napětí 6 V odpovídá jmenovitému napětí motoru. Snížení napětí zajišťuje nízkopříkonový LDO regulátor MCP1702 s přesnou stabilizací, dostačujícím výstupním proudem 250 mA a velmi nízkým klidovým proudem. LDO regulátory s ještě nižším klidovým proudem zvoleny nebyly, protože jejich vstupní napětí je omezeno na 6 V — to nestačí ani na nejvyšší nabíjecí napětí akumulátoru 7,5 V, zatímco MCP1702 snese až 13,2 V, tedy i napětí panelu naprázdno (11 V). Na jeho vstupu i výstupu je připojen blokovací keramický kondenzátor 1 µF / 50 V — na vstupu jako filtrace, na výstupu pro stabilizaci napětí. Použití spínaného buck měniče není vhodné kvůli horší dostupnosti nízkopříkonových variant a velmi nízkému odběru systému po většinu dne. Jeho vyšší účinnost by se projevila jen po několik minut denně a kvůli vlastní spotřebě by měnič paradoxně dosahoval nižší celkové účinnosti než jednoduchý lineární LDO regulátor.
 
@@ -743,10 +743,10 @@ CPU je většinu času v režimu Stop2 s RTC.
 
 | Orientace | Léto (mAh/den) | Zima (mAh/den) |
 |:---|:---:|:---:|
-| Jih | 2494 | 1487 |
-| Východ | 2390 | 425 |
-| Západ | 2494 | 531 |
-| Jihozápad | 2598 | 1169 |
+| Jih | 2477 | 1477 |
+| Východ | 2374 | 422 |
+| Západ | 2477 | 528 |
+| Jihozápad | 2580 | 1161 |
 
 <br>
 
@@ -755,11 +755,11 @@ P_{vst} = U_{aku} \cdot I_{max} = 6,5\ \text{V} \cdot 1,2\ \text{A} = 7,8\ \text
 $$
 
 $$
-P_{ztr} = I_{max}^2 \cdot (3 \cdot R_{DSon} + R_{PTC} + R_{sw}) = 1,2^2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 35\ \text{m}\Omega) = 488\ \text{mW}
+P_{ztr} = I_{max}^2 \cdot (3 \cdot R_{DSon} + R_{PTC} + 2 \cdot R_{sw}) = 1,2^2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 2 \cdot 35\ \text{m}\Omega) = 539\ \text{mW}
 $$
 
 $$
-U_{ztr} = I_{max} \cdot (3 \cdot R_{DSon} + R_{PTC} + R_{sw}) = 1,2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 35\ \text{m}\Omega) = 407\ \text{mV}
+U_{ztr} = I_{max} \cdot (3 \cdot R_{DSon} + R_{PTC} + 2 \cdot R_{sw}) = 1,2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 2 \cdot 35\ \text{m}\Omega) = 449\ \text{mV}
 $$
 
 $$
@@ -767,21 +767,21 @@ $$
 $$
 
 $$
-\eta_{mos} = \frac{P_{vst} - P_{ztr}}{P_{vst}} = \frac{7,8\ \text{W} - 488\ \text{mW}}{7,8\ \text{W}} = 0,937
+\eta_{mos} = \frac{P_{vst} - P_{ztr}}{P_{vst}} = \frac{7,8\ \text{W} - 539\ \text{mW}}{7,8\ \text{W}} = 0,931
 $$
 
 **Příklad výpočtu pro léto, jih**
 
 $$
-E_{den} = \frac{E_{červen} + E_{červenec} + E_{srpen}}{\text{92 dní}} = \frac{0,7 + 0,8 + 0,9\ \text{kWh}}{92} = 26,1\ \text{Wh/den}
+E_{den} = \frac{E_{červen} + E_{červenec} + E_{srpen}}{\text{92 dní}} = \frac{0,7 + 0,8 + 0,9\ \text{kWh}}{92} = 26,09\ \text{Wh/den}
 $$
 
 $$
-E_{aku} = E_{den} \cdot \eta_{bias} \cdot \eta_{mos} \cdot \eta_{aku} = 26,1\ \text{Wh/den} \cdot 0,780 \cdot 0,937 \cdot 0,85 = \mathbf{16,21\ \text{Wh/den}}
+E_{aku} = E_{den} \cdot \eta_{bias} \cdot \eta_{mos} \cdot \eta_{aku} = 26,09\ \text{Wh/den} \cdot 0,780 \cdot 0,931 \cdot 0,85 = \mathbf{16,10\ \text{Wh/den}}
 $$
 
 $$
-Q_{aku} = \frac{E_{aku}}{U_{aku}} = \frac{16,21\ \text{Wh/den}}{6,5\ \text{V}} = \mathbf{2494\ \text{mAh/den}}
+Q_{aku} = \frac{E_{aku}}{U_{aku}} = \frac{16,10\ \text{Wh/den}}{6,5\ \text{V}} = \mathbf{2477\ \text{mAh/den}}
 $$
 
 kde:
@@ -789,14 +789,14 @@ kde:
 - $E_{měsíc}$ ... energie vyrobená za daný měsíc
 - $E_{aku}$ ... energie nabíjející akumulátor
 - $\eta_{bias}$ ... účinnost pracovního bodu
-- $\eta_{mos}$ ... účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a hlavní vypínač)
+- $\eta_{mos}$ ... účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a oba póly hlavního vypínače)
 - $\eta_{aku}$ ... účinnost nabíjení akumulátoru
 - $P_{vst}$ ... dosažitelný výkon panelu při plném osvitu v pracovním bodě daném akumulátorem
 - $P_{ztr}$ ... ztrátový výkon v cestě nabíjecího proudu
 - $U_{ztr}$ ... úbytek napětí v cestě nabíjecího proudu
 - $R_{DSon}$ ... maximální odpor sepnutého tranzistoru použitého v napájecí větvi
 - $R_{PTC}$ ... maximální odpor vratné pojistky PTC
-- $R_{sw}$ ... maximální odpor hlavního vypínače
+- $R_{sw}$ ... maximální odpor jednoho pólu hlavního vypínače
 - $P_{max}$ ... maximální výkon panelu při plném osvitu
 - $I_{max}$ ... maximální proud panelu při plném osvitu
 - $Q_{aku}$ ... náboj nabíjející akumulátor
@@ -808,10 +808,10 @@ Pro zjištění výkonu fotovoltaického panelu v lokalitě kurníku byl použit
 
 | Orientace | Léto (mAh/den) | Zima (mAh/den) |
 |:---|:---:|:---:|
-| Jih | +2469 | +1462 |
-| Východ | +2365 | +400 |
-| Západ | +2469 | +506 |
-| Jihozápad | +2573 | +1144 |
+| Jih | +2452 | +1452 |
+| Východ | +2349 | +397 |
+| Západ | +2452 | +503 |
+| Jihozápad | +2555 | +1136 |
 
 <br>
 
