@@ -20,6 +20,7 @@
 #define BATTERY_GUARD_S        60UL
 #define BATTERY_GUARD_BAND_V   0.5f
 #define BATTERY_RECONNECT_V    6.5f
+#define BATTERY_CRITICAL_V     6.15f
 #define BATTERY_CONV_MS        80U
 #define BATTERY_BLOCK_MS       1000UL
 #define BATTERY_DEFER_S        10UL
@@ -68,11 +69,6 @@ static float Battery_OverVoltageLimit(uint8_t month)
   if ((month == 0U) || ((month >= 6U) && (month <= 8U))) return 7.2f;
   if ((month == 12U) || (month <= 2U))                     return 7.5f;
   return 7.3f;
-}
-
-static float Battery_CriticalLimit(uint8_t month)
-{
-  return ((month >= 11U) || (month <= 3U)) ? 6.15f : 6.10f;
 }
 
 static HAL_StatusTypeDef Battery_AdcRead(uint32_t channel, uint32_t *raw)
@@ -146,9 +142,9 @@ static void Battery_UpdateOverVoltage(float v_bat, uint8_t month)
     panel_ov_block = 0U;
 }
 
-static void Battery_UpdateCritical(float v_bat, uint8_t month)
+static void Battery_UpdateCritical(float v_bat)
 {
-  uint8_t critical = (uint8_t)(v_bat <= Battery_CriticalLimit(month));
+  uint8_t critical = (uint8_t)(v_bat <= BATTERY_CRITICAL_V);
 
   if (critical == battery_critical)
     return;
@@ -274,7 +270,7 @@ static void Battery_Check(void)
     ov_was     = panel_ov_block;
 
     Battery_UpdateOverVoltage(v_bat, month);
-    Battery_UpdateCritical(v_bat, month);
+    Battery_UpdateCritical(v_bat);
 
     if (panel_ok)
       Battery_UpdateBackfeed(v_bat, v_panel);
