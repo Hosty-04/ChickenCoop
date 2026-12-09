@@ -402,7 +402,7 @@ Na deskách plošných spojů musí být všechny součástky v jednotlivých kr
 
 ### 4) Napájení
 
-Výrobu energie zajišťuje fotovoltaický panel s parametry Voc = 11 V / Vmpp = 9 V / Isc = 1,23 A / Impp = 1,11 A. Panel je svisle připevněný na stěnu mimo výběh pod malou stříškou a orientovaný na jih, případně na východ nebo západ (v tomto případě na jihozápad), aby co nejlépe využíval dostupnou sluneční energii. Vertikální montáž mimo výběh zároveň omezuje usazování sněhu a nečistot. Tento panel byl zvolen proto, že při použití jednoduchého MOSFET odpojovače poskytuje vhodný poměr mezi napěťovou rezervou pro nabíjení 6V akumulátoru a dostupným nabíjecím proudem; panel je schopen reálně dodat maximálně kolem 1,2 A, tudíž je přesně na hranici nejvyššího povoleného nabíjecího proudu akumulátoru (1,2 A). Panel je vůči spotřebě systému záměrně předimenzovaný: i v zimě a při nejméně výhodné orientaci (na východ) dodá do akumulátoru asi 17krát víc náboje, než systém spotřebuje. Rezerva pokrývá to, s čím výpočet z dlouhodobých průměrů PVGIS nepočítá, tedy delší období mlhy a zatažené oblohy, námrazu, znečištění nebo zastínění panelu. Po delším období bez slunce navíc panel akumulátor znovu nabije během několika dní, takže akumulátor nezůstává dlouho nedobitý a neztrácí kapacitu sulfatací. Výkonnější panel by překročil nejvyšší povolený nabíjecí proud akumulátoru. Vlivem teplotních ztrát a nepatrného úbytku napětí na krátké kabeláži je účinnost panelu přibližně 95 %.
+Výrobu energie zajišťuje fotovoltaický panel s parametry Voc = 11 V / Vmpp = 9 V / Isc = 1,23 A / Impp = 1,11 A. Panel je svisle připevněný na stěnu mimo výběh pod malou stříškou a orientovaný na jih, případně na východ nebo západ (v tomto případě na jihozápad), aby co nejlépe využíval dostupnou sluneční energii. Vertikální montáž mimo výběh zároveň omezuje usazování sněhu a nečistot. Tento panel byl zvolen proto, že při použití jednoduchého MOSFET odpojovače poskytuje vhodný poměr mezi napěťovou rezervou pro nabíjení 6V akumulátoru a dostupným nabíjecím proudem; panel je schopen reálně dodat maximálně kolem 1,2 A, tudíž je přesně na hranici nejvyššího povoleného nabíjecího proudu akumulátoru (1,2 A). Panel je vůči spotřebě systému záměrně předimenzovaný: i v zimě a při nejméně výhodné orientaci (na východ) dodá do akumulátoru asi 16krát víc náboje, než systém spotřebuje. Rezerva pokrývá to, s čím výpočet z dlouhodobých průměrů PVGIS nepočítá, tedy delší období mlhy a zatažené oblohy, námrazu, znečištění nebo zastínění panelu. Po delším období bez slunce navíc panel akumulátor znovu nabije během několika dní, takže akumulátor nezůstává dlouho nedobitý a neztrácí kapacitu sulfatací. Výkonnější panel by překročil nejvyšší povolený nabíjecí proud akumulátoru. Vlivem teplotních ztrát a nepatrného úbytku napětí na krátké kabeláži je účinnost panelu přibližně 95 %.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Plots/panel_characteristic_white.png">
@@ -412,7 +412,7 @@ Výrobu energie zajišťuje fotovoltaický panel s parametry Voc = 11 V / Vmpp =
 
 <br><br>
 
-Systém je napájen z bezúdržbového olověného AGM akumulátoru 6 V / 4 Ah, umístěného venku ve stínu asi 25 cm pod stříškou. Jeho nabíjecí účinnost je přibližně 85 %, samovybíjení činí 3 % měsíčně a v zimě akumulátor ztrácí přibližně 30 % kapacity. Tento typ nesmí být hluboce vybíjen, což je kvůli velmi nízké spotřebě systému splněno. Kapacita 4 Ah je vůči denní spotřebě (nejvýše asi 20 mAh) záměrně velká: s hloubkou vybití rychle klesá počet cyklů, nedobitý akumulátor ztrácí kapacitu sulfatací a vybitý v mrazu snáz zamrzne. Velká kapacita udrží akumulátor celý rok blízko plného nabití, pokryje zimní pokles kapacity i stárnutí a vystačí bez slunce na několik týdnů. Proud panelu 1,2 A je navíc největší nabíjecí proud, který výrobce pro tuto kapacitu dovoluje; menší akumulátor by vyžadoval slabší panel nebo omezení proudu. Akumulátor typu LiFePO4 je sice v mnoha ohledech kvalitnější, nesmí se však nabíjet při teplotě pod 0 °C a vyžaduje složitější nabíjecí systém. Vzhledem k venkovnímu umístění (zvolenému kvůli snížení vlivu amoniaku ze slepičího trusu na akumulátor) a jednoduchému nabíjecímu systému je pro celoroční provoz vhodnější olověný akumulátor. Je důležité mít na paměti životnost 3–5 let a roční ztrátu kapacity 4-7 %.
+Systém je napájen z bezúdržbového olověného AGM akumulátoru 6 V / 4 Ah, umístěného venku ve stínu asi 25 cm pod stříškou. Jeho nabíjecí účinnost je přibližně 80 %, samovybíjení činí 3 % měsíčně a v zimě akumulátor ztrácí přibližně 30 % kapacity. Tento typ nesmí být hluboce vybíjen, což je kvůli velmi nízké spotřebě systému splněno. Kapacita 4 Ah je vůči denní spotřebě (nejvýše asi 20 mAh) záměrně velká: s hloubkou vybití rychle klesá počet cyklů, nedobitý akumulátor ztrácí kapacitu sulfatací a vybitý v mrazu snáz zamrzne. Velká kapacita udrží akumulátor celý rok blízko plného nabití, pokryje zimní pokles kapacity i stárnutí a vystačí bez slunce na několik týdnů. Proud panelu 1,2 A je navíc největší nabíjecí proud, který výrobce pro tuto kapacitu dovoluje; menší akumulátor by vyžadoval slabší panel nebo omezení proudu. Akumulátor typu LiFePO4 je sice v mnoha ohledech kvalitnější, nesmí se však nabíjet při teplotě pod 0 °C a vyžaduje složitější nabíjecí systém. Vzhledem k venkovnímu umístění (zvolenému kvůli snížení vlivu amoniaku ze slepičího trusu na akumulátor) a jednoduchému nabíjecímu systému je pro celoroční provoz vhodnější olověný akumulátor. Je důležité mít na paměti životnost 3–5 let a roční ztrátu kapacity 4-7 %.
 
 Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSFET odpojovač fotovoltaického zdroje s ochranou akumulátoru. Od použití MPPT regulátoru se ustoupilo, protože u systému s velmi nízkým denním odběrem by zlepšení účinnosti nabíjení nepřineslo oproti jednoduchému odpojovači s téměř nulovou klidovou spotřebou žádný významný energetický přínos. MPPT regulátory se navíc vyplácejí až u panelů s výkonem několika set wattů; u malého 10W panelu by jejich vyšší cena a složitost (spínaný měnič s vlastní spotřebou) převážily zisk nejvýše 22 % výkonu, který systém ani nepotřebuje. Nepoužívá se ani tříkrokové PWM nabíjení (bulk, absorption, float), protože akumulátor je díky malé spotřebě téměř stále nabitý, takže by přineslo jen málo. Odpojovač pracuje jako nespojitý regulátor a udržuje akumulátor v mezích cyklického nabíjení. Omezení proudu není potřeba, protože panel víc než dovolených 1,2 A nedodá. Účinnost pracovního bodu dosahuje 78,0 %, neboť akumulátor stahuje napětí panelu na svou úroveň (při nabíjení 6,5 až 7,5 V) a panel tak nepracuje v bodě maximálního výkonu, ale v oblasti konstantního proudu; účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a oba póly hlavního vypínače) dosahuje 93,1 %.
 
@@ -743,10 +743,10 @@ CPU je většinu času v režimu Stop2 s RTC.
 
 | Orientace | Léto (mAh/den) | Zima (mAh/den) |
 |:---|:---:|:---:|
-| Jih | 2477 | 1477 |
-| Východ | 2374 | 422 |
-| Západ | 2477 | 528 |
-| Jihozápad | 2580 | 1161 |
+| Jih | 2332 | 1390 |
+| Východ | 2234 | 397 |
+| Západ | 2332 | 497 |
+| Jihozápad | 2429 | 1092 |
 
 <br>
 
@@ -777,11 +777,11 @@ E_{den} = \frac{E_{červen} + E_{červenec} + E_{srpen}}{\text{92 dní}} = \frac
 $$
 
 $$
-E_{aku} = E_{den} \cdot \eta_{bias} \cdot \eta_{mos} \cdot \eta_{aku} = 26,09\ \text{Wh/den} \cdot 0,780 \cdot 0,931 \cdot 0,85 = \mathbf{16,10\ \text{Wh/den}}
+E_{aku} = E_{den} \cdot \eta_{bias} \cdot \eta_{mos} \cdot \eta_{aku} = 26,09\ \text{Wh/den} \cdot 0,780 \cdot 0,931 \cdot 0,80 = \mathbf{15,16\ \text{Wh/den}}
 $$
 
 $$
-Q_{aku} = \frac{E_{aku}}{U_{aku}} = \frac{16,10\ \text{Wh/den}}{6,5\ \text{V}} = \mathbf{2477\ \text{mAh/den}}
+Q_{aku} = \frac{E_{aku}}{U_{aku}} = \frac{15,16\ \text{Wh/den}}{6,5\ \text{V}} = \mathbf{2332\ \text{mAh/den}}
 $$
 
 kde:
@@ -808,10 +808,10 @@ Pro zjištění výkonu fotovoltaického panelu v lokalitě kurníku byl použit
 
 | Orientace | Léto (mAh/den) | Zima (mAh/den) |
 |:---|:---:|:---:|
-| Jih | +2452 | +1452 |
-| Východ | +2349 | +397 |
-| Západ | +2452 | +503 |
-| Jihozápad | +2555 | +1136 |
+| Jih | +2307 | +1365 |
+| Východ | +2209 | +372 |
+| Západ | +2307 | +472 |
+| Jihozápad | +2404 | +1067 |
 
 <br>
 
