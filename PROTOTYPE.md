@@ -66,11 +66,11 @@ V krabičkách K a Kx jsou desky plošných spojů (o standardní tloušťce 1,6
 
 Krabička K je na stěně umístěna na výšku (anténou směrem vzhůru). Na její horní straně vzadu uprostřed a na pravém boku u stěny nahoře (na výšku) se nacházejí výřezy ve tvaru písmene U (šířka 13 mm, hloubka 8 mm, zaoblení rohů 1 mm); kromě toho disponuje i dodatečně vyvrtaným otvorem o průměru 4 mm pro průchod lanka. Krabička Kx je oproti tomu orientována naležato. Stejný výřez tvaru U má umístěný na její spodní straně vzadu uprostřed a dále po jednom vzadu uprostřed levého i pravého boku, kde jsou orientovány na výšku. Krabička pro akumulátor je pak ve spodní části u zadní stěny uprostřed opatřena totožným výřezem pro průchod napájecích kabelů a dvěma větracími otvory o průměru 4 mm v horní a spodní části, které zajišťují cirkulaci vzduchu uvnitř.
 
-V boční stěně krabičky K je obdélníkový otvor 13 × 19,2 mm pro zacvakávací hlavní vypínač; umístění na boku u stěny omezuje zatékání vody kolem kolébky. Hroty západek vypínače jsou 4,16 mm pod spodní hranou jeho rámečku, proto je stěna v okolí otvoru zesílena na 4 mm: západky za ní celé vyskočí a vypínač drží bez vůle, zatímco při tloušťce 1,6 mm by se v otvoru viklal.
+Hlavní vypínač je zvenku na horní stěně krabičky K, vpravo od místa, kde do krabičky vstupuje lišta; zacvakává se do obdélníkového otvoru 13 × 19,2 mm. Hroty západek vypínače jsou 4,16 mm pod spodní hranou jeho rámečku, proto je stěna v okolí otvoru zesílena na 4 mm: západky za ní celé vyskočí a vypínač drží bez vůle, zatímco při tloušťce 1,6 mm by se v otvoru viklal.
 
 ### b) Kabeláž
 
-Pro připojení solárního panelu a akumulátoru je použita měděná ohebná licna o průřezu 1,5 mm², připojená přes 4pinovou pružinovou WAGO svorkovnici s roztečí 5,08 mm k desce plošných spojů. Tento průřez poskytuje dostatečnou proudovou rezervu při minimálním úbytku napětí. Kabely akumulátoru jsou připojeny přes izolované zásuvky Faston F1. Mezi akumulátorem a svorkovnicí je sériově zařazen hlavní vypínač, připojený taktéž izolovanými zásuvkami Faston F1. Stejným způsobem, avšak za využití licny o průřezu 0,5 mm², jsou k desce plošných spojů připojeny mikrospínače. Motor je u finální verze přes držák připevněn přímo k desce plošných spojů; u prototypu je připojen licnou o průřezu 0,5 mm² přes 2pinovou svorkovnici.
+Pro připojení solárního panelu a akumulátoru je použita měděná ohebná licna o průřezu 1,5 mm², připojená přes 4pinovou pružinovou WAGO svorkovnici s roztečí 5,08 mm k desce plošných spojů. Tento průřez poskytuje dostatečnou proudovou rezervu při minimálním úbytku napětí. Kabely akumulátoru jsou připojeny přes izolované zásuvky Faston F1. Mezi akumulátorem a svorkovnicí i mezi solárním panelem a svorkovnicí je sériově zařazen vždy jeden pól hlavního vypínače, připojený taktéž izolovanými zásuvkami Faston F1. Stejným způsobem, avšak za využití licny o průřezu 0,5 mm², jsou k desce plošných spojů připojeny mikrospínače. Motor je u finální verze přes držák připevněn přímo k desce plošných spojů; u prototypu je připojen licnou o průřezu 0,5 mm² přes 2pinovou svorkovnici.
 
 Pro datovou komunikaci byl zvolen kabel UTP CAT5e typu licna, jehož kroucené páry omezují rušení. K deskám plošných spojů je připojený přes konektory RJ45. Prodloužení vodičů tenzometru o průřezu 0,08 mm² zajišťují 4 vodiče plochého kabelu o stejné barvě a průřezu. Spojeny jsou pájkou a přes každý spoj je převlečena smršťovací bužírka s lepidlem o poměru 3:1 a rozměru 3 mm / 1 mm. K desce plošných spojů jsou připojeny přes 4pinovou pružinovou WAGO svorkovnici.
 
@@ -211,7 +211,7 @@ I při maximálním napětí na solárním panelu nepřesahuje napětí na ADC p
 
 <br>
 
-Na základě údajů z napěťového senzoru a napěťového děliče vyhodnocuje M přes sběrnici I²C, respektive přes ADC pin, stav akumulátoru a solárního panelu. Dostane-li se napětí akumulátoru nad limitní hodnotu (v létě 7,2 V, na jaře a na podzim 7,3 V, v zimě 7,5 V), M panel odpojí. Limitní hodnota není konstantní, protože při nízkých teplotách roste vnitřní odpor akumulátoru, který je potřeba před nabíjením překonat. Když panel nabíjí téměř nabitý akumulátor (méně než 0,5 V pod limitem), kontroluje M napětí každou minutu místo každých 10 minut, aby limit nepřekročil. Při vybití akumulátoru, kdy jeho napětí klesne pod kritickou hodnotu (v létě 6 V, v zimě 6,15 V), přejde M do kritického režimu, ve kterém už jen kontroluje napětí panelu a akumulátoru a komunikuje s uživatelem. V zimě je kritická hodnota vyšší, protože čím více je akumulátor vybitý, tím snadněji elektrolyt zamrzne. Panel M znovu připojí, až napětí akumulátoru měřené při odpojeném panelu klesne pod 6,5 V, nebo stoupne nad kritickou hodnotu. Hodnota 6,5 V odpovídá napětí plně nabitého akumulátoru na začátku vybíjení. Během nedostatečného slunečního svitu nebo v noci, kdy je napětí panelu nižší než napětí akumulátoru snížené o 50 mV, musí M panel odpojit, aby nevznikl zpětný proud do panelu.
+Na základě údajů z napěťového senzoru a napěťového děliče vyhodnocuje M přes sběrnici I²C, respektive přes ADC pin, stav akumulátoru a solárního panelu. Dostane-li se napětí akumulátoru nad limitní hodnotu (v létě 7,2 V, na jaře a na podzim 7,3 V, v zimě 7,5 V), M panel odpojí. Limitní hodnota není konstantní, protože při nízkých teplotách roste vnitřní odpor akumulátoru, který je potřeba před nabíjením překonat. Když panel nabíjí téměř nabitý akumulátor (méně než 0,5 V pod limitem), kontroluje M napětí každou minutu místo každých 10 minut, aby limit nepřekročil. Při vybití akumulátoru, kdy jeho napětí klesne pod kritickou hodnotu 6,15 V, přejde M do kritického režimu, ve kterém už jen kontroluje napětí panelu a akumulátoru a komunikuje s uživatelem. Kritická hodnota odpovídá podle napětí naprázdno AGM akumulátoru nabití 50 % a platí celý rok: hlubší vybíjení zkracuje životnost akumulátoru a při vybití na 50 % elektrolyt zamrzá až kolem −40 °C, takže vyšší zimní hodnota není potřeba. Panel M znovu připojí, až napětí akumulátoru měřené při odpojeném panelu klesne pod 6,5 V. Kritický režim skončí, když napětí akumulátoru stoupne nad kritickou hodnotu. Hodnota 6,5 V odpovídá napětí plně nabitého akumulátoru na začátku vybíjení. Během nedostatečného slunečního svitu nebo v noci, kdy je napětí panelu nižší než napětí akumulátoru snížené o 50 mV, musí M panel odpojit, aby nevznikl zpětný proud do panelu.
 
 <br>
 
@@ -281,7 +281,7 @@ Kvůli nízkopříkonové povaze systému je nutné u mikrořadiče LoRa-E5 mini
 
 Prototyp je sestaven z modulů umístěných na nepájivém poli pomocí kolíkových lišt. Finální verze obsahuje jednu hlavní desku plošných spojů a několik (v tomto případě dvě, obecně například pět) vedlejších desek pro jednotlivá snášková hnízda. Na všech deskách jsou moduly nahrazeny čipy a nezbytnými externími SMD součástkami.
 
-Celý systém lze vypnout hlavním vypínačem — kolébkovým spínačem zařazeným sériově mezi akumulátorem a svorkovnicí. Vypínač slouží k bezpečné manipulaci se systémem (výměna akumulátoru, úpravy kabeláže, přeprava) bez nutnosti rozpojovat svorkovnici. Využit je pouze jeden ze dvou pólů: odpojovač fotovoltaického panelu je bez napájení mikrořadiče rozepnutý, takže po vypnutí akumulátoru zůstane odpojený i panel a druhý pól není potřeba. Datasheet udává pouze střídavé jmenovité hodnoty; proud v obvodu (špičky do 550 mA, nabíjecí proud nejvýše 1,2 A) je ale vůči 6 A velmi malý.
+Celý systém lze vypnout hlavním vypínačem — dvoupólovým kolébkovým spínačem, jehož jeden pól je zařazen sériově v kladném vodiči akumulátoru a druhý v kladném vodiči solárního panelu, vždy před svorkovnicí. Vypínač slouží k bezpečné manipulaci se systémem (výměna akumulátoru, úpravy kabeláže, přeprava) bez nutnosti rozpojovat svorkovnici. Druhý pól je potřeba proto, že při vypnutí během dne se sepnutým odpojovačem by panel přes odpojovač dál napájel systém, dokud by ho M při nejbližším měření (nejpozději do 10 minut) neodpojil, a na napájecí větev by se dostalo napětí panelu naprázdno, které v mrazu přesahuje 12 V (mezní napětí driveru DRV8838). Datasheet udává pouze střídavé jmenovité hodnoty; proud v obvodu (špičky do 550 mA, nabíjecí proud nejvýše 1,2 A) je ale vůči 6 A velmi malý.
 
 Za akumulátorem je do napájecí větve zařazena vratná polymerová pojistka (PTC) 1812 s přídržným proudem 2 A a vypínacím 3,5 A. Po odstranění poruchy a vychladnutí se sama obnoví, takže ji není potřeba měnit. Tato hodnota poskytuje dostatečnou rezervu vůči běžnému provoznímu odběru systému, který při pohybu dvířek dosahuje pouhých 250 mA, a pojistka snese i krátkodobé proudové špičky do 550 mA při rozběhu nebo zaseknutí motoru. Zároveň je však tato hodnota dostatečně nízká na to, aby pojistka při poruchovém stavu (zkrat na desce plošných spojů nebo zkrat vinutí motoru) spolehlivě omezila proud dříve, než by proud mohl cokoliv poškodit.
 
@@ -289,7 +289,7 @@ Proti přepólování akumulátoru chrání P-MOS tranzistor AO3407A zařazený 
 
 Samostatná přepěťová ochrana není do systému zařazena. Napětí akumulátoru je již průběžně softwarově hlídáno hlavním mikrořadičem, který při překročení bezpečné meze odpojuje solární panel pomocí MOSFET odpojovače, a napětí panelu je navíc přirozeně omezeno jeho konstrukčními parametry (naprázdno nepřekračuje bezpečnou hodnotu pro napájecí obvody); dedikovaná přepěťová ochrana by tak měla jen marginální přínos za cenu vyšší klidové spotřeby a složitosti obvodu.
 
-MOSFET odpojovač je tvořen dvěma P-MOS tranzistory AO3407A zapojenými back-to-back (source proti sobě). Toto zapojení umožňuje úplné odpojení kladného napájecího napětí při zachování společné země celého systému. Parazitní diody obou P-MOS tranzistorů vedou směrem ke společnému source, jsou tedy orientovány proti sobě a rozepnutý odpojovač nepropustí proud ani jedním směrem — zamezuje jak zpětnému toku proudu z akumulátoru do panelu, tak dalšímu nabíjení akumulátoru po jeho odpojení. Tyto tranzistory řídí M přes budicí logic-level N-MOS tranzistor BSS138 (sepnutí odpojovače probíhá nastavením logické jedničky na gate N-MOS), protože napětí 3,3 V z GPIO pinu by při napětí panelu a akumulátoru 6-11 V nestačilo k jejich rozepnutí. Za M je sériově zapojen 220 Ω rezistor pro ochranu GPIO pinu před krátkodobou proudovou špičkou při nabíjení/vybíjení kapacity gate. Mezi gate a společnou zem N-MOS tranzistoru je paralelně zapojen 470 kΩ pull-down rezistor zabraňující vzniku nedefinovaného logického stavu nebo falešnému sepnutí. Drain N-MOS tranzistoru je připojen na gate obou P-MOS tranzistorů, které jsou přes 100 kΩ pull-up rezistor spojeny se společným source. Source N-MOS tranzistoru je připojen ke společné zemi. Při rozepnutém N-MOS tranzistoru je proto napětí U<sub>GS</sub> obou P-MOS tranzistorů nulové bez ohledu na to, zda je vyšší napětí panelu, nebo akumulátoru, a oba tranzistory zůstávají zavřené. Společný source se přitom přes parazitní diodu tranzistoru na straně s vyšším napětím nabije na toto napětí snížené o úbytek diody (v noci tedy přibližně na 6 V); proud však dál neteče, protože druhá dioda je v závěrném směru. Při sepnutém N-MOS tranzistoru je gate obou P-MOS tranzistorů stažen k zemi a napětí U<sub>GS</sub> přibližně odpovídá záporné hodnotě napětí akumulátoru, je tedy vždy nižší než −4,5 V. Z toho vyplývá, že R<sub>DSon</sub> každého z nich je maximálně 78 mΩ. Na N-MOS tranzistoru je napětí U<sub>GS</sub> při sepnutí vždy vyšší než 2,5 V — R<sub>DSon</sub> je maximálně 5 Ω. Jelikož jsou tranzistory typu SMD, je pro prototyp potřeba SMD adaptér SOT23 a kolíkové lišty. Co nejblíže za MOSFET odpojovačem jsou v krabičce K paralelně mezi výstupní napájecí větev a společnou zem zapojeny dva kondenzátory: elektrolytický 47 µF / 25 V jako zásobárna energie a blokovací keramický 100 nF / 50 V.
+MOSFET odpojovač je tvořen dvěma P-MOS tranzistory AO3407A zapojenými back-to-back (source proti sobě). Toto zapojení umožňuje úplné odpojení kladného napájecího napětí při zachování společné země celého systému. Parazitní diody obou P-MOS tranzistorů vedou směrem ke společnému source, jsou tedy orientovány proti sobě a rozepnutý odpojovač nepropustí proud ani jedním směrem — zamezuje jak zpětnému toku proudu z akumulátoru do panelu, tak dalšímu nabíjení akumulátoru po jeho odpojení. Tyto tranzistory řídí M přes budicí logic-level N-MOS tranzistor BSS138 (sepnutí odpojovače probíhá nastavením logické jedničky na gate N-MOS), protože napětí 3,3 V z GPIO pinu by při napětí panelu a akumulátoru 6-11 V nestačilo k jejich rozepnutí. Za M je sériově zapojen 220 Ω rezistor pro ochranu GPIO pinu před krátkodobou proudovou špičkou při nabíjení/vybíjení kapacity gate. Mezi gate a společnou zem N-MOS tranzistoru je paralelně zapojen 470 kΩ pull-down rezistor zabraňující vzniku nedefinovaného logického stavu nebo falešnému sepnutí. Drain N-MOS tranzistoru je připojen na gate obou P-MOS tranzistorů, které jsou přes 100 kΩ pull-up rezistor spojeny se společným source. Source N-MOS tranzistoru je připojen ke společné zemi. Při rozepnutém N-MOS tranzistoru je proto napětí U<sub>GS</sub> obou P-MOS tranzistorů nulové bez ohledu na to, zda je vyšší napětí panelu, nebo akumulátoru, a oba tranzistory zůstávají zavřené. Společný source se přitom přes parazitní diodu tranzistoru na straně s vyšším napětím nabije na toto napětí snížené o úbytek diody (v noci tedy přibližně na 6 V); proud však dál neteče, protože druhá dioda je v závěrném směru. Při sepnutém N-MOS tranzistoru je gate obou P-MOS tranzistorů stažen k zemi a napětí U<sub>GS</sub> přibližně odpovídá záporné hodnotě napětí akumulátoru, je tedy vždy nižší než −4,5 V. Z toho vyplývá, že R<sub>DSon</sub> každého z nich je maximálně 78 mΩ. Na N-MOS tranzistoru je napětí U<sub>GS</sub> při sepnutí vždy vyšší než 2,5 V — R<sub>DSon</sub> je maximálně 6 Ω. Jelikož jsou tranzistory typu SMD, je pro prototyp potřeba SMD adaptér SOT23 a kolíkové lišty. Co nejblíže za MOSFET odpojovačem jsou v krabičce K paralelně mezi výstupní napájecí větev a společnou zem zapojeny dva kondenzátory: elektrolytický 47 µF / 25 V jako zásobárna energie a blokovací keramický 100 nF / 50 V.
 
 <br>
 
@@ -304,11 +304,11 @@ MOSFET odpojovač je tvořen dvěma P-MOS tranzistory AO3407A zapojenými back-t
 **Ověření funkce MOSFET odpojovače**
 
 $$
-U_{G,P} = U_{S,max} \cdot \frac{R_{DSon}}{R_{pullup} + R_{DSon}} = 11\ \text{V} \cdot \frac{5\ \Omega}{100\ \text{k}\Omega + 5\ \Omega} = \mathbf{550\ \text{µV} \approx 0\ \text{V}}
+U_{G,P} = U_{S,max} \cdot \frac{R_{DSon}}{R_{pullup} + R_{DSon}} = 11\ \text{V} \cdot \frac{6\ \Omega}{100\ \text{k}\Omega + 6\ \Omega} = \mathbf{660\ \text{µV} \approx 0\ \text{V}}
 $$
 
 $$
-U_{GS,P} = U_{G,P} - U_S \approx -U_{aku} \le -U_{aku,min} = \mathbf{-5,8\ \text{V} < -4,5\ \text{V}}
+U_{GS,P} = U_{G,P} - U_S \approx -U_{aku} \le -U_{aku,min} = \mathbf{-4,8\ \text{V} < -4,5\ \text{V}}
 $$
 
 $$
@@ -327,14 +327,14 @@ kde:
 - $U_{GS,P}$ ... napětí mezi gate a source P-MOS tranzistorů při sepnutém odpojovači
 - $U_S$ ... napětí společného source
 - $U_{aku}$ ... napětí akumulátoru
-- $U_{aku,min}$ ... minimální napětí akumulátoru (vybitý akumulátor)
+- $U_{aku,min}$ ... minimální napětí akumulátoru
 - $U_{G,N}$ ... napětí na gate N-MOS tranzistoru
 - $I_{leak}$ ... svodový proud tekoucí přes gate
 - $U_r$ ... napětí řadiče
 - $R_{pulldown}$ ... pull-down rezistor pro N-MOS tranzistor
 - $R_G$ ... ochranný rezistor
 
-I při větším R<sub>DSon</sub> dokáže spínač s N-MOS tranzistorem spolehlivě stáhnout gate P-MOS tranzistorů k zemi a tím je otevřít; napětí U<sub>GS</sub> při sepnutí (−5,8 V a méně) přitom s velkou rezervou překračuje jejich prahové napětí −1,4 až −2,4 V. Slabší pull-down rezistor dokáže i navzdory svodovému proudu gate udržet spínač s N-MOS tranzistorem rozepnutý; U<sub>th</sub> je u N-MOS tranzistoru 0,8–1,5 V. Pokles napětí na gate N-MOS tranzistoru způsobený ochranným rezistorem je při jeho spínání zanedbatelný.
+I při větším R<sub>DSon</sub> dokáže spínač s N-MOS tranzistorem spolehlivě stáhnout gate P-MOS tranzistorů k zemi a tím je otevřít; napětí U<sub>GS</sub> při sepnutí (−4,8 V a méně) přitom s velkou rezervou překračuje jejich prahové napětí −1,4 až −2,4 V. Slabší pull-down rezistor dokáže i navzdory svodovému proudu gate udržet spínač s N-MOS tranzistorem rozepnutý; U<sub>th</sub> je u N-MOS tranzistoru 0,8–1,5 V. Pokles napětí na gate N-MOS tranzistoru způsobený ochranným rezistorem je při jeho spínání zanedbatelný.
 
 <br>
 
@@ -402,7 +402,7 @@ Na deskách plošných spojů musí být všechny součástky v jednotlivých kr
 
 ### 4) Napájení
 
-Výrobu energie zajišťuje fotovoltaický panel s parametry Voc = 11 V / Vmpp = 9 V / Isc = 1,23 A / Impp = 1,11 A. Panel je svisle připevněný na stěnu mimo výběh pod malou stříškou a orientovaný na jih, případně na východ nebo západ (v tomto případě na jihozápad), aby co nejlépe využíval dostupnou sluneční energii. Vertikální montáž mimo výběh zároveň omezuje usazování sněhu a nečistot. Tento panel byl zvolen proto, že při použití jednoduchého MOSFET odpojovače poskytuje vhodný poměr mezi napěťovou rezervou pro nabíjení 6V akumulátoru a dostupným nabíjecím proudem; panel je schopen reálně dodat maximálně kolem 1,2 A, tudíž je přesně na hranici nejvyššího povoleného nabíjecího proudu akumulátoru (1,2 A). Jeho vyšší výkon navíc zvyšuje energetickou rezervu systému v zimě, kdy je intenzita slunečního záření nízká. Vlivem teplotních ztrát a nepatrného úbytku napětí na krátké kabeláži je účinnost panelu přibližně 95 %.
+Výrobu energie zajišťuje fotovoltaický panel s parametry Voc = 11 V / Vmpp = 9 V / Isc = 1,23 A / Impp = 1,11 A. Panel je svisle připevněný na stěnu mimo výběh pod malou stříškou a orientovaný na jih, případně na východ nebo západ (v tomto případě na jihozápad), aby co nejlépe využíval dostupnou sluneční energii. Vertikální montáž mimo výběh zároveň omezuje usazování sněhu a nečistot. Tento panel byl zvolen proto, že při použití jednoduchého MOSFET odpojovače poskytuje vhodný poměr mezi napěťovou rezervou pro nabíjení 6V akumulátoru a dostupným nabíjecím proudem; panel je schopen reálně dodat maximálně kolem 1,2 A, tudíž je přesně na hranici nejvyššího povoleného nabíjecího proudu akumulátoru (1,2 A). Panel je vůči spotřebě systému záměrně předimenzovaný: i v zimě a při nejméně výhodné orientaci (na východ) dodá do akumulátoru asi 17krát víc náboje, než systém spotřebuje. Rezerva pokrývá to, s čím výpočet z dlouhodobých průměrů PVGIS nepočítá, tedy delší období mlhy a zatažené oblohy, námrazu, znečištění nebo zastínění panelu. Po delším období bez slunce navíc panel akumulátor znovu nabije během několika dní, takže akumulátor nezůstává dlouho nedobitý a neztrácí kapacitu sulfatací. Výkonnější panel by překročil nejvyšší povolený nabíjecí proud akumulátoru. Vlivem teplotních ztrát a nepatrného úbytku napětí na krátké kabeláži je účinnost panelu přibližně 95 %.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Plots/panel_characteristic_white.png">
@@ -412,9 +412,9 @@ Výrobu energie zajišťuje fotovoltaický panel s parametry Voc = 11 V / Vmpp =
 
 <br><br>
 
-Systém je napájen z bezúdržbového olověného AGM akumulátoru 6 V / 4 Ah, umístěného venku ve stínu asi 25 cm pod stříškou. Jeho nabíjecí účinnost je přibližně 88 %, samovybíjení činí 3 % měsíčně a v zimě akumulátor ztrácí přibližně 30 % kapacity. Tento typ nesmí být hluboce vybíjen, což je kvůli velmi nízké spotřebě systému splněno. Akumulátor typu LiFePO4 je sice v mnoha ohledech kvalitnější, nesmí se však nabíjet při teplotě pod 0 °C a vyžaduje složitější nabíjecí systém. Vzhledem k venkovnímu umístění (zvolenému kvůli snížení vlivu amoniaku ze slepičího trusu na akumulátor) a jednoduchému nabíjecímu systému je pro celoroční provoz vhodnější olověný akumulátor. Je důležité mít na paměti životnost kolem 5 let a roční ztrátu kapacity 15 %.
+Systém je napájen z bezúdržbového olověného AGM akumulátoru 6 V / 4 Ah, umístěného venku ve stínu asi 25 cm pod stříškou. Jeho nabíjecí účinnost je přibližně 85 %, samovybíjení činí 3 % měsíčně a v zimě akumulátor ztrácí přibližně 30 % kapacity. Tento typ nesmí být hluboce vybíjen, což je kvůli velmi nízké spotřebě systému splněno. Kapacita 4 Ah je vůči denní spotřebě (nejvýše asi 20 mAh) záměrně velká: s hloubkou vybití rychle klesá počet cyklů, nedobitý akumulátor ztrácí kapacitu sulfatací a vybitý v mrazu snáz zamrzne. Velká kapacita udrží akumulátor celý rok blízko plného nabití, pokryje zimní pokles kapacity i stárnutí a vystačí bez slunce na několik týdnů. Proud panelu 1,2 A je navíc největší nabíjecí proud, který výrobce pro tuto kapacitu dovoluje; menší akumulátor by vyžadoval slabší panel nebo omezení proudu. Akumulátor typu LiFePO4 je sice v mnoha ohledech kvalitnější, nesmí se však nabíjet při teplotě pod 0 °C a vyžaduje složitější nabíjecí systém. Vzhledem k venkovnímu umístění (zvolenému kvůli snížení vlivu amoniaku ze slepičího trusu na akumulátor) a jednoduchému nabíjecímu systému je pro celoroční provoz vhodnější olověný akumulátor. Je důležité mít na paměti životnost 3–5 let a roční ztrátu kapacity 4-7 %.
 
-Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSFET odpojovač fotovoltaického zdroje s ochranou akumulátoru. Od použití MPPT regulátoru se ustoupilo, protože u systému s velmi nízkým denním odběrem by zlepšení účinnosti nabíjení nepřineslo oproti jednoduchému odpojovači s téměř nulovou klidovou spotřebou žádný významný energetický přínos. Účinnost pracovního bodu dosahuje 81,6 %, neboť akumulátor stahuje napětí panelu na svou úroveň (průměrně 6,8 V) a panel tak nepracuje v bodě maximálního výkonu, ale v oblasti konstantního proudu; účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a hlavní vypínač) dosahuje 94,0 %.
+Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSFET odpojovač fotovoltaického zdroje s ochranou akumulátoru. Od použití MPPT regulátoru se ustoupilo, protože u systému s velmi nízkým denním odběrem by zlepšení účinnosti nabíjení nepřineslo oproti jednoduchému odpojovači s téměř nulovou klidovou spotřebou žádný významný energetický přínos. MPPT regulátory se navíc vyplácejí až u panelů s výkonem několika set wattů; u malého 10W panelu by jejich vyšší cena a složitost (spínaný měnič s vlastní spotřebou) převážily zisk nejvýše 22 % výkonu, který systém ani nepotřebuje. Nepoužívá se ani tříkrokové PWM nabíjení (bulk, absorption, float), protože akumulátor je díky malé spotřebě téměř stále nabitý, takže by přineslo jen málo. Odpojovač pracuje jako nespojitý regulátor a udržuje akumulátor v mezích cyklického nabíjení. Omezení proudu není potřeba, protože panel víc než dovolených 1,2 A nedodá. Účinnost pracovního bodu dosahuje 78,0 %, neboť akumulátor stahuje napětí panelu na svou úroveň (při nabíjení 6,5 až 7,5 V) a panel tak nepracuje v bodě maximálního výkonu, ale v oblasti konstantního proudu; účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a oba póly hlavního vypínače) dosahuje 93,1 %.
 
 Silová část systému pracuje s napětím 6 V, veškerá elektronika pak s napětím 3,3 V. Napětí 6 V odpovídá jmenovitému napětí motoru. Snížení napětí zajišťuje nízkopříkonový LDO regulátor MCP1702 s přesnou stabilizací, dostačujícím výstupním proudem 250 mA a velmi nízkým klidovým proudem. LDO regulátory s ještě nižším klidovým proudem zvoleny nebyly, protože jejich vstupní napětí je omezeno na 6 V — to nestačí ani na nejvyšší nabíjecí napětí akumulátoru 7,5 V, zatímco MCP1702 snese až 13,2 V, tedy i napětí panelu naprázdno (11 V). Na jeho vstupu i výstupu je připojen blokovací keramický kondenzátor 1 µF / 50 V — na vstupu jako filtrace, na výstupu pro stabilizaci napětí. Použití spínaného buck měniče není vhodné kvůli horší dostupnosti nízkopříkonových variant a velmi nízkému odběru systému po většinu dne. Jeho vyšší účinnost by se projevila jen po několik minut denně a kvůli vlastní spotřebě by měnič paradoxně dosahoval nižší celkové účinnosti než jednoduchý lineární LDO regulátor.
 
@@ -743,45 +743,45 @@ CPU je většinu času v režimu Stop2 s RTC.
 
 | Orientace | Léto (mAh/den) | Zima (mAh/den) |
 |:---|:---:|:---:|
-| Jih | 2591 | 1548 |
-| Východ | 2483 | 441 |
-| Západ | 2591 | 552 |
-| Jihozápad | 2702 | 1216 |
+| Jih | 2477 | 1477 |
+| Východ | 2374 | 422 |
+| Západ | 2477 | 528 |
+| Jihozápad | 2580 | 1161 |
 
 <br>
 
 $$
-P_{vst} = U_{aku} \cdot I_{max} = 6,8\ \text{V} \cdot 1,2\ \text{A} = 8,16\ \text{W}
+P_{vst} = U_{aku} \cdot I_{max} = 6,5\ \text{V} \cdot 1,2\ \text{A} = 7,8\ \text{W}
 $$
 
 $$
-P_{ztr} = I_{max}^2 \cdot (3 \cdot R_{DSon} + R_{PTC} + R_{SW}) = 1,2^2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 35\ \text{m}\Omega) = 488\ \text{mW}
+P_{ztr} = I_{max}^2 \cdot (3 \cdot R_{DSon} + R_{PTC} + 2 \cdot R_{sw}) = 1,2^2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 2 \cdot 35\ \text{m}\Omega) = 539\ \text{mW}
 $$
 
 $$
-U_{ztr} = I_{max} \cdot (3 \cdot R_{DSon} + R_{PTC} + R_{SW}) = 1,2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 35\ \text{m}\Omega) = 407\ \text{mV}
+U_{ztr} = I_{max} \cdot (3 \cdot R_{DSon} + R_{PTC} + 2 \cdot R_{sw}) = 1,2\ \text{A} \cdot (3 \cdot 78\ \text{m}\Omega + 70\ \text{m}\Omega + 2 \cdot 35\ \text{m}\Omega) = 449\ \text{mV}
 $$
 
 $$
-\eta_{bias} = \frac{P_{vst}}{P_{max}} = \frac{8,16\ \text{W}}{10\ \text{W}} = 0,816
+\eta_{bias} = \frac{P_{vst}}{P_{max}} = \frac{7,8\ \text{W}}{10\ \text{W}} = 0,780
 $$
 
 $$
-\eta_{mos} = \frac{P_{vst} - P_{ztr}}{P_{vst}} = \frac{8,16\ \text{W} - 488\ \text{mW}}{8,16\ \text{W}} = 0,940
+\eta_{mos} = \frac{P_{vst} - P_{ztr}}{P_{vst}} = \frac{7,8\ \text{W} - 539\ \text{mW}}{7,8\ \text{W}} = 0,931
 $$
 
 **Příklad výpočtu pro léto, jih**
 
 $$
-E_{den} = \frac{E_{červen} + E_{červenec} + E_{srpen}}{\text{92 dní}} = \frac{0,7 + 0,8 + 0,9\ \text{kWh}}{92} = 26,1\ \text{Wh/den}
+E_{den} = \frac{E_{červen} + E_{červenec} + E_{srpen}}{\text{92 dní}} = \frac{0,7 + 0,8 + 0,9\ \text{kWh}}{92} = 26,09\ \text{Wh/den}
 $$
 
 $$
-E_{aku} = E_{den} \cdot \eta_{bias} \cdot \eta_{mos} \cdot \eta_{aku} = 26,1\ \text{Wh/den} \cdot 0,816 \cdot 0,940 \cdot 0,88 = \mathbf{17,62\ \text{Wh/den}}
+E_{aku} = E_{den} \cdot \eta_{bias} \cdot \eta_{mos} \cdot \eta_{aku} = 26,09\ \text{Wh/den} \cdot 0,780 \cdot 0,931 \cdot 0,85 = \mathbf{16,10\ \text{Wh/den}}
 $$
 
 $$
-Q_{aku} = \frac{E_{aku}}{U_{aku}} = \frac{17,62\ \text{Wh/den}}{6,8\ \text{V}} = \mathbf{2591\ \text{mAh/den}}
+Q_{aku} = \frac{E_{aku}}{U_{aku}} = \frac{16,10\ \text{Wh/den}}{6,5\ \text{V}} = \mathbf{2477\ \text{mAh/den}}
 $$
 
 kde:
@@ -789,18 +789,18 @@ kde:
 - $E_{měsíc}$ ... energie vyrobená za daný měsíc
 - $E_{aku}$ ... energie nabíjející akumulátor
 - $\eta_{bias}$ ... účinnost pracovního bodu
-- $\eta_{mos}$ ... účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a hlavní vypínač)
+- $\eta_{mos}$ ... účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a oba póly hlavního vypínače)
+- $\eta_{aku}$ ... účinnost nabíjení akumulátoru
 - $P_{vst}$ ... dosažitelný výkon panelu při plném osvitu v pracovním bodě daném akumulátorem
 - $P_{ztr}$ ... ztrátový výkon v cestě nabíjecího proudu
 - $U_{ztr}$ ... úbytek napětí v cestě nabíjecího proudu
 - $R_{DSon}$ ... maximální odpor sepnutého tranzistoru použitého v napájecí větvi
 - $R_{PTC}$ ... maximální odpor vratné pojistky PTC
-- $R_{SW}$ ... maximální odpor hlavního vypínače
+- $R_{sw}$ ... maximální odpor jednoho pólu hlavního vypínače
 - $P_{max}$ ... maximální výkon panelu při plném osvitu
 - $I_{max}$ ... maximální proud panelu při plném osvitu
-- $\eta_{aku}$ ... účinnost nabíjení akumulátoru
 - $Q_{aku}$ ... náboj nabíjející akumulátor
-- $U_{aku}$ ... průměrné napětí akumulátoru
+- $U_{aku}$ ... napětí akumulátoru při nabíjení (dolní mez)
 
 Pro zjištění výkonu fotovoltaického panelu v lokalitě kurníku byl použit nástroj PVGIS. Úbytek napětí MOSFET odpojovače nijak zvlášť neovlivňuje účinnost pracovního bodu panelu, protože panel pracuje v oblasti konstantního proudu. Vliv pull-up rezistoru pro P-MOS tranzistor a svodového proudu tekoucího přes gate P-MOS tranzistoru je na účinnost MOSFET odpojovače a pracovního bodu panelu minimální. Svodový proud drainu P-MOS i N-MOS tranzistoru je ve srovnání s napájecím proudem z panelu zanedbatelný a teče pouze tehdy, když jsou spínače rozepnuty.
 
@@ -808,10 +808,10 @@ Pro zjištění výkonu fotovoltaického panelu v lokalitě kurníku byl použit
 
 | Orientace | Léto (mAh/den) | Zima (mAh/den) |
 |:---|:---:|:---:|
-| Jih | +2566 | +1523 |
-| Východ | +2458 | +416 |
-| Západ | +2566 | +527 |
-| Jihozápad | +2677 | +1191 |
+| Jih | +2452 | +1452 |
+| Východ | +2349 | +397 |
+| Západ | +2452 | +503 |
+| Jihozápad | +2555 | +1136 |
 
 <br>
 
@@ -828,10 +828,10 @@ t_{max} = \frac{Q_{aku} \cdot (1 - k_{z}) \cdot (1 - k_{krit})}{Q_{den,max} + Q_
 $$
 
 kde:
-- $t_{typ}$ ... výdrž plně nabitého akumulátoru bez dobíjení v zimě při maximální denní spotřebě
-- $t_{max}$ ... výdrž plně nabitého akumulátoru bez dobíjení v zimě při typické denní spotřebě
+- $t_{typ}$ ... výdrž plně nabitého akumulátoru bez dobíjení v zimě při typické denní spotřebě
+- $t_{max}$ ... výdrž plně nabitého akumulátoru bez dobíjení v zimě při maximální denní spotřebě
 - $k_{z}$ ... zimní pokles kapacity akumulátoru (30 %)
-- $k_{krit}$ ... kritická hodnota nabití akumulátoru v zimě (50 %)
+- $k_{krit}$ ... kritická hodnota nabití akumulátoru (50 %)
 - $Q_{den,typ}$ ... typická denní spotřeba systému pro 5 hnízd
 - $Q_{den,max}$ ... maximální denní spotřeba systému pro 15 hnízd
 - $Q_{ztr}$ ... náboj ztracený samovybíjením akumulátoru
@@ -840,7 +840,7 @@ kde:
 
 Energetická bilance je rozdílem energie dodávané do akumulátoru a součtu maximální denní spotřeby pro 15 hnízd (19,8 mAh), náboje ztraceného samovybíjením akumulátoru (4 mAh) a rezervy (1,2 mAh) — celkem 25 mAh.
 
-Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou nehledě na orientaci fotovoltaického panelu. I se zohledněním zimního poklesu kapacity akumulátoru o 30 % vydrží plně nabitý akumulátor bez dobíjení až do zimní kritické hodnoty (50 %) přibližně 230 dní při typické denní spotřebě 5 hnízd a 59 dní při maximální denní spotřebě 15 hnízd včetně samovybíjení — v praxi provozní dobu omezuje spíše několik týdnů nepříznivého počasí v kombinaci s přirozeným stárnutím akumulátoru než samotná spotřeba systému a samovybíjení.
+Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou nehledě na orientaci fotovoltaického panelu. I se zohledněním zimního poklesu kapacity akumulátoru o 30 % vydrží plně nabitý akumulátor bez dobíjení až do kritické hodnoty (50 %) přibližně 230 dní při typické denní spotřebě 5 hnízd a 59 dní při maximální denní spotřebě 15 hnízd včetně samovybíjení — v praxi provozní dobu omezuje spíše několik týdnů nepříznivého počasí v kombinaci s přirozeným stárnutím akumulátoru než samotná spotřeba systému a samovybíjení.
 
 ## Nákup
 
