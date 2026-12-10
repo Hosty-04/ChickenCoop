@@ -412,7 +412,7 @@ Výrobu energie zajišťuje fotovoltaický panel s parametry Voc = 11 V / Vmpp =
 
 <br><br>
 
-Systém je napájen z bezúdržbového olověného AGM akumulátoru 6 V / 4 Ah, umístěného venku ve stínu asi 25 cm pod stříškou. Jeho nabíjecí účinnost je přibližně 80 %, samovybíjení činí 3 % měsíčně a v zimě akumulátor ztrácí přibližně 30 % kapacity. Tento typ nesmí být hluboce vybíjen, což je kvůli velmi nízké spotřebě systému splněno. Kapacita 4 Ah je vůči denní spotřebě (nejvýše asi 20 mAh) záměrně velká: s hloubkou vybití rychle klesá počet cyklů, nedobitý akumulátor ztrácí kapacitu sulfatací a vybitý v mrazu snáz zamrzne. Velká kapacita udrží akumulátor celý rok blízko plného nabití, pokryje zimní pokles kapacity i stárnutí a vystačí bez slunce na několik týdnů. Proud panelu 1,2 A je navíc největší nabíjecí proud, který výrobce pro tuto kapacitu dovoluje; menší akumulátor by vyžadoval slabší panel nebo omezení proudu. Akumulátor typu LiFePO4 je sice v mnoha ohledech kvalitnější, nesmí se však nabíjet při teplotě pod 0 °C a vyžaduje složitější nabíjecí systém. Vzhledem k venkovnímu umístění (zvolenému kvůli snížení vlivu amoniaku ze slepičího trusu na akumulátor) a jednoduchému nabíjecímu systému je pro celoroční provoz vhodnější olověný akumulátor. Je důležité mít na paměti životnost 3–5 let a roční ztrátu kapacity 4-7 %.
+Systém je napájen z bezúdržbového olověného AGM akumulátoru 6 V / 4 Ah, umístěného venku ve stínu asi 25 cm pod stříškou. Jeho nabíjecí účinnost je přibližně 80 %, samovybíjení činí 3 % měsíčně a při −20 °C akumulátor ztrácí přibližně 42 % kapacity (výrobce udává 85 % při 0 °C a 65 % při −15 °C, hodnota pro −20 °C je odhadnutá prodloužením této závislosti). Tento typ nesmí být hluboce vybíjen, což je kvůli velmi nízké spotřebě systému splněno. Kapacita 4 Ah je vůči denní spotřebě (nejvýše asi 20 mAh) záměrně velká: s hloubkou vybití rychle klesá počet cyklů, nedobitý akumulátor ztrácí kapacitu sulfatací a vybitý v mrazu snáz zamrzne. Velká kapacita udrží akumulátor celý rok blízko plného nabití, pokryje zimní pokles kapacity i stárnutí a vystačí bez slunce na několik týdnů. Proud panelu 1,2 A je navíc největší nabíjecí proud, který výrobce pro tuto kapacitu dovoluje; menší akumulátor by vyžadoval slabší panel nebo omezení proudu. Akumulátor typu LiFePO4 je sice v mnoha ohledech kvalitnější, nesmí se však nabíjet při teplotě pod 0 °C a vyžaduje složitější nabíjecí systém. Vzhledem k venkovnímu umístění (zvolenému kvůli snížení vlivu amoniaku ze slepičího trusu na akumulátor) a jednoduchému nabíjecímu systému je pro celoroční provoz vhodnější olověný akumulátor. Je důležité mít na paměti životnost 3–5 let a roční ztrátu kapacity 4-7 %.
 
 Před akumulátorem je zapojen nízkopříkonový, mikrořadičem řízený MOSFET odpojovač fotovoltaického zdroje s ochranou akumulátoru. Od použití MPPT regulátoru se ustoupilo, protože u systému s velmi nízkým denním odběrem by zlepšení účinnosti nabíjení nepřineslo oproti jednoduchému odpojovači s téměř nulovou klidovou spotřebou žádný významný energetický přínos. MPPT regulátory se navíc vyplácejí až u panelů s výkonem několika set wattů; u malého 10W panelu by jejich vyšší cena a složitost (spínaný měnič s vlastní spotřebou) převážily zisk nejvýše 22 % výkonu, který systém ani nepotřebuje. Nepoužívá se ani tříkrokové PWM nabíjení (bulk, absorption, float), protože akumulátor je díky malé spotřebě téměř stále nabitý, takže by přineslo jen málo. Odpojovač pracuje jako nespojitý regulátor a udržuje akumulátor v mezích cyklického nabíjení. Omezení proudu není potřeba, protože panel víc než dovolených 1,2 A nedodá. Účinnost pracovního bodu dosahuje 78,0 %, neboť akumulátor stahuje napětí panelu na svou úroveň (při nabíjení 6,5 až 7,5 V) a panel tak nepracuje v bodě maximálního výkonu, ale v oblasti konstantního proudu; účinnost cesty nabíjecího proudu (MOSFET odpojovač, tranzistor ochrany proti přepólování, vratná pojistka a oba póly hlavního vypínače) dosahuje 93,1 %.
 
@@ -426,12 +426,12 @@ Silová část systému pracuje s napětím 6 V, veškerá elektronika pak s nap
 |:---|:---:|:---:|:---:|:---:|
 | LDO (MCP1702) | 2 µA | 5 µA | 48 µAh | 120 µAh |
 | INA226 (shutdown) | 0,6 µA | 2,5 µA | 14,4 µAh | 60 µAh |
-| DRV8838 (shutdown) | 80 nA | 120 nA | 1,92 µAh | 2,88 µAh |
+| DRV8838 (shutdown) | 35 nA | 120 nA | 0,84 µAh | 2,88 µAh |
 | Spínač (N) | 7,1 µA | 7,1 µA | 0 µAh | 71 µAh |
 | Odpojovač (leak) | 1,1 µA | 1,5 µA | 15,4 µAh | 36 µAh |
 | Spínače (leak) | 1,1 µA | 5,1 µA | 26,4 µAh | 122 µAh |
 | M (Stop2 s RTC) | 1 µA | 26 µA | 24 µAh | 624 µAh |
-| **Celkem** | **13,0 µA** | **47,3 µA** | **130 µAh** | **1,04 mAh** |
+| **Celkem** | **12,9 µA** | **47,3 µA** | **129 µAh** | **1,04 mAh** |
 
 <br>
 
@@ -735,7 +735,7 @@ CPU je většinu času v režimu Stop2 s RTC.
 | Kontrola vajec | 917 µAh | 43,6 % | 3,57 mAh | 18,0 % |
 | Pohyb dvířek | 897 µAh | 42,7 % | 15,0 mAh | 75,8 % |
 | Komunikace | 153 µAh | 7,3 % | 168 µAh | 0,9 % |
-| Klidový režim | 130 µAh | 6,2 % | 1,04 mAh | 5,3 % |
+| Klidový režim | 129 µAh | 6,1 % | 1,04 mAh | 5,3 % |
 | Kontrola panelu a baterie | 3,53 µAh | 0,2 % | 6,89 µAh | < 0,1 % |
 | **Celkem** | **2,10 mAh** | **100 %** | **19,8 mAh** | **100 %** |
 
@@ -820,17 +820,17 @@ Q_{ztr} = Q_{aku} \cdot \frac{rate}{30} = 4\ \text{Ah} \cdot \frac{3\ \\%}{30} =
 $$
 
 $$
-t_{typ} = \frac{Q_{aku} \cdot (1 - k_{z}) \cdot (1 - k_{krit})}{Q_{den,typ} + Q_{ztr}} = \frac{4\ \text{Ah} \cdot 0,7 \cdot 0,5}{2,10\ \text{mAh/den} + 4\ \text{mAh/den}} \approx \mathbf{230\ \text{dní}}
+t_{typ} = \frac{Q_{aku} \cdot (1 - k_{z}) \cdot (1 - k_{krit})}{Q_{den,typ} + Q_{ztr}} = \frac{4\ \text{Ah} \cdot 0,58 \cdot 0,5}{2,10\ \text{mAh/den} + 4\ \text{mAh/den}} \approx \mathbf{190\ \text{dní}}
 $$
 
 $$
-t_{max} = \frac{Q_{aku} \cdot (1 - k_{z}) \cdot (1 - k_{krit})}{Q_{den,max} + Q_{ztr}} = \frac{4\ \text{Ah} \cdot 0,7 \cdot 0,5}{19,8\ \text{mAh/den} + 4\ \text{mAh/den}} \approx \mathbf{59\ \text{dní}}
+t_{max} = \frac{Q_{aku} \cdot (1 - k_{z}) \cdot (1 - k_{krit})}{Q_{den,max} + Q_{ztr}} = \frac{4\ \text{Ah} \cdot 0,58 \cdot 0,5}{19,8\ \text{mAh/den} + 4\ \text{mAh/den}} \approx \mathbf{49\ \text{dní}}
 $$
 
 kde:
 - $t_{typ}$ ... výdrž plně nabitého akumulátoru bez dobíjení v zimě při typické denní spotřebě
 - $t_{max}$ ... výdrž plně nabitého akumulátoru bez dobíjení v zimě při maximální denní spotřebě
-- $k_{z}$ ... zimní pokles kapacity akumulátoru (30 %)
+- $k_{z}$ ... zimní pokles kapacity akumulátoru (42 % při −20 °C)
 - $k_{krit}$ ... kritická hodnota nabití akumulátoru (50 %)
 - $Q_{den,typ}$ ... typická denní spotřeba systému pro 5 hnízd
 - $Q_{den,max}$ ... maximální denní spotřeba systému pro 15 hnízd
@@ -840,7 +840,7 @@ kde:
 
 Energetická bilance je rozdílem energie dodávané do akumulátoru a součtu maximální denní spotřeby pro 15 hnízd (19,8 mAh), náboje ztraceného samovybíjením akumulátoru (4 mAh) a rezervy (1,2 mAh) — celkem 25 mAh.
 
-Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou nehledě na orientaci fotovoltaického panelu. I se zohledněním zimního poklesu kapacity akumulátoru o 30 % vydrží plně nabitý akumulátor bez dobíjení až do kritické hodnoty (50 %) přibližně 230 dní při typické denní spotřebě 5 hnízd a 59 dní při maximální denní spotřebě 15 hnízd včetně samovybíjení — v praxi provozní dobu omezuje spíše několik týdnů nepříznivého počasí v kombinaci s přirozeným stárnutím akumulátoru než samotná spotřeba systému a samovybíjení.
+Systém nabízí spolehlivý celoroční provoz s velkou energetickou rezervou nehledě na orientaci fotovoltaického panelu. I se zohledněním poklesu kapacity akumulátoru o 42 % při −20 °C vydrží plně nabitý akumulátor bez dobíjení až do kritické hodnoty (50 %) přibližně 190 dní při typické denní spotřebě 5 hnízd a 49 dní při maximální denní spotřebě 15 hnízd včetně samovybíjení — v praxi provozní dobu omezuje spíše několik týdnů nepříznivého počasí v kombinaci s přirozeným stárnutím akumulátoru než samotná spotřeba systému a samovybíjení.
 
 ## Nákup
 
