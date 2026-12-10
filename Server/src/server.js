@@ -289,7 +289,7 @@ function trackAutomation(event, commands, at) {
 }
 
 function commandText({ commands, nests }) {
-  return `${commands.join(', ')}${nests ? ` nests ${nests.join(',')}` : ''}`;
+  return commands.map((name) => (nests?.[name] ? `${name} nests ${nests[name].join(',')}` : name)).join(' + ');
 }
 
 ttn.on('downlink', ({ event, commands, nests }) => {

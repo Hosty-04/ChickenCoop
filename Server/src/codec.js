@@ -48,7 +48,8 @@ export const EXCLUSIVE_PAIRS = [
   ['tare', 'calibrate']
 ];
 
-const isCommand = (name) => Object.hasOwn(COMMANDS, name) || Object.hasOwn(NEST_COMMANDS, name);
+export const isNestCommand = (name) => Object.hasOwn(NEST_COMMANDS, name);
+const isCommand = (name) => Object.hasOwn(COMMANDS, name) || isNestCommand(name);
 
 function decodeNest(code) {
   if (code <= EGGS_MAX) return { eggs: code, state: 'ok' };
@@ -89,7 +90,23 @@ export function decodeUplink(bytes, nestCount) {
   };
 }
 
-export function encodeDownlink(names, nests, nestCount, sequence = 0, stamp = 0) {
+// Turns a request (commands plus one list of nests) into nest targets: nest command -> sorted nests.
+// One list of nests can carry only one nest command, both would meet on the same nests.
+export function nestTargets(names, nests) {
+  const nestNames = Array.isArray(names) ? [...new Set(names.filter(isNestCommand))] : [];
+  if (nestNames.length === 0) return null;
+  if (nestNames.length > 1) {
+    throw new Error(`příkazy ${nestNames.join(' a ')} se navzájem ruší, kurník by je ignoroval`);
+  }
+  if (!Array.isArray(nests) || nests.length === 0) {
+    throw new Error('vyberte aspoň jedno hnízdo');
+  }
+  return { [nestNames[0]]: [...new Set(nests)].sort((a, b) => a - b) };
+}
+
+// targets maps each nest command in names to its nests, e.g. { tare: [1, 3], calibrate: [2] }.
+// Each nest has its own 2-bit field, so one message can tare some nests and calibrate others.
+export function encodeDownlink(names, targets, nestCount, sequence = 0, stamp = 0) {
   if (!Array.isArray(names) || names.length === 0) {
     throw new Error('je potřeba alespoň jeden příkaz');
   }
@@ -100,6 +117,7 @@ export function encodeDownlink(names, nests, nestCount, sequence = 0, stamp = 0)
   }
 
   for (const [a, b] of EXCLUSIVE_PAIRS) {
+    if (isNestCommand(a)) continue;
     if (names.includes(a) && names.includes(b)) {
       throw new Error(`příkazy ${a} a ${b} se navzájem ruší, kurník by je ignoroval`);
     }
@@ -114,23 +132,33 @@ export function encodeDownlink(names, nests, nestCount, sequence = 0, stamp = 0)
 
   const byte = names.reduce((acc, name) => acc | (COMMANDS[name] ?? 0), sequence ? EXTENDED_FLAG : 0);
   const header = sequence ? [byte, sequence, (stamp >> 16) & 0xff, (stamp >> 8) & 0xff, stamp & 0xff] : [byte];
-  const nestCommand = names.find((name) => Object.hasOwn(NEST_COMMANDS, name));
+  const nestNames = [...new Set(names.filter(isNestCommand))];
 
-  if (!nestCommand) return Uint8Array.from(header);
+  if (nestNames.length === 0) return Uint8Array.from(header);
 
-  if (!Array.isArray(nests) || nests.length === 0) {
-    throw new Error('vyberte aspoň jedno hnízdo');
+  const owners = new Map();
+  for (const name of nestNames) {
+    const nests = targets?.[name];
+    if (!Array.isArray(nests) || nests.length === 0) {
+      throw new Error('vyberte aspoň jedno hnízdo');
+    }
+    for (const nest of nests) {
+      if (!Number.isInteger(nest) || nest < 1 || nest > nestCount) {
+        throw new Error(`hnízdo musí být číslo od 1 do ${nestCount}`);
+      }
+      const owner = owners.get(nest);
+      if (owner && owner !== name) {
+        throw new Error(`příkazy ${owner} a ${name} se u hnízda ${nest} navzájem ruší, kurník by je ignoroval`);
+      }
+      owners.set(nest, name);
+    }
   }
 
-  if (nests.some((nest) => !Number.isInteger(nest) || nest < 1 || nest > nestCount)) {
-    throw new Error(`hnízdo musí být číslo od 1 do ${nestCount}`);
-  }
-
-  const bytes = new Uint8Array(header.length + Math.ceil(Math.max(...nests) / NESTS_PER_BYTE));
+  const bytes = new Uint8Array(header.length + Math.ceil(Math.max(...owners.keys()) / NESTS_PER_BYTE));
   bytes.set(header);
-  for (const nest of nests) {
+  for (const [nest, name] of owners) {
     const index = nest - 1;
-    bytes[header.length + Math.floor(index / NESTS_PER_BYTE)] |= NEST_COMMANDS[nestCommand] << (2 * (index % NESTS_PER_BYTE));
+    bytes[header.length + Math.floor(index / NESTS_PER_BYTE)] |= NEST_COMMANDS[name] << (2 * (index % NESTS_PER_BYTE));
   }
   return bytes;
 }
