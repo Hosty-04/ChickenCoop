@@ -825,9 +825,9 @@ Ostatní příkazy se k tomu, co už ve frontě čeká, přidají a odejdou do k
 zprávou**; stránka k hlášce připíše **sloučeno s čekajícím příkazem do jedné zprávy**. Kurník
 je provede v pevném pořadí — blokace, automatika, dvířka, váhy. **Odblokovat** a **Otevřít**
 tak nejdřív odblokuje, pak otevře, a **Zapnout** a **Otevřít** nejdřív zapne automatiku a pak
-otevře, takže dvířka zůstanou otevřená do nejbližší změny podle slunce. Výjimkou je
-**Vynulovat** a **Kalibrovat** pro různá hnízda, které se do jedné zprávy nevejdou a pošlou se
-po sobě. Sloučený příkaz platí 30 minut od posledního přidání.
+otevře, takže dvířka zůstanou otevřená do nejbližší změny podle slunce. Do jedné zprávy se
+vejde i **Vynulovat** pro některá hnízda a **Kalibrovat** pro jiná, každé hnízdo má ve zprávě
+vlastní místo. Sloučený příkaz platí 30 minut od posledního přidání.
 
 Tlačítko **Zrušit** smaže celou frontu najednou — pokud se to stihne dřív, než se kurník
 ozve, neprovede se nic. Jednotlivý příkaz zrušit nejde; ty, které mají zůstat, je potřeba
@@ -870,8 +870,7 @@ ve frontě.
 | Co se stane | Kolik míst to stojí |
 |---|---|
 | příkaz do prázdné fronty | jedno |
-| příkaz, který se přidá k čekající zprávě, třeba **Otevřít** k čekajícímu **Odblokovat** nebo **Vynulovat** pro další hnízda k čekajícímu **Vynulovat** | žádné další |
-| **Vynulovat**, když čeká **Kalibrovat** pro jiná hnízda, nebo naopak | jedno, jde samostatnou zprávou |
+| příkaz, který se přidá k čekající zprávě, třeba **Otevřít** k čekajícímu **Odblokovat**, **Vynulovat** pro další hnízda k čekajícímu **Vynulovat** nebo **Vynulovat** k čekajícímu **Kalibrovat** pro jiná hnízda | žádné další |
 | zpráva, kterou kurník nepotvrdil a posílá se znovu | jedno za každé opakování |
 | příkaz, který stránka odmítne (**Nezařazeno**) | žádné |
 
@@ -912,11 +911,12 @@ nestane, hlásí hnízdo **⚠ váha není zkalibrovaná**. Stačí k tomu záva
 5. Až se karta Hnízda znovu obnoví, závaží sundejte.
 
 Každý z obou kroků může trvat až deset minut, protože příkaz čeká, až se kurník ozve.
-Jedním příkazem jde nastavit libovolný počet hnízd. **Vynulovat** a **Kalibrovat** pro
-různá hnízda se do jedné zprávy nesloučí, takže se do kurníku dostávají po jednom, další
-vždy pár sekund po potvrzení předchozího. Každý takový příkaz spotřebuje jedno místo
-z denního limitu: vynulovat všechna hnízda najednou je jeden příkaz, ale kalibrace pěti
-hnízd s jedním závažím je pět dalších. Když limit nestačí, dokončete kalibraci další den.
+Jedním příkazem jde nastavit libovolný počet hnízd. Dokud příkaz čeká ve frontě, přidá se
+k němu i **Vynulovat** nebo **Kalibrovat** pro další hnízda, třeba vynulování nově
+připojeného hnízda ke kalibraci ostatních, a celá zpráva spotřebuje jen jedno místo
+z denního limitu. S jedním závažím je ale potřeba každé hnízdo kalibrovat zvlášť, protože
+závaží se mezi nimi přenáší: vynulovat všechna hnízda najednou je jedna zpráva, kalibrace
+pěti hnízd s jedním závažím je pět dalších. Když limit nestačí, dokončete kalibraci další den.
 Hnízdo během kalibrace nesmí obsadit slepice — nejlepší je kalibrovat večer, kdy jsou
 slepice zavřené na hřadu.
 

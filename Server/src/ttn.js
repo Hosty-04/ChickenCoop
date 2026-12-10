@@ -1,9 +1,10 @@
 import { EventEmitter } from 'node:events';
 import mqtt from 'mqtt';
 import { config, ttnUsername } from './config.js';
-import { decodeUplink, encodeDownlink, UPLINK_PORT, DOWNLINK_PORT, SEQUENCE_MAX, STAMP_MASK, EXCLUSIVE_PAIRS, NEST_COMMANDS } from './codec.js';
+import {
+  decodeUplink, encodeDownlink, nestTargets, isNestCommand, UPLINK_PORT, DOWNLINK_PORT, SEQUENCE_MAX, STAMP_MASK, EXCLUSIVE_PAIRS
+} from './codec.js';
 
-const isNestCommand = (name) => Object.hasOwn(NEST_COMMANDS, name);
 const NOT_CONNECTED = 'server není spojený s The Things Network';
 const DOWN_EVENTS = ['sent', 'ack', 'nack', 'failed'];
 const QUEUE_EVENTS = ['sent', 'failed'];
@@ -27,15 +28,39 @@ function correlationIds(message) {
   return found;
 }
 
-function clashes(entry, names, nests) {
+function nestsOf(targets, names) {
+  return names.flatMap((name) => targets?.[name] ?? []);
+}
+
+// Same or opposite command; a nest command only where both meet on the same nest
+function clashes(entry, names, targets) {
   return EXCLUSIVE_PAIRS.some((pair) =>
     pair.some((name) => names.includes(name)) &&
     pair.some((name) => entry.commands.includes(name)) &&
-    (!pair.some((name) => Object.hasOwn(NEST_COMMANDS, name)) || entry.nests.some((nest) => nests.includes(nest))));
+    (!pair.some(isNestCommand) || nestsOf(entry.nests, pair).some((nest) => nestsOf(targets, pair).includes(nest))));
 }
 
-function sameCommands(a, b) {
-  return a.length === b.length && a.every((name) => b.includes(name));
+// Every clash blocks, except the same nest command for some of the same nests
+function blocks(entry, names, targets) {
+  return EXCLUSIVE_PAIRS.some((pair) => (pair.some(isNestCommand)
+    ? pair.some((own) => pair.some((other) =>
+      own !== other && nestsOf(entry.nests, [own]).some((nest) => nestsOf(targets, [other]).includes(nest))))
+    : pair.some((name) => names.includes(name)) && pair.some((name) => entry.commands.includes(name))));
+}
+
+function covers(entries, targets) {
+  return Object.entries(targets).every(([name, nests]) =>
+    nests.every((nest) => entries.some((entry) => entry.nests?.[name]?.includes(nest))));
+}
+
+function joinTargets(list) {
+  const joined = {};
+  for (const targets of list) {
+    for (const [name, nests] of Object.entries(targets ?? {})) {
+      joined[name] = [...new Set([...(joined[name] ?? []), ...nests])].sort((a, b) => a - b);
+    }
+  }
+  return Object.keys(joined).length > 0 ? joined : null;
 }
 
 export class CommandLimitError extends Error {
@@ -195,8 +220,12 @@ export class TtnBridge extends EventEmitter {
       });
   }
 
-  #clashing(names, nests) {
-    return this.pending.filter((entry) => this.#age(entry) < COMMAND_TTL_MS && clashes(entry, names, nests));
+  #live() {
+    return this.pending.filter((entry) => this.#age(entry) < COMMAND_TTL_MS);
+  }
+
+  #clashing(names, targets) {
+    return this.#live().filter((entry) => clashes(entry, names, targets));
   }
 
   #remember(entry) {
@@ -328,40 +357,26 @@ export class TtnBridge extends EventEmitter {
     });
   }
 
-  #mergeable(names, replaced) {
-    let nestCommand = names.find(isNestCommand);
-    return this.pending.filter((entry) => {
-      if (replaced.includes(entry) || this.#age(entry) >= COMMAND_TTL_MS) return false;
-      const own = entry.commands.find(isNestCommand);
-      if (own && nestCommand && own !== nestCommand) return false;
-      nestCommand ??= own;
-      return true;
-    });
-  }
-
   sendCommand(names, nests) {
-    const plain = Buffer.from(encodeDownlink(names, nests, config.nestCount));
-    const chosen = plain.length > 1 ? [...new Set(nests)].sort((a, b) => a - b) : null;
+    const targets = nestTargets(names, nests);
+    encodeDownlink(names, targets, config.nestCount);
 
     if (!this.connected) throw new Error(NOT_CONNECTED);
-    const replaced = this.#clashing(names, chosen);
-    const blocking = replaced.find((entry) => !chosen || !sameCommands(entry.commands.filter(isNestCommand), names));
+    const blocking = this.#live().find((entry) => blocks(entry, names, targets));
     if (blocking) throw new QueuedCommandError(blocking);
 
-    const covered = replaced.flatMap((entry) => entry.nests);
-    if (replaced.length > 0 && chosen.every((nest) => covered.includes(nest))) {
+    const replaced = this.#clashing(names, targets);
+    if (replaced.length > 0 && names.every(isNestCommand) && covers(replaced, targets)) {
       throw new QueuedCommandError(replaced[0]);
     }
 
-    // Commands still waiting in the queue are merged into a single downlink
-    const merged = this.#mergeable(names, replaced);
+    // Commands still waiting in the queue are merged into a single downlink,
+    // tare and calibrate too, as long as each nest gets only one of them
+    const merged = this.#live().filter((entry) => !replaced.includes(entry));
     const group = [...merged, ...replaced];
     const commands = [...new Set([...group.flatMap((entry) => entry.commands), ...names])];
-    const nestCommand = commands.find(isNestCommand);
-    const allNests = nestCommand
-      ? [...new Set([...(chosen ?? []), ...group.filter((entry) => entry.commands.includes(nestCommand)).flatMap((entry) => entry.nests)])]
-        .sort((a, b) => a - b)
-      : null;
+    const allTargets = joinTargets([...group.map((entry) => entry.nests), targets]);
+    const byte = encodeDownlink(commands, allTargets, config.nestCount)[0];
 
     const quota = this.quota();
     if (quota.used - group.length + 1 > COMMAND_LIMIT) throw new CommandLimitError(quota.freeAt);
@@ -369,16 +384,16 @@ export class TtnBridge extends EventEmitter {
     const now = this.#now();
     const sequence = this.#nextSequence();
     const stamp = Math.floor(now / 1000) & STAMP_MASK;
-    const payload = Buffer.from(encodeDownlink(commands, allNests, config.nestCount, sequence, stamp));
+    const payload = Buffer.from(encodeDownlink(commands, allTargets, config.nestCount, sequence, stamp));
     const id = this.nextId++;
     const entry = {
       id,
       correlationId: `${CORRELATION_PREFIX}${id}`,
       commands,
-      nests: allNests,
+      nests: allTargets,
       replaced: replaced.map((queued) => ({ commands: queued.commands, nests: queued.nests })),
       merged: merged.map((queued) => ({ commands: queued.commands, nests: queued.nests })),
-      byte: encodeDownlink(commands, allNests, config.nestCount)[0],
+      byte,
       sequence,
       stamp,
       payload: payload.toString('hex'),

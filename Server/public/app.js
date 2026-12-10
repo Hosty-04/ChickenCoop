@@ -186,7 +186,7 @@ function nestNames(nests) {
 
 function describe(commands, nests) {
   return commands.map((name) => (Object.hasOwn(NEST_COMMAND_LABELS, name)
-    ? `${NEST_COMMAND_LABELS[name]} ${nestList(nests)}`
+    ? `${NEST_COMMAND_LABELS[name]} ${nestList(nests[name])}`
     : COMMAND_LABELS[name])).join(' + ');
 }
 
