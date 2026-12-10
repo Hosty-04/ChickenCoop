@@ -357,7 +357,11 @@ U_G = U_{nap} \cdot \frac{R_G}{R_{pullup} + R_G} = 3,3\ \text{V} \cdot \frac{220
 $$
 
 $$
-U_{ztr} = I_{max} \cdot R_{DSon} = 33\ \text{mA} \cdot 150\ \text{m}\Omega \approx \mathbf{5\ \text{mV}}
+I_{max} = I_T + 2 \cdot I_{SN,max} + I_{HX} + I_{Mx,max} = 33\ \text{mA} + 2 \cdot 0,95\ \text{mA} + 4,4\ \text{mA} + 37\ \text{µA} \approx \mathbf{40\ \text{mA}}
+$$
+
+$$
+U_{ztr} = I_{max} \cdot R_{DSon} = 40\ \text{mA} \cdot 85\ \text{m}\Omega \approx \mathbf{3,4\ \text{mV}}
 $$
 
 $$
@@ -369,7 +373,7 @@ t_s = \frac{Q_G}{I_G} = \frac{9,4\ \text{nC}}{8,64\ \text{mA}} \approx \mathbf{1
 $$
 
 $$
-t_n = 5 \cdot \tau = 5 \cdot R_{DSon} \cdot C = 5 \cdot 150\ \text{m}\Omega \cdot 1\ \text{µF} \approx \mathbf{1\ \text{µs}}
+t_n = 5 \cdot \tau = 5 \cdot R_{DSon} \cdot C = 5 \cdot 85\ \text{m}\Omega \cdot 1\ \text{µF} \approx \mathbf{0,4\ \text{µs}}
 $$
 
 kde:
@@ -378,6 +382,10 @@ kde:
 - $R_{pullup}$ ... pull-up rezistor
 - $U_{ztr}$ ... maximální možný úbytek napětí na spínači
 - $I_{max}$ ... maximální proud spínačem
+- $I_T$ ... proud terminací RS485 při vysílání
+- $I_{SN,max}$ ... maximální proud SN65HVD72
+- $I_{HX}$ ... proud HX711 a tenzometru
+- $I_{Mx,max}$ ... maximální proud Mx v režimu LP Run
 - $I_G$ ... proud nabíjející gate
 - $U_{plateau}$ ... Millerova plošina
 - $R_G$ ... ochranný rezistor
@@ -388,7 +396,7 @@ kde:
 - $R_{DSon}$ ... maximální vnitřní odpor sepnutého tranzistoru
 - $C$ ... kapacita kondenzátoru
 
-I s ochranným rezistorem dokáže spínač spolehlivě stáhnout gate tranzistoru k zemi a tím ho otevřít. U spínačů s pull-down rezistorem platí, že pokles napětí na gate způsobený tímto rezistorem je při jejich rozpínání zanedbatelný. Spínače s pull-up i pull-down rezistorem mají stejný svodový proud gate jako dříve zmíněný spínač s N-MOS tranzistorem, ale silnější pull-down/pull-up rezistor; U<sub>th</sub> je −1,3 až −0,5 V — pull rezistory udržují spínače rozepnuté. Napětí U<sub>GS</sub> je vždy buď nižší než −2,5 V, nebo téměř nulové, tudíž R<sub>DSon</sub> je maximálně 150 mΩ — i nejvyšší možný úbytek napětí na spínači je tedy zanedbatelný. Náboj gate Q<sub>g</sub> je maximálně 7–9,4 nC. Běžná doba změny stavu tranzistoru, ke které byla přičtena rezerva kvůli odporu pinu a hradla (přibližně 25 Ω), je stejně jako doba nabití kondenzátoru zanedbatelná.
+I s ochranným rezistorem dokáže spínač spolehlivě stáhnout gate tranzistoru k zemi a tím ho otevřít. U spínačů s pull-down rezistorem platí, že pokles napětí na gate způsobený tímto rezistorem je při jejich rozpínání zanedbatelný. Spínače s pull-up i pull-down rezistorem mají stejný svodový proud gate jako dříve zmíněný spínač s N-MOS tranzistorem, ale silnější pull-down/pull-up rezistor; U<sub>th</sub> je −1,3 až −0,5 V — pull rezistory udržují spínače rozepnuté. Napětí U<sub>GS</sub> je vždy buď nižší než −2,5 V, nebo téměř nulové, tudíž R<sub>DSon</sub> je maximálně 85 mΩ (výrobce ho zaručuje už při U<sub>GS</sub> = −2,5 V). Nejvíce zatížený je spínač napájení větve: při kontrole hnízda jím teče proud terminace (když vysílá kterýkoliv převodník), odběr obou převodníků SN65HVD72 (M a Mx), HX711 s tenzometrem a Mx; proud Mx zkontrolovaných hnízd v režimu Stop je zanedbatelný. Spínače v krabičkách Kx vedou nejvýše o odběr jednoho převodníku méně. I nejvyšší možný úbytek napětí na spínači je tedy zanedbatelný. Náboj gate Q<sub>g</sub> je maximálně 7–9,4 nC. Běžná doba změny stavu tranzistoru, ke které byla přičtena rezerva kvůli odporu pinu a hradla (přibližně 25 Ω), je stejně jako doba nabití kondenzátoru zanedbatelná.
 
 <br>
 
