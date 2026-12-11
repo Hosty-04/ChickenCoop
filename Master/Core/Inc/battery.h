@@ -23,4 +23,4 @@ uint16_t Battery_GetPanelVoltage_mV(void);
 uint8_t  Battery_IsVoltageValid(void);
 uint8_t  Battery_IsPanelValid(void);
 
-#endif
+#endif /* BATTERY_H */

@@ -1,3 +1,10 @@
+/**
+  ******************************************************************************
+  * @file    battery.c
+  * @brief   Battery and panel monitoring (INA226 + divider) – MOSFET separator
+  ******************************************************************************
+  */
+
 #include "battery.h"
 #include "door.h"
 #include "nests.h"
