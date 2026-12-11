@@ -36,7 +36,6 @@ export const NEST_COMMANDS = {
 };
 
 const NESTS_PER_BYTE = 4;
-const EXTENDED_FLAG = 0x40;
 export const SEQUENCE_MAX = 255;
 export const STAMP_MASK = 0xffffff;
 
@@ -125,8 +124,8 @@ export function encodeDownlink(names, targets, nestCount, sequence = 0, stamp = 
     throw new Error(`čas zařazení příkazu musí být od 0 do ${STAMP_MASK}`);
   }
 
-  const byte = names.reduce((acc, name) => acc | (COMMANDS[name] ?? 0), sequence ? EXTENDED_FLAG : 0);
-  const header = sequence ? [byte, sequence, (stamp >> 16) & 0xff, (stamp >> 8) & 0xff, stamp & 0xff] : [byte];
+  const byte = names.reduce((acc, name) => acc | (COMMANDS[name] ?? 0), 0);
+  const header = [byte, sequence, (stamp >> 16) & 0xff, (stamp >> 8) & 0xff, stamp & 0xff];
   const nestNames = [...new Set(names.filter(isNestCommand))];
 
   if (nestNames.length === 0) return Uint8Array.from(header);
