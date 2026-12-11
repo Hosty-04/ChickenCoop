@@ -1,10 +1,3 @@
-/**
-  ******************************************************************************
-  * @file    battery.h
-  * @brief   Battery and panel monitoring (INA226 + divider) – MOSFET separator
-  ******************************************************************************
-  */
-
 #ifndef BATTERY_H
 #define BATTERY_H
 
@@ -23,4 +16,4 @@ uint16_t Battery_GetPanelVoltage_mV(void);
 uint8_t  Battery_IsVoltageValid(void);
 uint8_t  Battery_IsPanelValid(void);
 
-#endif /* BATTERY_H */
+#endif

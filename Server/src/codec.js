@@ -19,7 +19,6 @@ const NEST_CODE_FAULT = 14;
 const NEST_CODE_NODATA = 15;
 
 export const DOOR_STATES = ['closed', 'open', 'fault', 'unknown'];
-// 'untared' is appended so that state numbers already stored in the database keep their meaning
 export const NEST_STATES = ['ok', 'broody', 'uncalibrated', 'fault', 'offline', 'untared'];
 
 export const COMMANDS = {
@@ -90,8 +89,6 @@ export function decodeUplink(bytes, nestCount) {
   };
 }
 
-// Turns a request (commands plus one list of nests) into nest targets: nest command -> sorted nests.
-// One list of nests can carry only one nest command, both would meet on the same nests.
 export function nestTargets(names, nests) {
   const nestNames = Array.isArray(names) ? [...new Set(names.filter(isNestCommand))] : [];
   if (nestNames.length === 0) return null;
@@ -104,8 +101,6 @@ export function nestTargets(names, nests) {
   return { [nestNames[0]]: [...new Set(nests)].sort((a, b) => a - b) };
 }
 
-// targets maps each nest command in names to its nests, e.g. { tare: [1, 3], calibrate: [2] }.
-// Each nest has its own 2-bit field, so one message can tare some nests and calibrate others.
 export function encodeDownlink(names, targets, nestCount, sequence = 0, stamp = 0) {
   if (!Array.isArray(names) || names.length === 0) {
     throw new Error('je potřeba alespoň jeden příkaz');
