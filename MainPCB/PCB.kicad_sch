@@ -2673,7 +2673,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "lcsc:DRV8838DSGR"
+		(symbol "lcsc:DRV8220DSGR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2685,7 +2685,7 @@
 					)
 				)
 			)
-			(property "Value" "DRV8838DSGR"
+			(property "Value" "DRV8220DSGR"
 				(at 0 -17.78 0)
 				(effects
 					(font
@@ -2702,7 +2702,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://lcsc.com/product-detail/Motor-Drivers_TI_DRV8838DSGR_DRV8838DSGR_C86667.html"
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C3681269.html"
 				(at 0 -15.24 0)
 				(effects
 					(font
@@ -2729,7 +2729,7 @@
 					(hide yes)
 				)
 			)
-			(property "MPN" "DRV8838DSGR"
+			(property "MPN" "DRV8220DSGR"
 				(at 0 -20.32 0)
 				(effects
 					(font
@@ -2738,7 +2738,7 @@
 					(hide yes)
 				)
 			)
-			(property "LCSC Part" "C86667"
+			(property "LCSC Part" "C3681269"
 				(at 0 -22.86 0)
 				(effects
 					(font
@@ -2756,7 +2756,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "DRV8838DSGR_0_1"
+			(symbol "DRV8220DSGR_0_1"
 				(rectangle
 					(start -12.7 17.78)
 					(end 12.7 -15.24)
@@ -2843,7 +2843,7 @@
 				(pin unspecified line
 					(at 15.24 15.24 180)
 					(length 2.54)
-					(name "EN"
+					(name "IN2/EN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2861,7 +2861,7 @@
 				(pin unspecified line
 					(at 15.24 12.7 180)
 					(length 2.54)
-					(name "PH"
+					(name "IN1/PH"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2886,7 +2886,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2897,14 +2897,14 @@
 				(pin unspecified line
 					(at 15.24 2.54 180)
 					(length 2.54)
-					(name "VCC"
+					(name "MODE"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "8"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4506,7 +4506,7 @@
 		)
 		(uuid "0a4a0c7e-03a8-4f94-9913-8739c69070c9")
 	)
-	(text "H-můstek DRV8838 a motor"
+	(text "H-můstek DRV8220 a motor"
 		(exclude_from_sim no)
 		(at 126.238 141.732 0)
 		(effects
@@ -4744,12 +4744,6 @@
 		(uuid "7310bcf4-23f7-4855-8738-3f8f10d2a88b")
 	)
 	(junction
-		(at 207.01 176.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7c2b2880-0d86-4265-9d33-ccd2f9b3a78b")
-	)
-	(junction
 		(at 81.28 179.07)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4826,12 +4820,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d4e5dd27-5b3c-4000-96dd-bed3fa6bfa3b")
-	)
-	(junction
-		(at 207.01 191.77)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d7fe26c3-430f-4dd7-8dcc-450fd592cc72")
 	)
 	(junction
 		(at 152.4 189.23)
@@ -5367,16 +5355,6 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 176.53) (xy 207.01 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4776e057-63c4-4a7a-8206-7227646898ef")
-	)
-	(wire
-		(pts
 			(xy 36.83 93.98) (xy 36.83 91.44)
 		)
 		(stroke
@@ -5464,16 +5442,6 @@
 			(type default)
 		)
 		(uuid "69b33a55-1859-4973-b293-4eab99d330fe")
-	)
-	(wire
-		(pts
-			(xy 207.01 185.42) (xy 207.01 191.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6f93272f-b7f0-4c6d-adb1-203d3a01b350")
 	)
 	(wire
 		(pts
@@ -5904,16 +5872,6 @@
 			(type default)
 		)
 		(uuid "c1016ff6-b404-4503-84e8-279202f1414e")
-	)
-	(wire
-		(pts
-			(xy 207.01 176.53) (xy 207.01 180.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c1770f0d-de71-464c-9a8b-d493f539af03")
 	)
 	(wire
 		(pts
@@ -6682,6 +6640,28 @@
 		(uuid "7ab770aa-dbe4-4463-a7d1-76951e08f90d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 204.47 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "NSLEEP"
+		(shape input)
+		(at 204.47 176.53 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fadfc54d-dbab-4f5b-99c7-87ff81a90cf1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 204.47 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7502,7 +7482,7 @@
 		)
 	)
 	(symbol
-		(lib_id "lcsc:DRV8838DSGR")
+		(lib_id "lcsc:DRV8220DSGR")
 		(at 189.23 179.07 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7518,7 +7498,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV8838"
+		(property "Value" "DRV8220"
 			(at 189.23 158.75 0)
 			(effects
 				(font
@@ -7571,7 +7551,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C86667"
+		(property "LCSC Part" "C3681269"
 			(at 189.23 179.07 0)
 			(effects
 				(font
@@ -7789,75 +7769,6 @@
 			(project ""
 				(path "/0deaa690-51d0-45e9-aa74-05b986e3e46b"
 					(reference "U1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Small")
-		(at 207.01 182.88 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "24f7e8a4-1076-4965-8ebf-e38834620978")
-		(property "Reference" "C13"
-			(at 209.042 181.864 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100n"
-			(at 209.042 184.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 207.01 182.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 207.01 182.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 207.01 182.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "36e56a15-5582-41bf-8531-a0365c46366b")
-		)
-		(pin "2"
-			(uuid "2637ee2b-fef0-43f3-840a-5b0daeaa633e")
-		)
-		(instances
-			(project "PCB"
-				(path "/0deaa690-51d0-45e9-aa74-05b986e3e46b"
-					(reference "C13")
 					(unit 1)
 				)
 			)
@@ -11006,72 +10917,6 @@
 			(project ""
 				(path "/0deaa690-51d0-45e9-aa74-05b986e3e46b"
 					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 207.01 176.53 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "8eb776e3-12f4-47ab-a4b2-010a920f39c4")
-		(property "Reference" "#PWR023"
-			(at 207.01 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 207.01 172.974 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 207.01 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 207.01 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 207.01 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "ed93d19d-6f5c-4f81-9e1b-98ff232d80b6")
-		)
-		(instances
-			(project ""
-				(path "/0deaa690-51d0-45e9-aa74-05b986e3e46b"
-					(reference "#PWR023")
 					(unit 1)
 				)
 			)
