@@ -129,8 +129,6 @@ export function encodeDownlink(names, targets, nestCount, sequence = 0, stamp = 
     throw new Error(`čas zařazení příkazu musí být od 0 do ${STAMP_MASK}`);
   }
 
-  // Every downlink carries the sequence number and the queue time, the coop uses them
-  // to skip a command it has already executed and to reject a late one
   const byte = names.reduce((acc, name) => acc | (COMMANDS[name] ?? 0), 0);
   const header = [byte, sequence, (stamp >> 16) & 0xff, (stamp >> 8) & 0xff, stamp & 0xff];
   const nestNames = [...new Set(names.filter(isNestCommand))];
