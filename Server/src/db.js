@@ -73,8 +73,6 @@ const selectOldest = db.prepare(`
   SELECT MIN(time) AS oldest FROM readings WHERE device = ?
 `);
 
-// Records behind the Napájení and Snáška views: power readings with a value
-// and nest checks (one check covers all nests) with at least one egg count
 const selectPowerCount = db.prepare(`
   SELECT COUNT(*) AS n FROM readings
   WHERE device = ? AND (battery_mv IS NOT NULL OR panel_mv IS NOT NULL)

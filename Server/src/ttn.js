@@ -10,7 +10,6 @@ const DOWN_EVENTS = ['sent', 'ack', 'nack', 'failed'];
 const QUEUE_EVENTS = ['sent', 'failed'];
 const SENT_MAX = 16;
 export const COMMAND_TTL_MS = 30 * 60 * 1000;
-// TTN Fair Use Policy: 10 downlinks / 24 h per device; 2 go to time sync, 1 stays in reserve
 export const COMMAND_LIMIT = 7;
 export const COMMAND_WINDOW_MS = 24 * 60 * 60 * 1000;
 const EXPIRY_CHECK_MS = 15 * 1000;
@@ -32,7 +31,6 @@ function nestsOf(targets, names) {
   return names.flatMap((name) => targets?.[name] ?? []);
 }
 
-// Same or opposite command; a nest command only where both meet on the same nest
 function clashes(entry, names, targets) {
   return EXCLUSIVE_PAIRS.some((pair) =>
     pair.some((name) => names.includes(name)) &&
@@ -40,7 +38,6 @@ function clashes(entry, names, targets) {
     (!pair.some(isNestCommand) || nestsOf(entry.nests, pair).some((nest) => nestsOf(targets, pair).includes(nest))));
 }
 
-// Every clash blocks, except the same nest command for some of the same nests
 function blocks(entry, names, targets) {
   return EXCLUSIVE_PAIRS.some((pair) => (pair.some(isNestCommand)
     ? pair.some((own) => pair.some((other) =>
@@ -370,8 +367,6 @@ export class TtnBridge extends EventEmitter {
       throw new QueuedCommandError(replaced[0]);
     }
 
-    // Commands still waiting in the queue are merged into a single downlink,
-    // tare and calibrate too, as long as each nest gets only one of them
     const merged = this.#live().filter((entry) => !replaced.includes(entry));
     const group = [...merged, ...replaced];
     const commands = [...new Set([...group.flatMap((entry) => entry.commands), ...names])];
