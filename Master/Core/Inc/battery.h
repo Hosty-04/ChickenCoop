@@ -1,3 +1,10 @@
+/**
+  ******************************************************************************
+  * @file    battery.h
+  * @brief   Battery and panel monitoring (INA226 + divider) – MOSFET separator
+  ******************************************************************************
+  */
+
 #ifndef BATTERY_H
 #define BATTERY_H
 
