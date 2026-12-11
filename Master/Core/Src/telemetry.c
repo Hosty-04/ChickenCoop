@@ -35,8 +35,6 @@
 #define DL_DOOR_CLOSE       0x08U
 #define DL_BLOCK            0x10U
 #define DL_UNBLOCK          0x20U
-#define DL_EXTENDED         0x40U
-#define DL_EXTENDED_LEN     4U
 #define DL_HISTORY_REG      RTC_BKP_DR8
 #define DL_HISTORY_LEN      4U
 #define DL_STAMP_MASK       0x00FFFFFFUL
@@ -207,23 +205,17 @@ uint8_t Telemetry_Build(uint8_t *buf, uint8_t buf_size)
 
 void Telemetry_HandleDownlink(const uint8_t *buf, uint8_t length)
 {
-  uint8_t  cmd, head;
+  uint8_t  cmd;
   uint32_t stamp;
 
-  if ((buf == NULL) || (length < TELEMETRY_LEN_DOWNLINK))
+  if ((buf == NULL) || (length < TELEMETRY_LEN_DOWNLINK) || (length > TELEMETRY_LEN_DL_MAX))
     return;
 
-  cmd  = buf[0];
-  head = (uint8_t)(TELEMETRY_LEN_DOWNLINK + ((cmd & DL_EXTENDED) ? DL_EXTENDED_LEN : 0U));
+  cmd   = buf[0];
+  stamp = ((uint32_t)buf[2] << 16) | ((uint32_t)buf[3] << 8) | buf[4];
 
-  if ((length < head) || (length > (uint8_t)(head + TELEMETRY_LEN_DL_MAX - TELEMETRY_LEN_DOWNLINK)))
+  if (!Telemetry_Fresh(stamp) || !Telemetry_NewCommand(((uint32_t)buf[1] << 24) | stamp))
     return;
-
-  if (cmd & DL_EXTENDED) {
-    stamp = ((uint32_t)buf[2] << 16) | ((uint32_t)buf[3] << 8) | buf[4];
-    if (!Telemetry_Fresh(stamp) || !Telemetry_NewCommand(((uint32_t)buf[1] << 24) | stamp))
-      return;
-  }
 
   switch (cmd & (DL_BLOCK | DL_UNBLOCK)) {
     case DL_BLOCK:   Door_SetFault();   break;
@@ -243,5 +235,5 @@ void Telemetry_HandleDownlink(const uint8_t *buf, uint8_t length)
     default:                                 break;
   }
 
-  Telemetry_HandleNests(&buf[head], (uint8_t)(length - head));
+  Telemetry_HandleNests(&buf[TELEMETRY_LEN_DOWNLINK], (uint8_t)(length - TELEMETRY_LEN_DOWNLINK));
 }
