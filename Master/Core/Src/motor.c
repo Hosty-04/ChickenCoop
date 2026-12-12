@@ -29,7 +29,7 @@
 #define MOTOR_V_NOMINAL_V        6.0f
 #define MOTOR_V_MARGIN_V         0.4f
 #define MOTOR_I_LIMIT_A          0.45f
-#define MOTOR_BRIDGE_R_OHM       2.0f
+#define MOTOR_BRIDGE_R_OHM       1.1f
 
 typedef enum {
   MOTOR_STROKE_REACHED = 0,
@@ -103,7 +103,7 @@ static void Motor_End(void)
 static void Motor_Drive(Motor_Dir_t dir, uint16_t duty)
 {
   HAL_GPIO_WritePin(PH_GPIO_Port, PH_Pin,
-                    (dir == MOTOR_DIR_UP) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+                    (dir == MOTOR_DIR_UP) ? GPIO_PIN_RESET : GPIO_PIN_SET);
   Motor_Duty(duty);
 }
 
